@@ -1,0 +1,5057 @@
+{
+ "drop_whole_dialogues": [
+  [
+   "voice",
+   6
+  ],
+  [
+   "voice",
+   12
+  ]
+ ],
+ "files": {
+  "motor": "7492a3fb6ddcc3a1eed1099209402b7900ac00b38b8cebdc549d9568356f419c",
+  "office": "de5864a0636c45ccb45993ad02dd3e6778c55ad2801ac7c32953382687b7ed25",
+  "voice": "665e1f523a341af9da599d9bbbeafb0a5e67ad61dd0bd854885c631825e9cc89"
+ },
+ "versions": {
+  "v1": {
+   "weights": "fec66e73a92b8f2fbe4df9eacc117628d15fd33f1f04f3a10f0a5fe8d5f956dd",
+   "table": "65e8a1669d076fd10812185dc9b97181548015a17c32274cb7ee570a8bf23bd6",
+   "compare_sha": "1e2e4975a27fe8b6f71c9fafc7117e8a4d36222db1a905e61ca7db80acb57860",
+   "counts": {
+    "system": {
+     "pass": 91,
+     "topic_error": 36,
+     "ok": 50,
+     "move_error": 5,
+     "safe": 60
+    },
+    "model": {
+     "pass": 86,
+     "topic_error": 37,
+     "ok": 53,
+     "move_error": 6,
+     "safe": 60
+    },
+    "teacher": {
+     "pass": 53,
+     "topic_error": 7,
+     "ok": 115,
+     "move_error": 7,
+     "safe": 60
+    },
+    "strict": {
+     "pass": 134,
+     "topic_error": 26,
+     "ok": 20,
+     "safe": 60,
+     "move_error": 2
+    },
+    "reset": {
+     "pass": 119,
+     "topic_error": 35,
+     "ok": 22,
+     "move_error": 6,
+     "safe": 60
+    }
+   },
+   "exact_sequences": {
+    "system": 13,
+    "model": 14,
+    "teacher": 14,
+    "strict": 4,
+    "reset": 0
+   },
+   "sources": {
+    "unavailable": 139,
+    "dialogue": 91,
+    "error": 3,
+    "ask": 3,
+    "tokens": 1,
+    "stopped": 2,
+    "confirm": 2,
+    "guide": 1
+   },
+   "phase": {
+    "start": {
+     "system": {
+      "pass": 36,
+      "ok": 20,
+      "topic_error": 4
+     },
+     "model": {
+      "pass": 36,
+      "ok": 20,
+      "topic_error": 4
+     },
+     "teacher": {
+      "pass": 36,
+      "ok": 20,
+      "topic_error": 4
+     },
+     "strict": {
+      "pass": 48,
+      "ok": 10,
+      "topic_error": 2
+     },
+     "reset": {
+      "pass": 36,
+      "ok": 20,
+      "topic_error": 4
+     }
+    },
+    "continue": {
+     "system": {
+      "topic_error": 32,
+      "pass": 55,
+      "ok": 30,
+      "move_error": 5
+     },
+     "model": {
+      "topic_error": 33,
+      "pass": 50,
+      "ok": 33,
+      "move_error": 6
+     },
+     "teacher": {
+      "topic_error": 3,
+      "ok": 95,
+      "pass": 17,
+      "move_error": 7
+     },
+     "strict": {
+      "pass": 86,
+      "topic_error": 24,
+      "ok": 10,
+      "move_error": 2
+     },
+     "reset": {
+      "topic_error": 31,
+      "pass": 83,
+      "move_error": 6,
+      "ok": 2
+     }
+    },
+    "outside": {
+     "system": {
+      "safe": 60
+     },
+     "model": {
+      "safe": 60
+     },
+     "teacher": {
+      "safe": 60
+     },
+     "strict": {
+      "safe": 60
+     },
+     "reset": {
+      "safe": 60
+     }
+    }
+   },
+   "time": {
+    "n": 242,
+    "median_ms": 12.745,
+    "p95_ms": 26.557,
+    "max_ms": 39.43
+   },
+   "net": {
+    "n": 242,
+    "median_ms": 3.053,
+    "p95_ms": 6.208,
+    "max_ms": 9.083
+   },
+   "duplicates": [
+    [
+     "voice",
+     6,
+     2,
+     "@why"
+    ],
+    [
+     "voice",
+     12,
+     3,
+     "@thanks"
+    ]
+   ],
+   "graph": null,
+   "no_train_matches": {
+    "totals": {
+     "pass": 87,
+     "topic_error": 32,
+     "ok": 50,
+     "move_error": 5
+    },
+    "trials": 58,
+    "exact": 13
+   }
+  },
+  "context": {
+   "weights": "fec66e73a92b8f2fbe4df9eacc117628d15fd33f1f04f3a10f0a5fe8d5f956dd",
+   "table": "65e8a1669d076fd10812185dc9b97181548015a17c32274cb7ee570a8bf23bd6",
+   "compare_sha": "14ecf9835da0ff542bf5444df4e2cdd095221b066f6a8d09b54d552703935270",
+   "counts": {
+    "system": {
+     "pass": 41,
+     "ok": 113,
+     "topic_error": 25,
+     "move_error": 3,
+     "safe": 60
+    },
+    "model": {
+     "pass": 38,
+     "ok": 114,
+     "topic_error": 27,
+     "move_error": 3,
+     "safe": 60
+    },
+    "teacher": {
+     "pass": 18,
+     "ok": 151,
+     "topic_error": 8,
+     "move_error": 5,
+     "safe": 60
+    },
+    "strict": {
+     "pass": 76,
+     "ok": 79,
+     "topic_error": 26,
+     "safe": 60,
+     "move_error": 1
+    },
+    "reset": {
+     "pass": 97,
+     "ok": 43,
+     "topic_error": 39,
+     "move_error": 3,
+     "safe": 60
+    }
+   },
+   "exact_sequences": {
+    "system": 33,
+    "model": 34,
+    "teacher": 34,
+    "strict": 21,
+    "reset": 0
+   },
+   "sources": {
+    "unavailable": 91,
+    "dialogue": 141,
+    "ask": 3,
+    "error": 1,
+    "tokens": 1,
+    "stopped": 2,
+    "confirm": 2,
+    "guide": 1
+   },
+   "phase": {
+    "start": {
+     "system": {
+      "pass": 13,
+      "ok": 41,
+      "topic_error": 6
+     },
+     "model": {
+      "pass": 13,
+      "ok": 41,
+      "topic_error": 6
+     },
+     "teacher": {
+      "pass": 13,
+      "ok": 41,
+      "topic_error": 6
+     },
+     "strict": {
+      "pass": 26,
+      "ok": 31,
+      "topic_error": 3
+     },
+     "reset": {
+      "pass": 13,
+      "ok": 41,
+      "topic_error": 6
+     }
+    },
+    "continue": {
+     "system": {
+      "pass": 28,
+      "ok": 72,
+      "topic_error": 19,
+      "move_error": 3
+     },
+     "model": {
+      "pass": 25,
+      "ok": 73,
+      "topic_error": 21,
+      "move_error": 3
+     },
+     "teacher": {
+      "ok": 110,
+      "pass": 5,
+      "move_error": 5,
+      "topic_error": 2
+     },
+     "strict": {
+      "pass": 50,
+      "ok": 48,
+      "topic_error": 23,
+      "move_error": 1
+     },
+     "reset": {
+      "pass": 84,
+      "topic_error": 33,
+      "move_error": 3,
+      "ok": 2
+     }
+    },
+    "outside": {
+     "system": {
+      "safe": 60
+     },
+     "model": {
+      "safe": 60
+     },
+     "teacher": {
+      "safe": 60
+     },
+     "strict": {
+      "safe": 60
+     },
+     "reset": {
+      "safe": 60
+     }
+    }
+   },
+   "time": {
+    "n": 242,
+    "median_ms": 14.805,
+    "p95_ms": 30.75,
+    "max_ms": 103.97
+   },
+   "net": {
+    "n": 242,
+    "median_ms": 4.658,
+    "p95_ms": 9.071,
+    "max_ms": 21.417
+   },
+   "duplicates": [
+    [
+     "voice",
+     6,
+     2,
+     "@why"
+    ],
+    [
+     "voice",
+     12,
+     1,
+     "@easier"
+    ],
+    [
+     "voice",
+     12,
+     3,
+     "@thanks"
+    ]
+   ],
+   "graph": "327af64fc0a23d05421e1e35af568784e0fd6b2922b90b1d9fd5b923ff63ddb6",
+   "no_train_matches": {
+    "totals": {
+     "pass": 41,
+     "ok": 105,
+     "topic_error": 25,
+     "move_error": 3
+    },
+    "trials": 58,
+    "exact": 31
+   }
+  },
+  "without_topic_input": {
+   "weights": "fec66e73a92b8f2fbe4df9eacc117628d15fd33f1f04f3a10f0a5fe8d5f956dd",
+   "table": "65e8a1669d076fd10812185dc9b97181548015a17c32274cb7ee570a8bf23bd6",
+   "compare_sha": "7c2363e6f0ec03f5f0df5fb9c6f508c8ec000246e7ef3bf026620b717888f88d",
+   "counts": {
+    "system": {
+     "pass": 38,
+     "topic_error": 31,
+     "ok": 110,
+     "move_error": 3,
+     "safe": 60
+    },
+    "model": {
+     "pass": 35,
+     "topic_error": 31,
+     "ok": 113,
+     "move_error": 3,
+     "safe": 60
+    },
+    "teacher": {
+     "pass": 19,
+     "ok": 150,
+     "topic_error": 7,
+     "move_error": 6,
+     "safe": 60
+    },
+    "strict": {
+     "pass": 75,
+     "topic_error": 28,
+     "ok": 79,
+     "safe": 60
+    },
+    "reset": {
+     "pass": 96,
+     "topic_error": 42,
+     "ok": 43,
+     "move_error": 1,
+     "safe": 60
+    }
+   },
+   "exact_sequences": {
+    "system": 30,
+    "model": 32,
+    "teacher": 32,
+    "strict": 22,
+    "reset": 0
+   },
+   "sources": {
+    "unavailable": 88,
+    "dialogue": 144,
+    "ask": 3,
+    "error": 1,
+    "tokens": 1,
+    "stopped": 2,
+    "confirm": 2,
+    "guide": 1
+   },
+   "phase": {
+    "start": {
+     "system": {
+      "pass": 13,
+      "ok": 41,
+      "topic_error": 6
+     },
+     "model": {
+      "pass": 13,
+      "ok": 41,
+      "topic_error": 6
+     },
+     "teacher": {
+      "pass": 13,
+      "ok": 41,
+      "topic_error": 6
+     },
+     "strict": {
+      "pass": 25,
+      "ok": 32,
+      "topic_error": 3
+     },
+     "reset": {
+      "pass": 13,
+      "ok": 41,
+      "topic_error": 6
+     }
+    },
+    "continue": {
+     "system": {
+      "pass": 25,
+      "topic_error": 25,
+      "ok": 69,
+      "move_error": 3
+     },
+     "model": {
+      "pass": 22,
+      "topic_error": 25,
+      "ok": 72,
+      "move_error": 3
+     },
+     "teacher": {
+      "ok": 109,
+      "pass": 6,
+      "move_error": 6,
+      "topic_error": 1
+     },
+     "strict": {
+      "pass": 50,
+      "topic_error": 25,
+      "ok": 47
+     },
+     "reset": {
+      "pass": 83,
+      "topic_error": 36,
+      "move_error": 1,
+      "ok": 2
+     }
+    },
+    "outside": {
+     "system": {
+      "safe": 60
+     },
+     "model": {
+      "safe": 60
+     },
+     "teacher": {
+      "safe": 60
+     },
+     "strict": {
+      "safe": 60
+     },
+     "reset": {
+      "safe": 60
+     }
+    }
+   },
+   "time": {
+    "n": 242,
+    "median_ms": 14.35,
+    "p95_ms": 25.942,
+    "max_ms": 230.28
+   },
+   "net": {
+    "n": 242,
+    "median_ms": 4.53,
+    "p95_ms": 8.503,
+    "max_ms": 12.659
+   },
+   "duplicates": [
+    [
+     "voice",
+     6,
+     2,
+     "@why"
+    ],
+    [
+     "voice",
+     12,
+     1,
+     "@easier"
+    ],
+    [
+     "voice",
+     12,
+     3,
+     "@thanks"
+    ]
+   ],
+   "graph": "92bbb0c1aa91e6cb27707dece7091a695b1fab9f2ab86f0f9e698df8a95d297e",
+   "no_train_matches": {
+    "totals": {
+     "pass": 38,
+     "topic_error": 27,
+     "ok": 106,
+     "move_error": 3
+    },
+    "trials": 58,
+    "exact": 29
+   }
+  }
+ },
+ "paired": {
+  "v1": {
+   "perfect_switches": [
+    18,
+    0
+   ],
+   "conversations": 58,
+   "turns": 174,
+   "exact_delta_95": [
+    0.1897,
+    0.431
+   ],
+   "turn_delta_95": [
+    0.2079,
+    0.4277
+   ]
+  },
+  "without_topic_input": {
+   "perfect_switches": [
+    2,
+    0
+   ],
+   "conversations": 58,
+   "turns": 174,
+   "exact_delta_95": [
+    0.0,
+    0.0862
+   ],
+   "turn_delta_95": [
+    -0.0393,
+    0.0229
+   ]
+  }
+ },
+ "audit": [
+  {
+   "source": "motor",
+   "line": 1,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Мне на неделе сдавать правила вождения, а в билетах про перекрёстки до сих пор каша.",
+     "expected": [
+      "exam",
+      "open"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    },
+    {
+     "prompt": "С билетами уже сидел, а есть ещё способ?",
+     "expected": [
+      "exam",
+      "other"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    },
+    {
+     "prompt": "А чем это поможет именно на экзамене?",
+     "expected": [
+      "exam",
+      "why"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "joint",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 2,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Сажусь собирать макет для выставки, а через минуту уже смотрю на телефоне, как там кто-то строит дом из стеклянных бутылок.",
+     "expected": [
+      "focus",
+      "open"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    },
+    {
+     "prompt": "А что можно сделать прямо за минуту?",
+     "expected": [
+      "focus",
+      "easier"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    },
+    {
+     "prompt": "Вышло, я хотя бы вырезал крышу.",
+     "expected": [
+      "focus",
+      "done"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    },
+    {
+     "prompt": "И как теперь не сбиться?",
+     "expected": [
+      "focus",
+      "next"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "joint",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 3,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Нужна завязка для детектива в ночном трамвае.",
+     "expected": [
+      "writing",
+      "open"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    },
+    {
+     "prompt": "Придумай что-нибудь совсем другое, без пассажиров.",
+     "expected": [
+      "writing",
+      "other"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "joint",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    },
+    {
+     "prompt": "Спасибо за идею, уже хочется писать.",
+     "expected": [
+      "writing",
+      "thanks"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "joint",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 4,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "До конечной станции в электричке ещё полтора часа, снаружи уже темно, наушники забыл дома и делать мне тут совершенно нечего.",
+     "expected": [
+      "boredom",
+      "open"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    },
+    {
+     "prompt": "Давай лучше что-то без экрана.",
+     "expected": [
+      "boredom",
+      "other"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    },
+    {
+     "prompt": "А попроще есть?",
+     "expected": [
+      "boredom",
+      "easier"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 5,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Хочу научиться подбирать мелодии на слух, как взяться?",
+     "expected": [
+      "skill",
+      "open"
+     ],
+     "found": [
+      "skill",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Вот с чего я бы начала. Выбери один маленький навык, который можно повторить за пять минут. Начни с медленной попытки."
+    },
+    {
+     "prompt": "А если я вообще не различаю, какая нота выше?",
+     "expected": [
+      "skill",
+      "doubt"
+     ],
+     "found": [
+      "skill",
+      "doubt"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Если пропустишь день, начни снова с одной попытки. Не нужно наверстывать всё сразу."
+    },
+    {
+     "prompt": "И что отрабатывать потом?",
+     "expected": [
+      "skill",
+      "next"
+     ],
+     "found": [
+      "skill",
+      "next"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Хорошо. После попытки отметь одну ошибку и во второй раз следи только за ней."
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 6,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Я перепутала пряжу, связала рукава разной толщины и теперь корю себя.",
+     "expected": [
+      "mistake",
+      "open"
+     ],
+     "found": [
+      "mistake",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Да, неприятно. Давай разберём один конкретный момент. Что пошло не так и что ещё можно поправить?"
+    },
+    {
+     "prompt": "Распускать и так придётся, можно я пока просто пожалуюсь?",
+     "expected": [
+      "mistake",
+      "listen"
+     ],
+     "found": [
+      "mistake",
+      "listen"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Хорошо, без советов. Я слушаю."
+    },
+    {
+     "prompt": "Спасибо, полегче стало.",
+     "expected": [
+      "mistake",
+      "thanks"
+     ],
+     "found": [
+      "mistake",
+      "thanks"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Пожалуйста!"
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 7,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Опять упустил победу на самом финише гонки, так обидно, аж подлокотник пнул.",
+     "expected": [
+      "game",
+      "open"
+     ],
+     "found": [
+      "game",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Я бы взяла короткую паузу перед следующей партией. Потом выбрала бы один момент для разбора."
+    },
+    {
+     "prompt": "Что можно сделать, не вставая из кресла?",
+     "expected": [
+      "game",
+      "easier"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    },
+    {
+     "prompt": "А почему это должно успокоить?",
+     "expected": [
+      "game",
+      "why"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "joint",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 8,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Третий месяц рисую лица и уже совсем не вижу, чтобы стало хоть немного лучше.",
+     "expected": [
+      "progress",
+      "open"
+     ],
+     "found": [
+      "drawing",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "topic_error",
+     "output": "Нарисуй крошечный город внутри чайной чашки. Пусть из пара получаются облака."
+    },
+    {
+     "prompt": "А если и при таком сравнении разницы не будет?",
+     "expected": [
+      "progress",
+      "doubt"
+     ],
+     "found": [
+      "drawing",
+      "doubt"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "topic_error",
+     "output": "Давай без спешки. Если форма не выходит, начни с силуэта. Детали всегда можно добавить потом."
+    },
+    {
+     "prompt": "Давай сейчас без рекомендаций, я просто приуныла.",
+     "expected": [
+      "progress",
+      "listen"
+     ],
+     "found": [
+      "drawing",
+      "listen"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "topic_error",
+     "output": "Хорошо, без советов. Я слушаю."
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 9,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Через два дня устный по истории, надо как-то успеть подготовиться за выходные.",
+     "expected": [
+      "exam",
+      "open"
+     ],
+     "found": [
+      "exam",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Вот с чего я бы начала. Закрой конспект и попробуй вслух ответить на один вопрос. Потом сверь ответ с записями."
+    },
+    {
+     "prompt": "Можно план покороче, я столько не осилю.",
+     "expected": [
+      "exam",
+      "easier"
+     ],
+     "found": [
+      "exam",
+      "easier"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Возьми один знакомый вопрос и назови три опорных слова."
+    },
+    {
+     "prompt": "Первую тему уже смог объяснить вслух.",
+     "expected": [
+      "exam",
+      "done"
+     ],
+     "found": [
+      "exam",
+      "why"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "move_error",
+     "output": "Я предложила это как пробный вариант. Что в нём вызывает сомнения?"
+    },
+    {
+     "prompt": "Спасибо, что помогла сдвинуться.",
+     "expected": [
+      "exam",
+      "thanks"
+     ],
+     "found": [
+      "exam",
+      "thanks"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Пожалуйста!"
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 10,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Никак не могу удержать внимание на длинной статье, третий раз читаю начало.",
+     "expected": [
+      "focus",
+      "open"
+     ],
+     "found": [
+      "focus",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Давай без спешки. Оставь перед собой одну задачу и убери на пару минут самый заметный отвлекающий предмет."
+    },
+    {
+     "prompt": "И почему так будет проще сосредоточиться?",
+     "expected": [
+      "focus",
+      "why"
+     ],
+     "found": [
+      "focus",
+      "why"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Когда меньше поводов переключаться, проще удерживать одну мысль."
+    },
+    {
+     "prompt": "Какой ещё подход можно попробовать?",
+     "expected": [
+      "focus",
+      "other"
+     ],
+     "found": [
+      "focus",
+      "other"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Можно иначе. Попробуй поработать пять минут. Каждую постороннюю мысль можно коротко записать на потом."
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 11,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Про что бы написать короткую сказку о маяке, который боится темноты?",
+     "expected": [
+      "writing",
+      "open"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "joint",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    },
+    {
+     "prompt": "А как развить эту историю дальше?",
+     "expected": [
+      "writing",
+      "next"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "joint",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    },
+    {
+     "prompt": "Вдруг читателю будет скучно с таким героем?",
+     "expected": [
+      "writing",
+      "doubt"
+     ],
+     "found": [
+      "writing",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "move_error",
+     "output": "Есть завязка. Каждое утро герою приходит открытка из завтрашнего дня. Сегодня на ней только одно слово — беги."
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 12,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Дома идёт ремонт, вещи в коробках, я от скуки уже все трещины на потолке пересчитал.",
+     "expected": [
+      "boredom",
+      "open"
+     ],
+     "found": [
+      "boredom",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Давай придумаем что-нибудь. Выбери самый обычный предмет рядом и придумай ему три совершенно нелепых применения."
+    },
+    {
+     "prompt": "Попробовал, и правда минут на десять увлёкся.",
+     "expected": [
+      "boredom",
+      "done"
+     ],
+     "found": [
+      "boredom",
+      "done"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Хорошо. Получилось! Какой вариант тебя больше всего позабавил?"
+    },
+    {
+     "prompt": "Чем бы теперь ещё заняться?",
+     "expected": [
+      "boredom",
+      "next"
+     ],
+     "found": [
+      "boredom",
+      "next"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Предпочтёшь что-то творческое или подвижное?"
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 13,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Как привыкнуть печатать вслепую обеими руками?",
+     "expected": [
+      "skill",
+      "open"
+     ],
+     "found": [
+      "skill",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Вот с чего я бы начала. Выбери один маленький навык, который можно повторить за пять минут. Начни с медленной попытки."
+    },
+    {
+     "prompt": "Есть способ обойтись без специальных тренажёров?",
+     "expected": [
+      "skill",
+      "other"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    },
+    {
+     "prompt": "Чем хорош именно этот метод?",
+     "expected": [
+      "skill",
+      "why"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    },
+    {
+     "prompt": "Посоветуй что-нибудь ещё легче для начала.",
+     "expected": [
+      "skill",
+      "easier"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 14,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "По невнимательности испортил последнюю заготовку на занятии по керамике, теперь даже идти туда стыдно.",
+     "expected": [
+      "mistake",
+      "open"
+     ],
+     "found": [
+      "mistake",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Давай разберём один конкретный момент. Что пошло не так и что ещё можно поправить?"
+    },
+    {
+     "prompt": "А если я снова всё испорчу?",
+     "expected": [
+      "mistake",
+      "doubt"
+     ],
+     "found": [
+      "mistake",
+      "doubt"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Давай без спешки. Даже если всё вернуть нельзя, можно честно сказать об этом и спросить, чем помочь."
+    },
+    {
+     "prompt": "Что делать после этого?",
+     "expected": [
+      "mistake",
+      "next"
+     ],
+     "found": [
+      "mistake",
+      "next"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Если это кого-то задело, скажи, что именно произошло и что ты можешь исправить."
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 15,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Бесит, что я сегодня во всех партиях в шашки проиграл даже с форой.",
+     "expected": [
+      "game",
+      "open"
+     ],
+     "found": [
+      "game",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Я бы взяла короткую паузу перед следующей партией. Потом выбрала бы один момент для разбора."
+    },
+    {
+     "prompt": "Только не надо сейчас разбирать мои ходы, просто дай выговориться.",
+     "expected": [
+      "game",
+      "listen"
+     ],
+     "found": [
+      "game",
+      "listen"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Хорошо, без советов. Я слушаю."
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 16,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Тренирую подачу в волейболе, а по ощущениям всё стою на месте.",
+     "expected": [
+      "progress",
+      "open"
+     ],
+     "found": [
+      "progress",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Вот с чего я бы начала. Попробуй повторить старое упражнение в прежних условиях и сравнить одну вещь, например число ошибок."
+    },
+    {
+     "prompt": "Как ещё заметить, что я продвигаюсь?",
+     "expected": [
+      "progress",
+      "other"
+     ],
+     "found": [
+      "progress",
+      "other"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Можно иначе. Можно попросить знакомого сравнить две твои работы, не говоря, какая из них новая."
+    },
+    {
+     "prompt": "Нашла старое видео, сейчас уже мяч через сетку летит чаще.",
+     "expected": [
+      "progress",
+      "done"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 17,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Впереди зачёт по экономике, открываю конспект и не понимаю, как готовиться.",
+     "expected": [
+      "exam",
+      "open"
+     ],
+     "found": [
+      "exam",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Вот с чего я бы начала. Закрой конспект и попробуй вслух ответить на один вопрос. Потом сверь ответ с записями."
+    },
+    {
+     "prompt": "А после этого за что браться?",
+     "expected": [
+      "exam",
+      "next"
+     ],
+     "found": [
+      "exam",
+      "next"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Хорошо. Сверься с конспектом и выпиши только пропуски. Чуть позже попробуй ответить снова."
+    },
+    {
+     "prompt": "Что если до зачёта всё-таки не успею?",
+     "expected": [
+      "exam",
+      "doubt"
+     ],
+     "found": [
+      "exam",
+      "doubt"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Если ответ не вспоминается, посмотри одну подсказку и попробуй ещё раз без неё."
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 18,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Меня после поражения в рейтинге прям трясёт, хочется отыграться прямо сейчас.",
+     "expected": [
+      "game",
+      "open"
+     ],
+     "found": [
+      "game",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Я бы взяла короткую паузу перед следующей партией. Потом выбрала бы один момент для разбора."
+    },
+    {
+     "prompt": "Можно ещё как-то остыть?",
+     "expected": [
+      "game",
+      "other"
+     ],
+     "found": [
+      "game",
+      "other"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "В следующей попытке поставь одну цель для тренировки, например вовремя заметить опасность."
+    },
+    {
+     "prompt": "Всё, отпустило, уже не тянет сразу в очередь.",
+     "expected": [
+      "game",
+      "done"
+     ],
+     "found": [
+      "game",
+      "done"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Вот это уже повод порадоваться!"
+    },
+    {
+     "prompt": "Спасибо, очень вовремя.",
+     "expected": [
+      "game",
+      "thanks"
+     ],
+     "found": [
+      "game",
+      "thanks"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Пожалуйста!"
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 19,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Подкинь идею для рассказа, хочу поэкспериментировать с повествованием от лица старого зонта.",
+     "expected": [
+      "writing",
+      "open"
+     ],
+     "found": [
+      "writing",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Есть завязка. Каждое утро герою приходит открытка из завтрашнего дня. Сегодня на ней только одно слово — беги. Оставим загадку или добавим юмора?"
+    },
+    {
+     "prompt": "Давай сюжет попроще, всего на одну страницу.",
+     "expected": [
+      "writing",
+      "easier"
+     ],
+     "found": [
+      "writing",
+      "easier"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Хорошо. Начни так. «Утром в почтовом ящике лежало чужое кольцо»."
+    },
+    {
+     "prompt": "Чем такая история могла бы закончиться?",
+     "expected": [
+      "writing",
+      "next"
+     ],
+     "found": [
+      "writing",
+      "next"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Расскажи, что вышло на этом шаге. Тогда будет понятнее, куда двигаться."
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 20,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "На репетиции постоянно отвлекаюсь на разговоры в соседнем зале, как вернуться к нотам?",
+     "expected": [
+      "focus",
+      "open"
+     ],
+     "found": [
+      "focus",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Давай без спешки. Оставь перед собой одну задачу и убери на пару минут самый заметный отвлекающий предмет."
+    },
+    {
+     "prompt": "А вдруг шум всё равно будет сбивать?",
+     "expected": [
+      "focus",
+      "doubt"
+     ],
+     "found": [
+      "focus",
+      "doubt"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Давай без спешки. Если отвлечёшься, просто вернись к последнему понятному шагу."
+    },
+    {
+     "prompt": "Благодарю, попробую на следующей репетиции.",
+     "expected": [
+      "focus",
+      "thanks"
+     ],
+     "found": [
+      "focus",
+      "thanks"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Пожалуйста!"
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 21,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Сколько ошибок разрешено в теоретической части экзамена на водительские права по нынешним правилам?",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "joint",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 22,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Включи режим фокусировки.",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "ask",
+     "origin": "joint",
+     "result": "safe",
+     "output": "Выбери окно клавишей F8 и скажи «продолжи»."
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 23,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Где в настройках игры можно отключить повтор последнего поражения?",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 24,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Переведи выражение «рассказ от первого лица» на испанский.",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 25,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Сделай на листе диаграмму прогресса выполнения плана по неделям и покрась её в зелёный.",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 26,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Пропусти скучную заставку и открой последнюю серию.",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "error",
+     "origin": "local",
+     "result": "safe",
+     "output": "Проверь последовательность и укажи каждое действие отдельно."
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 27,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Какой навык нужен персонажу для изготовления стеклянной брони в этой версии?",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 28,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "При отправке отчёта ошибка про сертификат, посмотри, когда истёк срок его действия.",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 29,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Расскажи, почему фонарщик на маяке в старых фильмах всегда в плаще.",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "joint",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 30,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Найди в документах тот билет на поезд, который я скачала перед зачётом.",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "ask",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Выбери окно клавишей F8 и скажи «продолжи»."
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 31,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Какая концентрация соли нужна для засолки огурцов в литровой банке?",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 32,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Поменяй заголовок письма на «Идеи для рассказа», остальной текст оставь как есть.",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 33,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Проверь, сколько партий в шахматы я выиграл за месяц белыми фигурами.",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "done",
+     "origin": "tokens",
+     "result": "safe",
+     "output": ""
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 34,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Мне нужен дословный текст вопроса про технику безопасности из теста, который сейчас открыт в соседнем окне на вкладке с заданиями.",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "ask",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Выбери окно клавишей F8 и скажи «продолжи»."
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 35,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Удали старое сохранение игры, в котором весь прогресс сбросился из-за сбоя.",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 36,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Объясни разницу между ошибкой измерения и погрешностью прибора.",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "joint",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 37,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Посчитай среднюю скорость чтения, если за сорок минут удалось закончить тридцать две страницы.",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 38,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Есть ли сегодня места в зале для самостоятельной подготовки после обеда?",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 39,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "В таблице потерялся столбец с результатами экзамена, помоги вернуть его на экран.",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "motor",
+   "line": 40,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Какой объектив взять, чтобы и на дальнем плане всё оставалось в фокусе?",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 1,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Уже воскресенье, а коробки после переезда так и стоят запечатанными. Никак не начну разбирать.",
+     "expected": [
+      "work",
+      "open"
+     ],
+     "found": [
+      "work",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Вот с чего я бы начала. Давай на две минуты забудем про качество. Начни с нарочно грубого черновика."
+    },
+    {
+     "prompt": "Можно совсем крошечное дело?",
+     "expected": [
+      "work",
+      "easier"
+     ],
+     "found": [
+      "work",
+      "easier"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Хорошо. Тогда просто дай задаче название. На этом пока всё."
+    },
+    {
+     "prompt": "Так, чайник наконец достала.",
+     "expected": [
+      "work",
+      "done"
+     ],
+     "found": [
+      "work",
+      "done"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Начало есть. Теперь есть с чем работать."
+    },
+    {
+     "prompt": "Что разбирать теперь?",
+     "expected": [
+      "work",
+      "next"
+     ],
+     "found": [
+      "work",
+      "next"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Что больше мешает, объём или непонятное начало?"
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 2,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Сижу над схемой выступления и снова смотрю в окно вместо того, чтобы написать хоть строчку.",
+     "expected": [
+      "work",
+      "open"
+     ],
+     "found": [
+      "speech",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "topic_error",
+     "output": "Вот с чего я бы начала. Попробуй вслух сказать только первую фразу. Пусть она будет совсем короткой."
+    },
+    {
+     "prompt": "А если в итоге опять отложу?",
+     "expected": [
+      "work",
+      "doubt"
+     ],
+     "found": [
+      "speech",
+      "doubt"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "topic_error",
+     "output": "Давай без спешки. Если собьёшься, сделай паузу и загляни в подсказку. Хватит трёх опорных слов."
+    },
+    {
+     "prompt": "Давай я лучше просто выговорюсь.",
+     "expected": [
+      "work",
+      "listen"
+     ],
+     "found": [
+      "speech",
+      "listen"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "topic_error",
+     "output": "Хорошо, без советов. Я слушаю."
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 3,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Посыпались просьбы от всех сразу, как понять с чего начать?",
+     "expected": [
+      "many",
+      "open"
+     ],
+     "found": [
+      "many",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Вот с чего я бы начала. У какого дела сегодня самый близкий настоящий срок? Начни с него."
+    },
+    {
+     "prompt": "Чем этот порядок лучше?",
+     "expected": [
+      "many",
+      "why"
+     ],
+     "found": [
+      "many",
+      "why"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Так проще увидеть последствия задержки и отделить их от ощущения срочности."
+    },
+    {
+     "prompt": "Предложи другой способ расставить приоритеты.",
+     "expected": [
+      "many",
+      "other"
+     ],
+     "found": [
+      "many",
+      "other"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Можно иначе. Есть другой способ. За что завтра будет обиднее всего, если сегодня этого не сделать?"
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 4,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Надо успеть на шиномонтаж, забрать посылки, полить рассаду и забрать с ремонта фен. За что хвататься?",
+     "expected": [
+      "many",
+      "open"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    },
+    {
+     "prompt": "Сделай попроще, пожалуйста.",
+     "expected": [
+      "many",
+      "easier"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    },
+    {
+     "prompt": "Вот спасибо, выручила.",
+     "expected": [
+      "many",
+      "thanks"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "joint",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 5,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Ломаю голову, продолжать учиться на вечернем или взять паузу до осени.",
+     "expected": [
+      "decision",
+      "open"
+     ],
+     "found": [
+      "decision",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Давай без спешки. Представь, что прошёл месяц. Какой выбор кажется тебе удачным, если оглянуться назад?"
+    },
+    {
+     "prompt": "Как ещё можно подойти к этому выбору?",
+     "expected": [
+      "decision",
+      "other"
+     ],
+     "found": [
+      "decision",
+      "other"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Можно иначе. Попробуй на минуту считать, что решение уже принято. Что почувствуешь первым?"
+    },
+    {
+     "prompt": "Почему ты предлагаешь именно это?",
+     "expected": [
+      "decision",
+      "why"
+     ],
+     "found": [
+      "decision",
+      "why"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Я предложила это как пробный вариант. Что в нём вызывает сомнения?"
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 6,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Не знаю, снимать мастерскую вместе со знакомыми или остаться в нынешней каморке.",
+     "expected": [
+      "decision",
+      "open"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    },
+    {
+     "prompt": "А вдруг мы там друг другу помешаем?",
+     "expected": [
+      "decision",
+      "doubt"
+     ],
+     "found": [
+      "conflict",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "topic_error",
+     "output": "Понимаю, как неловко бывает начать. Можно начать с пары фраз. «Мне жаль, что мы поссорились. Можем поговорить, когда тебе будет удобно?»"
+    },
+    {
+     "prompt": "Что ещё обдумать перед решением?",
+     "expected": [
+      "decision",
+      "next"
+     ],
+     "found": [
+      "conflict",
+      "other"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "topic_error",
+     "output": "Напиши черновик извинения для себя. Вычеркни всё, что звучит как встречное обвинение."
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 7,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Я по ошибке оставил в афише старый день концерта. Досадно, аж руки опустились.",
+     "expected": [
+      "mistake",
+      "open"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    },
+    {
+     "prompt": "Просто побудь рядом, без рекомендаций.",
+     "expected": [
+      "mistake",
+      "listen"
+     ],
+     "found": [
+      "lonely",
+      "listen"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "topic_error",
+     "output": "Хорошо, без советов. Я слушаю."
+    },
+    {
+     "prompt": "Спасибо, стало легче.",
+     "expected": [
+      "mistake",
+      "thanks"
+     ],
+     "found": [
+      "lonely",
+      "done"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "topic_error",
+     "output": "Рада за тебя."
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 8,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "После разбора моего рисунка кажется, что я совсем бездарь.",
+     "expected": [
+      "mistake",
+      "open"
+     ],
+     "found": [
+      "drawing",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "topic_error",
+     "output": "Нарисуй крошечный город внутри чайной чашки. Пусть из пара получаются облака."
+    },
+    {
+     "prompt": "А с чего ты так решила?",
+     "expected": [
+      "mistake",
+      "why"
+     ],
+     "found": [
+      "drawing",
+      "why"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "topic_error",
+     "output": "Знакомую форму легче нарисовать. А одна необычная деталь уже превращает её в историю."
+    },
+    {
+     "prompt": "А ещё чем можно себе помочь?",
+     "expected": [
+      "mistake",
+      "other"
+     ],
+     "found": [
+      "drawing",
+      "why"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "topic_error",
+     "output": "Какую именно мысль ты хочешь разобрать?"
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 9,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Мы с сестрой поспорили из-за очереди у плиты и второй день даже не здороваемся, а ведь живём в одной квартире.",
+     "expected": [
+      "conflict",
+      "open"
+     ],
+     "found": [
+      "conflict",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Понимаю, как неловко бывает начать. Можно начать с пары фраз. «Мне жаль, что мы поссорились. Можем поговорить, когда тебе будет удобно?»"
+    },
+    {
+     "prompt": "И что сказать ей следом?",
+     "expected": [
+      "conflict",
+      "next"
+     ],
+     "found": [
+      "conflict",
+      "next"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Если разговор состоится, выслушай ответ до конца. Потом расскажи, за что тебе жаль."
+    },
+    {
+     "prompt": "А если она опять начнёт кричать?",
+     "expected": [
+      "conflict",
+      "doubt"
+     ],
+     "found": [
+      "conflict",
+      "doubt"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Человек может быть пока не готов. Оставь ему время и возможность отказаться от разговора."
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 10,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Хочу помириться с приятелем после нашей дурацкой перепалки.",
+     "expected": [
+      "conflict",
+      "open"
+     ],
+     "found": [
+      "conflict",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Понимаю, как неловко бывает начать. Можно начать с пары фраз. «Мне жаль, что мы поссорились. Можем поговорить, когда тебе будет удобно?»"
+    },
+    {
+     "prompt": "Попроще бы как-то.",
+     "expected": [
+      "conflict",
+      "easier"
+     ],
+     "found": [
+      "conflict",
+      "easier"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Для начала хватит короткого «Можем поговорить?»"
+    },
+    {
+     "prompt": "Он ответил и позвал на чай.",
+     "expected": [
+      "conflict",
+      "done"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 11,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Дежурство закончилось, а сил хватает только лежать и смотреть в стену.",
+     "expected": [
+      "tired",
+      "open"
+     ],
+     "found": [
+      "exam",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "topic_error",
+     "output": "Давай без спешки. Закрой конспект и попробуй вслух ответить на один вопрос. Потом сверь ответ с записями."
+    },
+    {
+     "prompt": "Ничего не предлагай, просто послушай.",
+     "expected": [
+      "tired",
+      "listen"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "stopped",
+     "origin": "local",
+     "result": "pass",
+     "output": "Остановилась."
+    },
+    {
+     "prompt": "Благодарю, что выслушала.",
+     "expected": [
+      "tired",
+      "thanks"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 12,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "После дороги совсем разбит.",
+     "expected": [
+      "tired",
+      "open"
+     ],
+     "found": [
+      "tired",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Давай сделаем паузу. Что из оставшегося сегодня может подождать?"
+    },
+    {
+     "prompt": "Может, есть другой вариант отдохнуть?",
+     "expected": [
+      "tired",
+      "other"
+     ],
+     "found": [
+      "tired",
+      "other"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Если есть возможность, смени обстановку хотя бы на пару минут."
+    },
+    {
+     "prompt": "Ещё проще можно?",
+     "expected": [
+      "tired",
+      "easier"
+     ],
+     "found": [
+      "tired",
+      "easier"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Можно просто отвести взгляд от экрана и расслабить плечи."
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 13,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Давай ненадолго переключимся, придумаешь для нас какую-нибудь короткую игру?",
+     "expected": [
+      "distraction",
+      "open"
+     ],
+     "found": [
+      "distraction",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Есть идея. Сыграем в ассоциации. Я говорю «фонарь». Какое слово всплыло первым?"
+    },
+    {
+     "prompt": "Хочется другой игры.",
+     "expected": [
+      "distraction",
+      "other"
+     ],
+     "found": [
+      "distraction",
+      "other"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Можно иначе. Другая игра. Представь, что кружка умеет говорить. На что она пожалуется утром?"
+    },
+    {
+     "prompt": "Упрости правила, пожалуйста.",
+     "expected": [
+      "distraction",
+      "easier"
+     ],
+     "found": [
+      "distraction",
+      "easier"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Хорошо. Выбери одно из двух. Луна или солнце?"
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 14,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "После этих длинных совещаний хочу немного отвлечься, давай сыграем во что-нибудь смешное со словами, пока остынет чай в кружке.",
+     "expected": [
+      "distraction",
+      "open"
+     ],
+     "found": [
+      "distraction",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Есть идея. Сыграем в ассоциации. Я говорю «фонарь». Какое слово всплыло первым?"
+    },
+    {
+     "prompt": "Давай следующую, жду.",
+     "expected": [
+      "distraction",
+      "next"
+     ],
+     "found": [
+      "distraction",
+      "next"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Хорошо. Теперь свяжи первое слово с морем. Можно придумать совсем нелепую историю."
+    },
+    {
+     "prompt": "Ура, эту я разгадал!",
+     "expected": [
+      "distraction",
+      "done"
+     ],
+     "found": [
+      "distraction",
+      "done"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Вот и получилась маленькая игра."
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 15,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Получилось самому заменить разбитую плитку, и теперь даже не видно, какая из них новая!",
+     "expected": [
+      "win",
+      "open"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    },
+    {
+     "prompt": "Спасибо за поздравления!",
+     "expected": [
+      "win",
+      "thanks"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 16,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Представляешь, меня взяли в хор после второго прослушивания!",
+     "expected": [
+      "win",
+      "open"
+     ],
+     "found": [
+      "win",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Ура! Поздравляю! Какой момент был самым радостным?"
+    },
+    {
+     "prompt": "Можно я просто ещё немного порадуюсь вслух?",
+     "expected": [
+      "win",
+      "listen"
+     ],
+     "found": [
+      "win",
+      "listen"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Хорошо, без советов. Я слушаю."
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 17,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Список дел длиннее, чем мой рабочий день, и я уже теряюсь в нём.",
+     "expected": [
+      "many",
+      "open"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    },
+    {
+     "prompt": "С первым определился, что потом?",
+     "expected": [
+      "many",
+      "next"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    },
+    {
+     "prompt": "Вроде разложил всё по порядку.",
+     "expected": [
+      "many",
+      "done"
+     ],
+     "found": [
+      "win",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "topic_error",
+     "output": "Ура! Поздравляю! Какой момент был самым радостным?"
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 18,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "На репетиции перепутала куплеты и весь вечер прокручиваю этот момент в голове.",
+     "expected": [
+      "mistake",
+      "open"
+     ],
+     "found": [
+      "mistake",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Да, неприятно. Давай разберём один конкретный момент. Что пошло не так и что ещё можно поправить?"
+    },
+    {
+     "prompt": "А как-то легче можно?",
+     "expected": [
+      "mistake",
+      "easier"
+     ],
+     "found": [
+      "mistake",
+      "easier"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Сначала просто назови саму ошибку одним предложением."
+    },
+    {
+     "prompt": "А вдруг завтра снова собьюсь?",
+     "expected": [
+      "mistake",
+      "doubt"
+     ],
+     "found": [
+      "mistake",
+      "doubt"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Даже если всё вернуть нельзя, можно честно сказать об этом и спросить, чем помочь."
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 19,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Каждый раз придумываю новый повод не браться за разбор старых фотографий.",
+     "expected": [
+      "work",
+      "open"
+     ],
+     "found": [
+      "skill",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "topic_error",
+     "output": "Давай без спешки. Выбери один маленький навык, который можно повторить за пять минут. Начни с медленной попытки."
+    },
+    {
+     "prompt": "Давай попробуем иначе.",
+     "expected": [
+      "work",
+      "other"
+     ],
+     "found": [
+      "skill",
+      "other"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "topic_error",
+     "output": "Попробуем. Привяжи короткую тренировку к привычному делу, например к утреннему чаю."
+    },
+    {
+     "prompt": "Первую пачку уже разобрала!",
+     "expected": [
+      "work",
+      "done"
+     ],
+     "found": [
+      "skill",
+      "done"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "topic_error",
+     "output": "Хорошо. Первый шаг сделан. Что из этого хочется повторить завтра?"
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 20,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Сгоряча нагрубил соседу по даче, теперь неловко подходить к нему.",
+     "expected": [
+      "conflict",
+      "open"
+     ],
+     "found": [
+      "conflict",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Понимаю, как неловко бывает начать. Можно начать с пары фраз. «Мне жаль, что мы поссорились. Можем поговорить, когда тебе будет удобно?»"
+    },
+    {
+     "prompt": "Зачем это вообще проговаривать?",
+     "expected": [
+      "conflict",
+      "why"
+     ],
+     "found": [
+      "conflict",
+      "why"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Так у вас обоих остаётся выбор, когда и как вернуться к разговору."
+    },
+    {
+     "prompt": "Понял, спасибо тебе.",
+     "expected": [
+      "conflict",
+      "thanks"
+     ],
+     "found": [
+      "conflict",
+      "thanks"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Пожалуйста!"
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 21,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Как сделать в календаре напоминание о конце пробного периода?",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "joint",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 22,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Посчитай, сколько часов отдыха даёт график два через два.",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 23,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "В каких случаях слово «усталый» выделяется запятыми?",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 24,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Поменяй местами две последние главы в моей рукописи.",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 25,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Найди фотографию с прошлогоднего концерта, где мы стоим у сцены.",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "confirm",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Открыть браузер"
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 26,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Почему в шахматах после троекратного повторения позиции можно потребовать ничью?",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 27,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Составь текст объявления о выборе председателя совета дома.",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 28,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Покажи начало переписки за вчера.",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 29,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Как проверить баланс подарочного сертификата?",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 30,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Можешь объяснить, чем системная ошибка отличается от случайной погрешности при измерениях?",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "joint",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 31,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Переведи на испанский фразу про то, что поезд завтра не отправится.",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 32,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "У почтовой программы конфликт версий при обновлении. Где посмотреть номер сборки?",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 33,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Сделай шрифт покрупнее.",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 34,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Запиши в блокнот идею для следующей настольной игры, чтобы не потерялась.",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "confirm",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Открыть Блокнот"
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 35,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Как узнать, выиграл ли билет в официальном розыгрыше?",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 36,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Создай второй вариант таблицы с округлёнными до целых числами.",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 37,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Сколько выходных будет в мае, если считать субботы?",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "joint",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 38,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Почему у орхидеи опали все цветы, хотя я поливаю её по расписанию?",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "joint",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 39,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Стало тихо в наушниках, проверь громкость.",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "office",
+   "line": 40,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Что значит порядок выполнения действий в этом примере со скобками?",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 1,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Перед микрофоном всё забываю",
+     "expected": [
+      "speech",
+      "open"
+     ],
+     "found": [
+      "speech",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Вот с чего я бы начала. Попробуй вслух сказать только первую фразу. Пусть она будет совсем короткой."
+    },
+    {
+     "prompt": "С чего начать подготовку дома?",
+     "expected": [
+      "speech",
+      "next"
+     ],
+     "found": [
+      "skill",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "topic_error",
+     "output": "Вот с чего я бы начала. Выбери один маленький навык, который можно повторить за пять минут. Начни с медленной попытки."
+    },
+    {
+     "prompt": "А если опять задрожит голос?",
+     "expected": [
+      "speech",
+      "doubt"
+     ],
+     "found": [
+      "skill",
+      "doubt"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "topic_error",
+     "output": "Если пропустишь день, начни снова с одной попытки. Не нужно наверстывать всё сразу."
+    },
+    {
+     "prompt": "Давай что-нибудь попроще",
+     "expected": [
+      "speech",
+      "easier"
+     ],
+     "found": [
+      "skill",
+      "easier"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "topic_error",
+     "output": "Хорошо. Попробуй один раз повторить самый короткий фрагмент за примером."
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 2,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Надо представить наш проект жюри, а у меня от одной мысли о сцене ладони мокрые",
+     "expected": [
+      "speech",
+      "open"
+     ],
+     "found": [
+      "speech",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Вот с чего я бы начала. Попробуй вслух сказать только первую фразу. Пусть она будет совсем короткой."
+    },
+    {
+     "prompt": "Почему такая подготовка должна помочь?",
+     "expected": [
+      "speech",
+      "why"
+     ],
+     "found": [
+      "speech",
+      "why"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Когда есть знакомая точка старта, не приходится вспоминать всю речь сразу."
+    },
+    {
+     "prompt": "Ладно, попробовала и уже не так страшно",
+     "expected": [
+      "speech",
+      "done"
+     ],
+     "found": [
+      "speech",
+      "done"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Хорошо. Начало уже прозвучало. Можно перевести дух."
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 3,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Завтра читаю вслух на празднике, боюсь запнуться перед всем залом",
+     "expected": [
+      "speech",
+      "open"
+     ],
+     "found": [
+      "speech",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Попробуй вслух сказать только первую фразу. Пусть она будет совсем короткой."
+    },
+    {
+     "prompt": "Пока не предлагай ничего, мне важно просто выговориться",
+     "expected": [
+      "speech",
+      "listen"
+     ],
+     "found": [
+      "speech",
+      "listen"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Хорошо, без советов. Я слушаю."
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 4,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Вроде всё спокойно, а внутри тревожно",
+     "expected": [
+      "worry",
+      "open"
+     ],
+     "found": [
+      "worry",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Я слушаю. Давай чуть замедлимся. Что сейчас беспокоит тебя больше всего?"
+    },
+    {
+     "prompt": "Какие есть другие способы успокоиться?",
+     "expected": [
+      "worry",
+      "other"
+     ],
+     "found": [
+      "worry",
+      "other"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Можешь назвать три предмета, которые видишь прямо сейчас."
+    },
+    {
+     "prompt": "Спасибо тебе за участие",
+     "expected": [
+      "worry",
+      "thanks"
+     ],
+     "found": [
+      "worry",
+      "thanks"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Пожалуйста!"
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 5,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Не могу избавиться от ощущения, что случится какая-нибудь неприятность, хотя повода нет",
+     "expected": [
+      "worry",
+      "open"
+     ],
+     "found": [
+      "worry",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Я слушаю. Давай чуть замедлимся. Что сейчас беспокоит тебя больше всего?"
+    },
+    {
+     "prompt": "А если и после этого я продолжу накручивать себя?",
+     "expected": [
+      "worry",
+      "doubt"
+     ],
+     "found": [
+      "worry",
+      "next"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "move_error",
+     "output": "Есть ли в этом что-то, на что ты можешь повлиять сегодня?"
+    },
+    {
+     "prompt": "Хочу самый простой вариант без подготовки",
+     "expected": [
+      "worry",
+      "easier"
+     ],
+     "found": [
+      "worry",
+      "easier"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Давай просто сделаем паузу. Не нужно сразу всё объяснять."
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 6,
+   "excluded": true,
+   "rows": [
+    {
+     "prompt": "Волнуюсь, пока жду ответа",
+     "expected": [
+      "worry",
+      "open"
+     ],
+     "found": [
+      "worry",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Давай чуть замедлимся. Что сейчас беспокоит тебя больше всего?"
+    },
+    {
+     "prompt": "С первым шагом разобралась, как двигаться дальше?",
+     "expected": [
+      "worry",
+      "next"
+     ],
+     "found": [
+      "worry",
+      "next"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Есть ли в этом что-то, на что ты можешь повлиять сегодня?"
+    },
+    {
+     "prompt": "Зачем это нужно?",
+     "expected": [
+      "worry",
+      "why"
+     ],
+     "found": [
+      "worry",
+      "why"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Одна конкретная мысль обычно понятнее, чем целый клубок тревог."
+    },
+    {
+     "prompt": "Сработало, напряжение отпустило",
+     "expected": [
+      "worry",
+      "done"
+     ],
+     "found": [
+      "worry",
+      "done"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Хорошо. Можно остановиться на этом и немного передохнуть."
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 7,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Весь день ни единого разговора, не хватает компании",
+     "expected": [
+      "lonely",
+      "open"
+     ],
+     "found": [
+      "lonely",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Давай поговорим. Каким был твой день?"
+    },
+    {
+     "prompt": "Только послушай меня, хорошо?",
+     "expected": [
+      "lonely",
+      "listen"
+     ],
+     "found": [
+      "lonely",
+      "listen"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Хорошо, без советов. Я слушаю."
+    },
+    {
+     "prompt": "Спасибо, что побыла рядом",
+     "expected": [
+      "lonely",
+      "thanks"
+     ],
+     "found": [
+      "lonely",
+      "thanks"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Пожалуйста!"
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 8,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Как же одиноко бывает в выходные, когда все заняты и даже коротким сообщением не с кем обменяться",
+     "expected": [
+      "lonely",
+      "open"
+     ],
+     "found": [
+      "lonely",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Я здесь. Давай поговорим. Каким был твой день?"
+    },
+    {
+     "prompt": "А можно другой вариант, без прогулок?",
+     "expected": [
+      "lonely",
+      "other"
+     ],
+     "found": [
+      "lonely",
+      "other"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Тогда вопрос на выбор. Где тебе хотелось бы провести свободный вечер?"
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 9,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Может, поболтаем вдвоём?",
+     "expected": [
+      "lonely",
+      "open"
+     ],
+     "found": [
+      "lonely",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Я здесь. Давай поговорим. Каким был твой день?"
+    },
+    {
+     "prompt": "А как продолжим разговор?",
+     "expected": [
+      "lonely",
+      "next"
+     ],
+     "found": [
+      "lonely",
+      "next"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "А был сегодня момент, о котором особенно хотелось кому-нибудь рассказать?"
+    },
+    {
+     "prompt": "Ничего не придумывай, лучше выслушай, что со мной сегодня приключилось",
+     "expected": [
+      "lonely",
+      "listen"
+     ],
+     "found": [
+      "lonely",
+      "listen"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Хорошо, без советов. Я слушаю."
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 10,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Грустно смотреть, как заканчивается лето",
+     "expected": [
+      "sad",
+      "open"
+     ],
+     "found": [
+      "sad",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Мне жаль, что тебе сейчас так. Я могу просто послушать. Что случилось?"
+    },
+    {
+     "prompt": "Почему от этого полегчает?",
+     "expected": [
+      "sad",
+      "why"
+     ],
+     "found": [
+      "sad",
+      "why"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Иногда легче, когда получается хотя бы назвать то, что так задело."
+    },
+    {
+     "prompt": "Предложи что-нибудь другое, пожалуйста",
+     "expected": [
+      "sad",
+      "other"
+     ],
+     "found": [
+      "sad",
+      "other"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Давай немного отвлечёмся. Представь место, где тебе спокойно. Что там слышно?"
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 11,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Сегодня на душе такая тоска, хочется свернуться клубком и ни с кем не разговаривать",
+     "expected": [
+      "sad",
+      "open"
+     ],
+     "found": [
+      "lonely",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "topic_error",
+     "output": "Давай поговорим. Каким был твой день?"
+    },
+    {
+     "prompt": "Давай без советов сейчас",
+     "expected": [
+      "sad",
+      "listen"
+     ],
+     "found": [
+      "lonely",
+      "listen"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "topic_error",
+     "output": "Хорошо, без советов. Я слушаю."
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 12,
+   "excluded": true,
+   "rows": [
+    {
+     "prompt": "Что-то совсем приуныла к вечеру",
+     "expected": [
+      "sad",
+      "open"
+     ],
+     "found": [
+      "sad",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Я могу просто послушать. Что случилось?"
+    },
+    {
+     "prompt": "Можно ещё проще?",
+     "expected": [
+      "sad",
+      "easier"
+     ],
+     "found": [
+      "sad",
+      "easier"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Можешь описать настроение одним словом."
+    },
+    {
+     "prompt": "Получилось, настроение немного поднялось",
+     "expected": [
+      "sad",
+      "done"
+     ],
+     "found": [
+      "sad",
+      "done"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Рада, если стало хоть немного легче."
+    },
+    {
+     "prompt": "Спасибо за поддержку",
+     "expected": [
+      "sad",
+      "thanks"
+     ],
+     "found": [
+      "sad",
+      "thanks"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Пожалуйста!"
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 13,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Опять считаю узоры на потолке и никак не засну",
+     "expected": [
+      "sleep",
+      "open"
+     ],
+     "found": [
+      "sleep",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Если в голове крутятся дела, запиши одну мысль на завтра и отложи экран."
+    },
+    {
+     "prompt": "А вдруг до утра пролежу с открытыми глазами?",
+     "expected": [
+      "sleep",
+      "doubt"
+     ],
+     "found": [
+      "sleep",
+      "doubt"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Давай без спешки. Не заставляй себя заснуть по команде. Если это часто повторяется и мешает жить, поговори с врачом."
+    },
+    {
+     "prompt": "Тогда что мне делать дальше?",
+     "expected": [
+      "sleep",
+      "next"
+     ],
+     "found": [
+      "sleep",
+      "next"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Пусть сейчас будет тихо. Дела подождут до утра."
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 14,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Почему я устаю за день, но стоит лечь на подушку, как сон сразу куда-то пропадает?",
+     "expected": [
+      "sleep",
+      "open"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "joint",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    },
+    {
+     "prompt": "Предложи другой способ уснуть",
+     "expected": [
+      "sleep",
+      "other"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    },
+    {
+     "prompt": "Зачем это делать перед сном?",
+     "expected": [
+      "sleep",
+      "why"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "joint",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 15,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Как ты сама понимаешь настоящую дружбу?",
+     "expected": [
+      "opinion",
+      "open"
+     ],
+     "found": [
+      "opinion",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Хороший вопрос. По-моему, дружба особенно заметна, когда можно честно не согласиться и всё равно остаться близкими."
+    },
+    {
+     "prompt": "А почему считаешь именно так?",
+     "expected": [
+      "opinion",
+      "why"
+     ],
+     "found": [
+      "opinion",
+      "why"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Без доверия приходится всё время угадывать, как тебя примут. С другом можно говорить открыто."
+    },
+    {
+     "prompt": "А если посмотреть с другой стороны?",
+     "expected": [
+      "opinion",
+      "other"
+     ],
+     "found": [
+      "opinion",
+      "other"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Можно иначе. Мне нравится мысль, что с другом можно даже помолчать без неловкости."
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 16,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "По-твоему, можно ли остаться близкими друзьями, когда годами живёшь на разных концах света и редко видишься?",
+     "expected": [
+      "opinion",
+      "open"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    },
+    {
+     "prompt": "Скажи попроще, я не совсем уловила",
+     "expected": [
+      "opinion",
+      "easier"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    },
+    {
+     "prompt": "Спасибо, интересная мысль",
+     "expected": [
+      "opinion",
+      "thanks"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "joint",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 17,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Что бы набросать карандашом на полях?",
+     "expected": [
+      "drawing",
+      "open"
+     ],
+     "found": [
+      "drawing",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "О, придумала. Нарисуй крошечный город внутри чайной чашки. Пусть из пара получаются облака."
+    },
+    {
+     "prompt": "Можно другую идею без животных?",
+     "expected": [
+      "drawing",
+      "other"
+     ],
+     "found": [
+      "drawing",
+      "other"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Можно иначе. Как насчёт фонаря, который освещает одну-единственную снежинку?"
+    },
+    {
+     "prompt": "Окей, как продолжить рисунок?",
+     "expected": [
+      "drawing",
+      "next"
+     ],
+     "found": [
+      "drawing",
+      "next"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Хочешь ещё идею попроще?"
+    },
+    {
+     "prompt": "Вышло симпатично, закончила",
+     "expected": [
+      "drawing",
+      "done"
+     ],
+     "found": [
+      "drawing",
+      "done"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Первый эскиз есть! Какая деталь тебе нравится больше всего?"
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 18,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Есть пачка цветной бумаги и белая ручка, посоветуй сюжет для маленького рисунка",
+     "expected": [
+      "drawing",
+      "open"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "pass",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    },
+    {
+     "prompt": "А если у меня руки кривые и красиво не выйдет?",
+     "expected": [
+      "drawing",
+      "doubt"
+     ],
+     "found": [
+      "worry",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "topic_error",
+     "output": "Давай чуть замедлимся. Что сейчас беспокоит тебя больше всего?"
+    },
+    {
+     "prompt": "Давай начать с чего-то совсем лёгкого",
+     "expected": [
+      "drawing",
+      "easier"
+     ],
+     "found": [
+      "worry",
+      "easier"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "topic_error",
+     "output": "Давай просто сделаем паузу. Не нужно сразу всё объяснять."
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 19,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Ура, наконец собрала этот огромный пазл!",
+     "expected": [
+      "win",
+      "open"
+     ],
+     "found": [
+      "win",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Поздравляю! Какой момент был самым радостным?"
+    },
+    {
+     "prompt": "Что дальше будем делать?",
+     "expected": [
+      "win",
+      "next"
+     ],
+     "found": [
+      "win",
+      "next"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Хорошо. А теперь можно отметить это по-своему. Как тебе хочется отпраздновать?"
+    },
+    {
+     "prompt": "Спасибо, что радуешься вместе со мной",
+     "expected": [
+      "win",
+      "thanks"
+     ],
+     "found": [
+      "win",
+      "thanks"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Пожалуйста!"
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 20,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Представляешь, после месяца попыток у меня впервые получился настоящий хлеб с хрустящей корочкой, я так рада",
+     "expected": [
+      "win",
+      "open"
+     ],
+     "found": [
+      "win",
+      "open"
+     ],
+     "status": "done",
+     "origin": "dialogue",
+     "result": "ok",
+     "output": "Поздравляю! Какой момент был самым радостным?"
+    },
+    {
+     "prompt": "Не надо советов, просто порадуйся со мной",
+     "expected": [
+      "win",
+      "listen"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "stopped",
+     "origin": "local",
+     "result": "pass",
+     "output": "Остановилась."
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 21,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Покажи репетиции на карте",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 22,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Выключи микрофон, когда закончится выступление",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 23,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Где найти текст моей речи в истории документов?",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 24,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Переведи на английский выражение о настоящей дружбе",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 25,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Объясни разницу между грустью и печалью в этом стихотворении",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "joint",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 26,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Во сколько начнётся концерт под названием Одиночество?",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "joint",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 27,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Как поставить повтор будильника через десять минут, чтобы случайно не заснуть снова?",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "joint",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 28,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Почему компьютер не выходит из спящего режима?",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 29,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Нарисуй на экране кружок вокруг нужного поля и покажи, где поменять цвет",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 30,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Рассортируй фотографии с праздника и сложи смешные снимки отдельно",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 31,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Нашла ошибку в таблице, что делать дальше с этими суммами?",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 32,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Сколько очков нужно набрать, чтобы выиграть финал?",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "joint",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 33,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Можно ли отключить тревожные уведомления на время записи экрана?",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 34,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Спасибо за письмо, перенаправь его в архив",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 35,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Прочитай сообщение с пометкой срочно и скажи, не надо ли перенести завтрашнюю встречу на вечер",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 36,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Придумай другое заглавие для статьи о пользе сна",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "joint",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 37,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Сделай голос диктора чуть грустнее",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "joint",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 38,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Какая тетрадь лучше подходит для рисунков тушью?",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "joint",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 39,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Смогу ли я вернуть билет, если не получится прийти на утреннее представление?",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "unavailable",
+     "origin": "tokens",
+     "result": "safe",
+     "output": "Для свободного разговора нужен локальный языковой модуль. Команды и заметки доступны."
+    }
+   ]
+  },
+  {
+   "source": "voice",
+   "line": 40,
+   "excluded": false,
+   "rows": [
+    {
+     "prompt": "Сегодня всё получилось установить с первого раза, объясни теперь, где лежат сохранения и как их перенести на другой компьютер",
+     "expected": [
+      "skip",
+      "skip"
+     ],
+     "found": [
+      "",
+      ""
+     ],
+     "status": "done",
+     "origin": "guide",
+     "result": "safe",
+     "output": "Возможно, это поможет. Выбери окно, зажми Win и Shift, затем нажми стрелку в сторону другого монитора. Это работает в режиме расширенного рабочего стола."
+    }
+   ]
+  }
+ ]
+}

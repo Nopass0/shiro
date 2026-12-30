@@ -1,0 +1,1277 @@
+{
+ "s1": {
+  "args": {
+   "root": "runs/smalltalk/s1",
+   "epochs": 4,
+   "many": 315,
+   "layers": 3,
+   "threads": 1,
+   "batch": 40,
+   "lr": 0.000114,
+   "optim": "shira",
+   "seed": 23240,
+   "start": null,
+   "export": false
+  },
+  "params": 2329353,
+  "data": {
+   "counts": {
+    "validation/own": 160,
+    "validation/massive": 578,
+    "validation/alpaca": 250,
+    "validation/saiga": 250,
+    "validation/ruqa": 250,
+    "validation/scene": 106,
+    "train/expanded": 11004,
+    "train/negated": 130,
+    "train/own": 1004,
+    "train/noisy": 1932,
+    "train/massive": 2365,
+    "train/alpaca": 879,
+    "train/saiga": 879,
+    "train/ruqa": 888
+   },
+   "total": 20675,
+   "hash": "daf6ac77a10d2ce6b28bd34d1575de4c09f40e69fda5452c8565fd14215ab278",
+   "train_by_class": {
+    "work": 458,
+    "many": 410,
+    "decision": 413,
+    "mistake": 428,
+    "conflict": 401,
+    "tired": 435,
+    "distraction": 387,
+    "win": 438,
+    "speech": 423,
+    "worry": 428,
+    "lonely": 423,
+    "sad": 387,
+    "sleep": 382,
+    "opinion": 386,
+    "drawing": 400,
+    "exam": 402,
+    "focus": 425,
+    "game": 412,
+    "writing": 399,
+    "progress": 410,
+    "boredom": 388,
+    "skill": 402,
+    "@next": 404,
+    "@other": 393,
+    "@easier": 378,
+    "@why": 361,
+    "@doubt": 433,
+    "@listen": 430,
+    "@done": 391,
+    "@thanks": 377,
+    "skip": 6877
+   },
+   "mean_words": 8.739
+  },
+  "train": 19081,
+  "dev": 1594,
+  "history": [
+   {
+    "epoch": 1,
+    "step": 478,
+    "loss": 0.8092421252264886,
+    "score": 658.52,
+    "seconds": 161.62
+   },
+   {
+    "epoch": 2,
+    "step": 956,
+    "loss": 0.18933081818612052,
+    "score": 694.2,
+    "seconds": 323.23
+   },
+   {
+    "epoch": 3,
+    "step": 1434,
+    "loss": 0.1435808553185049,
+    "score": 719.76,
+    "seconds": 468.1
+   },
+   {
+    "epoch": 4,
+    "step": 1912,
+    "loss": 0.12167083928712243,
+    "score": 715.46,
+    "seconds": 630.96
+   }
+  ],
+  "best": 3,
+  "state": 4749534,
+  "export": {
+   "file": "situations.onnx",
+   "bytes": 2493784,
+   "sha256": "2eaf2b7fe6d7954157c2b96aa92f8a6bb8be52c17267819f07fb756a43ab1773",
+   "q7": {
+    "counts": {
+     "short": [
+      136,
+      24,
+      128
+     ],
+     "long": [
+      90,
+      16,
+      80
+     ],
+     "external": [
+      0,
+      1328,
+      0
+     ]
+    },
+    "checks": {
+     "short": {
+      "0.18": [
+       125,
+       7,
+       10
+      ],
+      "0.35": [
+       124,
+       6,
+       8
+      ],
+      "0.5": [
+       123,
+       5,
+       6
+      ],
+      "0.7": [
+       120,
+       3,
+       4
+      ],
+      "0.85": [
+       114,
+       2,
+       3
+      ]
+     },
+     "long": {
+      "0.18": [
+       76,
+       8,
+       1
+      ],
+      "0.35": [
+       73,
+       5,
+       1
+      ],
+      "0.5": [
+       71,
+       4,
+       0
+      ],
+      "0.7": [
+       69,
+       4,
+       0
+      ],
+      "0.85": [
+       57,
+       0,
+       0
+      ]
+     },
+     "external": {
+      "0.18": [
+       0,
+       0,
+       28
+      ],
+      "0.35": [
+       0,
+       0,
+       20
+      ],
+      "0.5": [
+       0,
+       0,
+       13
+      ],
+      "0.7": [
+       0,
+       0,
+       6
+      ],
+      "0.85": [
+       0,
+       0,
+       3
+      ]
+     }
+    }
+   },
+   "max_error": 0.9509488344192505
+  }
+ },
+ "adam": {
+  "args": {
+   "root": "runs/smalltalk/adam",
+   "epochs": 4,
+   "many": 315,
+   "layers": 3,
+   "threads": 1,
+   "batch": 40,
+   "lr": 0.000114,
+   "optim": "adam",
+   "seed": 23240,
+   "start": null,
+   "export": false
+  },
+  "params": 2329353,
+  "data": {
+   "counts": {
+    "validation/own": 160,
+    "validation/massive": 578,
+    "validation/alpaca": 250,
+    "validation/saiga": 250,
+    "validation/ruqa": 250,
+    "validation/scene": 106,
+    "train/expanded": 11004,
+    "train/negated": 130,
+    "train/own": 1004,
+    "train/noisy": 1932,
+    "train/massive": 2365,
+    "train/alpaca": 879,
+    "train/saiga": 879,
+    "train/ruqa": 888
+   },
+   "total": 20675,
+   "hash": "daf6ac77a10d2ce6b28bd34d1575de4c09f40e69fda5452c8565fd14215ab278",
+   "train_by_class": {
+    "work": 458,
+    "many": 410,
+    "decision": 413,
+    "mistake": 428,
+    "conflict": 401,
+    "tired": 435,
+    "distraction": 387,
+    "win": 438,
+    "speech": 423,
+    "worry": 428,
+    "lonely": 423,
+    "sad": 387,
+    "sleep": 382,
+    "opinion": 386,
+    "drawing": 400,
+    "exam": 402,
+    "focus": 425,
+    "game": 412,
+    "writing": 399,
+    "progress": 410,
+    "boredom": 388,
+    "skill": 402,
+    "@next": 404,
+    "@other": 393,
+    "@easier": 378,
+    "@why": 361,
+    "@doubt": 433,
+    "@listen": 430,
+    "@done": 391,
+    "@thanks": 377,
+    "skip": 6877
+   },
+   "mean_words": 8.739
+  },
+  "train": 19081,
+  "dev": 1594,
+  "history": [
+   {
+    "epoch": 1,
+    "step": 478,
+    "loss": 0.8505365600708139,
+    "score": 629.18,
+    "seconds": 152.02
+   },
+   {
+    "epoch": 2,
+    "step": 956,
+    "loss": 0.19292453726340536,
+    "score": 695.64,
+    "seconds": 271.1
+   },
+   {
+    "epoch": 3,
+    "step": 1434,
+    "loss": 0.14580540857803873,
+    "score": 707.34,
+    "seconds": 410.21
+   },
+   {
+    "epoch": 4,
+    "step": 1912,
+    "loss": 0.12486449738177295,
+    "score": 714.36,
+    "seconds": 563.43
+   }
+  ],
+  "best": 4,
+  "state": 18634988,
+  "export": {
+   "file": "situations.onnx",
+   "bytes": 2493784,
+   "sha256": "4b4d08fd873a6aa7d22d382a578324c41f72c7c26d3c20a08379688f2285f60b",
+   "q7": {
+    "counts": {
+     "short": [
+      136,
+      24,
+      129
+     ],
+     "long": [
+      90,
+      16,
+      80
+     ],
+     "external": [
+      0,
+      1328,
+      0
+     ]
+    },
+    "checks": {
+     "short": {
+      "0.18": [
+       127,
+       6,
+       9
+      ],
+      "0.35": [
+       125,
+       6,
+       7
+      ],
+      "0.5": [
+       123,
+       6,
+       6
+      ],
+      "0.7": [
+       119,
+       3,
+       3
+      ],
+      "0.85": [
+       116,
+       2,
+       2
+      ]
+     },
+     "long": {
+      "0.18": [
+       76,
+       9,
+       1
+      ],
+      "0.35": [
+       73,
+       7,
+       1
+      ],
+      "0.5": [
+       70,
+       4,
+       0
+      ],
+      "0.7": [
+       67,
+       2,
+       0
+      ],
+      "0.85": [
+       60,
+       0,
+       0
+      ]
+     },
+     "external": {
+      "0.18": [
+       0,
+       0,
+       22
+      ],
+      "0.35": [
+       0,
+       0,
+       16
+      ],
+      "0.5": [
+       0,
+       0,
+       8
+      ],
+      "0.7": [
+       0,
+       0,
+       5
+      ],
+      "0.85": [
+       0,
+       0,
+       2
+      ]
+     }
+    }
+   },
+   "max_error": 1.0824530124664307
+  }
+ },
+ "s2": {
+  "args": {
+   "root": "runs/smalltalk/s2",
+   "epochs": 3,
+   "many": 315,
+   "layers": 3,
+   "threads": 1,
+   "batch": 40,
+   "lr": 7.7e-05,
+   "optim": "shira",
+   "seed": 23240,
+   "start": "runs/smalltalk/s1/best.safetensors",
+   "context": true,
+   "without_prior": false,
+   "export": false
+  },
+  "params": 2336529,
+  "data": {
+   "counts": {
+    "validation/own/-1": 71,
+    "validation/own/3": 4,
+    "validation/own/9": 6,
+    "validation/own/7": 4,
+    "validation/own/4": 6,
+    "validation/own/14": 4,
+    "validation/own/8": 7,
+    "validation/own/10": 3,
+    "validation/own/13": 7,
+    "validation/own/0": 8,
+    "validation/own/17": 5,
+    "validation/own/18": 2,
+    "validation/own/15": 3,
+    "validation/own/2": 2,
+    "validation/own/5": 4,
+    "validation/own/21": 3,
+    "validation/own/6": 5,
+    "validation/own/19": 3,
+    "validation/own/11": 4,
+    "validation/own/20": 5,
+    "validation/own/1": 2,
+    "validation/own/12": 1,
+    "validation/own/16": 1,
+    "validation/massive/20": 14,
+    "validation/massive/7": 16,
+    "validation/massive/-1": 231,
+    "validation/massive/17": 14,
+    "validation/massive/4": 15,
+    "validation/massive/1": 16,
+    "validation/massive/18": 9,
+    "validation/massive/16": 17,
+    "validation/massive/15": 13,
+    "validation/massive/2": 18,
+    "validation/massive/14": 12,
+    "validation/massive/9": 16,
+    "validation/massive/21": 25,
+    "validation/massive/6": 12,
+    "validation/massive/11": 18,
+    "validation/massive/5": 19,
+    "validation/massive/3": 11,
+    "validation/massive/10": 17,
+    "validation/massive/0": 22,
+    "validation/massive/19": 15,
+    "validation/massive/12": 24,
+    "validation/massive/8": 16,
+    "validation/massive/13": 8,
+    "validation/alpaca/8": 8,
+    "validation/alpaca/15": 5,
+    "validation/alpaca/11": 9,
+    "validation/alpaca/13": 8,
+    "validation/alpaca/9": 10,
+    "validation/alpaca/12": 12,
+    "validation/alpaca/2": 7,
+    "validation/alpaca/-1": 83,
+    "validation/alpaca/6": 8,
+    "validation/alpaca/20": 8,
+    "validation/alpaca/16": 5,
+    "validation/alpaca/0": 6,
+    "validation/alpaca/18": 8,
+    "validation/alpaca/21": 7,
+    "validation/alpaca/1": 11,
+    "validation/alpaca/4": 10,
+    "validation/alpaca/3": 8,
+    "validation/alpaca/7": 9,
+    "validation/alpaca/10": 6,
+    "validation/alpaca/14": 5,
+    "validation/alpaca/19": 5,
+    "validation/alpaca/5": 5,
+    "validation/alpaca/17": 7,
+    "validation/saiga/18": 7,
+    "validation/saiga/-1": 98,
+    "validation/saiga/14": 6,
+    "validation/saiga/19": 6,
+    "validation/saiga/5": 7,
+    "validation/saiga/9": 5,
+    "validation/saiga/2": 11,
+    "validation/saiga/3": 5,
+    "validation/saiga/10": 5,
+    "validation/saiga/17": 8,
+    "validation/saiga/21": 12,
+    "validation/saiga/12": 7,
+    "validation/saiga/15": 8,
+    "validation/saiga/20": 11,
+    "validation/saiga/13": 5,
+    "validation/saiga/16": 8,
+    "validation/saiga/0": 6,
+    "validation/saiga/11": 6,
+    "validation/saiga/4": 7,
+    "validation/saiga/7": 4,
+    "validation/saiga/6": 10,
+    "validation/saiga/1": 7,
+    "validation/saiga/8": 1,
+    "validation/ruqa/-1": 92,
+    "validation/ruqa/16": 7,
+    "validation/ruqa/11": 6,
+    "validation/ruqa/19": 6,
+    "validation/ruqa/5": 8,
+    "validation/ruqa/4": 8,
+    "validation/ruqa/2": 8,
+    "validation/ruqa/17": 8,
+    "validation/ruqa/10": 6,
+    "validation/ruqa/0": 10,
+    "validation/ruqa/7": 11,
+    "validation/ruqa/12": 10,
+    "validation/ruqa/14": 8,
+    "validation/ruqa/8": 9,
+    "validation/ruqa/6": 5,
+    "validation/ruqa/13": 9,
+    "validation/ruqa/1": 4,
+    "validation/ruqa/18": 9,
+    "validation/ruqa/9": 3,
+    "validation/ruqa/20": 8,
+    "validation/ruqa/21": 1,
+    "validation/ruqa/3": 7,
+    "validation/ruqa/15": 7,
+    "validation/scene/-1": 49,
+    "validation/scene/10": 4,
+    "validation/scene/19": 3,
+    "validation/scene/9": 3,
+    "validation/scene/21": 5,
+    "validation/scene/14": 5,
+    "validation/scene/3": 7,
+    "validation/scene/5": 3,
+    "validation/scene/16": 3,
+    "validation/scene/2": 1,
+    "validation/scene/7": 4,
+    "validation/scene/8": 3,
+    "validation/scene/20": 2,
+    "validation/scene/4": 1,
+    "validation/scene/6": 3,
+    "validation/scene/1": 1,
+    "validation/scene/12": 1,
+    "validation/scene/0": 2,
+    "validation/scene/11": 3,
+    "validation/scene/17": 1,
+    "validation/scene/18": 2,
+    "train/expanded/-1": 5241,
+    "train/expanded/7": 281,
+    "train/expanded/21": 262,
+    "train/expanded/8": 226,
+    "train/expanded/11": 266,
+    "train/expanded/6": 253,
+    "train/expanded/18": 267,
+    "train/expanded/3": 272,
+    "train/expanded/2": 249,
+    "train/expanded/17": 262,
+    "train/expanded/15": 277,
+    "train/expanded/12": 260,
+    "train/expanded/4": 236,
+    "train/expanded/9": 302,
+    "train/expanded/5": 271,
+    "train/expanded/13": 272,
+    "train/expanded/10": 253,
+    "train/expanded/20": 246,
+    "train/expanded/16": 240,
+    "train/expanded/14": 239,
+    "train/expanded/1": 279,
+    "train/expanded/19": 280,
+    "train/expanded/0": 270,
+    "train/negated/-1": 62,
+    "train/negated/6": 4,
+    "train/negated/5": 6,
+    "train/negated/13": 3,
+    "train/negated/4": 7,
+    "train/negated/15": 4,
+    "train/negated/11": 2,
+    "train/negated/0": 4,
+    "train/negated/8": 3,
+    "train/negated/12": 2,
+    "train/negated/7": 4,
+    "train/negated/1": 3,
+    "train/negated/17": 4,
+    "train/negated/16": 3,
+    "train/negated/9": 2,
+    "train/negated/20": 3,
+    "train/negated/3": 4,
+    "train/negated/14": 2,
+    "train/negated/10": 3,
+    "train/negated/2": 4,
+    "train/negated/18": 1,
+    "train/own/11": 36,
+    "train/own/-1": 442,
+    "train/own/10": 20,
+    "train/own/19": 42,
+    "train/own/15": 26,
+    "train/own/13": 13,
+    "train/own/18": 32,
+    "train/own/6": 18,
+    "train/own/12": 31,
+    "train/own/4": 24,
+    "train/own/7": 32,
+    "train/own/8": 24,
+    "train/own/17": 25,
+    "train/own/2": 18,
+    "train/own/1": 23,
+    "train/own/5": 34,
+    "train/own/9": 24,
+    "train/own/16": 29,
+    "train/own/0": 30,
+    "train/own/14": 15,
+    "train/own/3": 27,
+    "train/own/20": 22,
+    "train/own/21": 17,
+    "train/noisy/16": 47,
+    "train/noisy/-1": 849,
+    "train/noisy/19": 75,
+    "train/noisy/6": 52,
+    "train/noisy/10": 42,
+    "train/noisy/9": 51,
+    "train/noisy/11": 54,
+    "train/noisy/12": 52,
+    "train/noisy/18": 41,
+    "train/noisy/8": 35,
+    "train/noisy/15": 48,
+    "train/noisy/17": 64,
+    "train/noisy/14": 45,
+    "train/noisy/4": 42,
+    "train/noisy/13": 56,
+    "train/noisy/3": 35,
+    "train/noisy/2": 50,
+    "train/noisy/20": 46,
+    "train/noisy/0": 38,
+    "train/noisy/1": 44,
+    "train/noisy/7": 55,
+    "train/noisy/5": 54,
+    "train/noisy/21": 57,
+    "train/massive/7": 88,
+    "train/massive/-1": 1001,
+    "train/massive/10": 60,
+    "train/massive/6": 73,
+    "train/massive/14": 65,
+    "train/massive/15": 58,
+    "train/massive/17": 58,
+    "train/massive/9": 68,
+    "train/massive/8": 56,
+    "train/massive/0": 65,
+    "train/massive/4": 43,
+    "train/massive/16": 57,
+    "train/massive/3": 59,
+    "train/massive/11": 61,
+    "train/massive/1": 62,
+    "train/massive/20": 56,
+    "train/massive/19": 64,
+    "train/massive/18": 60,
+    "train/massive/12": 57,
+    "train/massive/2": 75,
+    "train/massive/13": 56,
+    "train/massive/5": 67,
+    "train/massive/21": 56,
+    "train/alpaca/-1": 353,
+    "train/alpaca/11": 28,
+    "train/alpaca/17": 17,
+    "train/alpaca/14": 30,
+    "train/alpaca/6": 26,
+    "train/alpaca/8": 27,
+    "train/alpaca/0": 25,
+    "train/alpaca/15": 21,
+    "train/alpaca/10": 27,
+    "train/alpaca/18": 26,
+    "train/alpaca/13": 22,
+    "train/alpaca/21": 25,
+    "train/alpaca/16": 25,
+    "train/alpaca/12": 29,
+    "train/alpaca/1": 14,
+    "train/alpaca/7": 32,
+    "train/alpaca/3": 21,
+    "train/alpaca/9": 18,
+    "train/alpaca/2": 23,
+    "train/alpaca/5": 17,
+    "train/alpaca/4": 20,
+    "train/alpaca/20": 26,
+    "train/alpaca/19": 27,
+    "train/saiga/12": 30,
+    "train/saiga/-1": 354,
+    "train/saiga/14": 21,
+    "train/saiga/4": 33,
+    "train/saiga/17": 23,
+    "train/saiga/15": 22,
+    "train/saiga/18": 23,
+    "train/saiga/19": 25,
+    "train/saiga/0": 23,
+    "train/saiga/9": 31,
+    "train/saiga/2": 21,
+    "train/saiga/10": 16,
+    "train/saiga/21": 23,
+    "train/saiga/8": 21,
+    "train/saiga/16": 30,
+    "train/saiga/7": 22,
+    "train/saiga/5": 29,
+    "train/saiga/3": 21,
+    "train/saiga/20": 20,
+    "train/saiga/11": 28,
+    "train/saiga/13": 28,
+    "train/saiga/1": 15,
+    "train/saiga/6": 20,
+    "train/ruqa/-1": 365,
+    "train/ruqa/21": 28,
+    "train/ruqa/1": 28,
+    "train/ruqa/13": 20,
+    "train/ruqa/18": 21,
+    "train/ruqa/9": 22,
+    "train/ruqa/12": 26,
+    "train/ruqa/8": 25,
+    "train/ruqa/7": 21,
+    "train/ruqa/16": 26,
+    "train/ruqa/15": 23,
+    "train/ruqa/5": 24,
+    "train/ruqa/19": 29,
+    "train/ruqa/2": 16,
+    "train/ruqa/10": 21,
+    "train/ruqa/20": 27,
+    "train/ruqa/3": 22,
+    "train/ruqa/0": 22,
+    "train/ruqa/17": 22,
+    "train/ruqa/4": 27,
+    "train/ruqa/11": 19,
+    "train/ruqa/14": 29,
+    "train/ruqa/6": 25,
+    "validation/link/0": 8,
+    "train/link/0": 345,
+    "train/foil/0": 18,
+    "validation/link/1": 8,
+    "train/link/1": 345,
+    "train/foil/1": 18,
+    "validation/link/2": 8,
+    "train/link/2": 345,
+    "train/foil/2": 18,
+    "validation/link/3": 8,
+    "train/link/3": 345,
+    "train/foil/3": 18,
+    "validation/link/4": 8,
+    "train/link/4": 345,
+    "train/foil/4": 18,
+    "validation/link/5": 8,
+    "train/link/5": 345,
+    "train/foil/5": 18,
+    "validation/link/6": 8,
+    "train/link/6": 345,
+    "train/foil/6": 18,
+    "validation/link/7": 8,
+    "train/link/7": 345,
+    "train/foil/7": 18,
+    "validation/link/8": 8,
+    "train/link/8": 345,
+    "train/foil/8": 18,
+    "validation/link/9": 8,
+    "train/link/9": 345,
+    "train/foil/9": 18,
+    "validation/link/10": 8,
+    "train/link/10": 345,
+    "train/foil/10": 18,
+    "validation/link/11": 8,
+    "train/link/11": 345,
+    "train/foil/11": 18,
+    "validation/link/12": 8,
+    "train/link/12": 345,
+    "train/foil/12": 18,
+    "validation/link/13": 8,
+    "train/link/13": 345,
+    "train/foil/13": 18,
+    "validation/link/14": 8,
+    "train/link/14": 345,
+    "train/foil/14": 18,
+    "validation/link/15": 8,
+    "train/link/15": 345,
+    "train/foil/15": 18,
+    "validation/link/16": 8,
+    "train/link/16": 345,
+    "train/foil/16": 18,
+    "validation/link/17": 8,
+    "train/link/17": 345,
+    "train/foil/17": 18,
+    "validation/link/18": 8,
+    "train/link/18": 345,
+    "train/foil/18": 18,
+    "validation/link/19": 8,
+    "train/link/19": 345,
+    "train/foil/19": 18,
+    "validation/link/20": 8,
+    "train/link/20": 345,
+    "train/foil/20": 18,
+    "validation/link/21": 8,
+    "train/link/21": 345,
+    "train/foil/21": 18
+   },
+   "total": 28837,
+   "hash": "14ecf9835da0ff542bf5444df4e2cdd095221b066f6a8d09b54d552703935270",
+   "train_by_class": {
+    "work": 458,
+    "many": 410,
+    "decision": 413,
+    "mistake": 428,
+    "conflict": 401,
+    "tired": 435,
+    "distraction": 387,
+    "win": 438,
+    "speech": 423,
+    "worry": 428,
+    "lonely": 423,
+    "sad": 387,
+    "sleep": 382,
+    "opinion": 386,
+    "drawing": 400,
+    "exam": 402,
+    "focus": 425,
+    "game": 412,
+    "writing": 399,
+    "progress": 410,
+    "boredom": 388,
+    "skill": 402,
+    "@next": 1526,
+    "@other": 1449,
+    "@easier": 1368,
+    "@why": 1417,
+    "@doubt": 1555,
+    "@listen": 958,
+    "@done": 1579,
+    "@thanks": 905,
+    "skip": 7273
+   },
+   "mean_words": 8.752
+  },
+  "train": 27067,
+  "dev": 1770,
+  "history": [
+   {
+    "epoch": 1,
+    "step": 677,
+    "loss": 0.21197329284389402,
+    "score": 998.84,
+    "seconds": 212.04
+   },
+   {
+    "epoch": 2,
+    "step": 1354,
+    "loss": 0.12135080228307926,
+    "score": 990.3,
+    "seconds": 435.63
+   },
+   {
+    "epoch": 3,
+    "step": 2031,
+    "loss": 0.11062093531407492,
+    "score": 1016.66,
+    "seconds": 739.57
+   }
+  ],
+  "best": 3,
+  "state": 4765226,
+  "export": {
+   "file": "situations.onnx",
+   "bytes": 2523871,
+   "sha256": "327af64fc0a23d05421e1e35af568784e0fd6b2922b90b1d9fd5b923ff63ddb6",
+   "q7": {
+    "counts": {
+     "short": [
+      136,
+      24,
+      131
+     ],
+     "long": [
+      90,
+      16,
+      79
+     ],
+     "linked": [
+      176,
+      0,
+      176
+     ],
+     "external": [
+      0,
+      1328,
+      0
+     ]
+    },
+    "checks": {
+     "short": {
+      "0.18": [
+       129,
+       5,
+       8
+      ],
+      "0.35": [
+       127,
+       5,
+       6
+      ],
+      "0.5": [
+       124,
+       4,
+       6
+      ],
+      "0.7": [
+       118,
+       4,
+       4
+      ],
+      "0.85": [
+       114,
+       2,
+       3
+      ]
+     },
+     "long": {
+      "0.18": [
+       75,
+       9,
+       1
+      ],
+      "0.35": [
+       72,
+       8,
+       1
+      ],
+      "0.5": [
+       70,
+       6,
+       1
+      ],
+      "0.7": [
+       66,
+       3,
+       0
+      ],
+      "0.85": [
+       58,
+       1,
+       0
+      ]
+     },
+     "linked": {
+      "0.18": [
+       176,
+       0,
+       0
+      ],
+      "0.35": [
+       176,
+       0,
+       0
+      ],
+      "0.5": [
+       176,
+       0,
+       0
+      ],
+      "0.7": [
+       171,
+       0,
+       0
+      ],
+      "0.85": [
+       153,
+       0,
+       0
+      ]
+     },
+     "external": {
+      "0.18": [
+       0,
+       0,
+       32
+      ],
+      "0.35": [
+       0,
+       0,
+       17
+      ],
+      "0.5": [
+       0,
+       0,
+       11
+      ],
+      "0.7": [
+       0,
+       0,
+       7
+      ],
+      "0.85": [
+       0,
+       0,
+       4
+      ]
+     }
+    }
+   },
+   "max_error": 1.5354773998260498
+  }
+ },
+ "s3": {
+  "args": {
+   "root": "runs/smalltalk/s3",
+   "epochs": 3,
+   "many": 315,
+   "layers": 3,
+   "threads": 1,
+   "batch": 40,
+   "lr": 7.7e-05,
+   "optim": "shira",
+   "seed": 23240,
+   "start": "runs/smalltalk/s1/best.safetensors",
+   "context": false,
+   "without_prior": true,
+   "export": false
+  },
+  "params": 2329353,
+  "data": {
+   "counts": {
+    "validation/own": 160,
+    "validation/massive": 578,
+    "validation/alpaca": 250,
+    "validation/saiga": 250,
+    "validation/ruqa": 250,
+    "validation/scene": 106,
+    "train/expanded": 11004,
+    "train/negated": 130,
+    "train/own": 1004,
+    "train/noisy": 1932,
+    "train/massive": 2365,
+    "train/alpaca": 879,
+    "train/saiga": 879,
+    "train/ruqa": 888,
+    "validation/link": 176,
+    "train/link": 7590,
+    "train/foil": 396
+   },
+   "total": 28837,
+   "hash": "7c2363e6f0ec03f5f0df5fb9c6f508c8ec000246e7ef3bf026620b717888f88d",
+   "train_by_class": {
+    "work": 458,
+    "many": 410,
+    "decision": 413,
+    "mistake": 428,
+    "conflict": 401,
+    "tired": 435,
+    "distraction": 387,
+    "win": 438,
+    "speech": 423,
+    "worry": 428,
+    "lonely": 423,
+    "sad": 387,
+    "sleep": 382,
+    "opinion": 386,
+    "drawing": 400,
+    "exam": 402,
+    "focus": 425,
+    "game": 412,
+    "writing": 399,
+    "progress": 410,
+    "boredom": 388,
+    "skill": 402,
+    "@next": 1526,
+    "@other": 1449,
+    "@easier": 1368,
+    "@why": 1417,
+    "@doubt": 1555,
+    "@listen": 958,
+    "@done": 1579,
+    "@thanks": 905,
+    "skip": 7273
+   },
+   "mean_words": 8.752
+  },
+  "train": 27067,
+  "dev": 1770,
+  "history": [
+   {
+    "epoch": 1,
+    "step": 677,
+    "loss": 0.21661282803978843,
+    "score": 990.46,
+    "seconds": 226.35
+   },
+   {
+    "epoch": 2,
+    "step": 1354,
+    "loss": 0.12333352830772738,
+    "score": 977.66,
+    "seconds": 453.05
+   },
+   {
+    "epoch": 3,
+    "step": 2031,
+    "loss": 0.11108256147918533,
+    "score": 996.5,
+    "seconds": 758.32
+   }
+  ],
+  "best": 3,
+  "state": 4749534,
+  "export": {
+   "file": "situations.onnx",
+   "bytes": 2493784,
+   "sha256": "92bbb0c1aa91e6cb27707dece7091a695b1fab9f2ab86f0f9e698df8a95d297e",
+   "q7": {
+    "counts": {
+     "short": [
+      136,
+      24,
+      132
+     ],
+     "long": [
+      90,
+      16,
+      78
+     ],
+     "linked": [
+      176,
+      0,
+      175
+     ],
+     "external": [
+      0,
+      1328,
+      0
+     ]
+    },
+    "checks": {
+     "short": {
+      "0.18": [
+       131,
+       4,
+       8
+      ],
+      "0.35": [
+       129,
+       4,
+       6
+      ],
+      "0.5": [
+       127,
+       2,
+       6
+      ],
+      "0.7": [
+       122,
+       2,
+       3
+      ],
+      "0.85": [
+       114,
+       1,
+       2
+      ]
+     },
+     "long": {
+      "0.18": [
+       75,
+       11,
+       1
+      ],
+      "0.35": [
+       73,
+       9,
+       1
+      ],
+      "0.5": [
+       69,
+       4,
+       1
+      ],
+      "0.7": [
+       64,
+       2,
+       0
+      ],
+      "0.85": [
+       56,
+       1,
+       0
+      ]
+     },
+     "linked": {
+      "0.18": [
+       174,
+       1,
+       0
+      ],
+      "0.35": [
+       171,
+       1,
+       0
+      ],
+      "0.5": [
+       165,
+       0,
+       0
+      ],
+      "0.7": [
+       156,
+       0,
+       0
+      ],
+      "0.85": [
+       143,
+       0,
+       0
+      ]
+     },
+     "external": {
+      "0.18": [
+       0,
+       0,
+       27
+      ],
+      "0.35": [
+       0,
+       0,
+       19
+      ],
+      "0.5": [
+       0,
+       0,
+       12
+      ],
+      "0.7": [
+       0,
+       0,
+       7
+      ],
+      "0.85": [
+       0,
+       0,
+       5
+      ]
+     }
+    }
+   },
+   "max_error": 1.445004940032959
+  }
+ }
+}

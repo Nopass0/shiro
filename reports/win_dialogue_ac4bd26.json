@@ -1,0 +1,745 @@
+{
+ "trials": 6,
+ "passed": 6,
+ "mic_to_pause": {
+  "n": 6,
+  "median_ms": 123.905,
+  "p95_ms": 226.31,
+  "max_ms": 256.12
+ },
+ "speech_end_to_first_playout": {
+  "n": 18,
+  "median_ms": 619.125,
+  "p95_ms": 702.697,
+  "max_ms": 772.04
+ },
+ "peak_mib_max": 469.64,
+ "recordings": [
+  {
+   "scenario": "voiceart",
+   "voice": "dmitri",
+   "input_is_generated": true,
+   "near_end_sha256": "1dfd03b4f2eb4780ac41cdc704875ccdb1350d2cc60d73af68e9e18a5b7aa7f2",
+   "session_sha256": "146085a2724848bd3dff19c2b102b2cb919b5e7d806728a7a75376a145268616",
+   "log_sha256": "fb1db871897e03bbdf65041f465e90a59e0212ceea0fbbfb997e5aed84f2983b",
+   "cold_ms": 4219.919,
+   "turns": [
+    {
+     "expected_input": "Не могу придумать, что нарисовать.",
+     "heard": "не могу придумать что нарисовать",
+     "response": "О, придумала. Нарисуй крошечный город внутри чайной чашки. Пусть из пара получаются облака.",
+     "intent": null,
+     "source": null,
+     "prepared": 2865,
+     "model_ms": 19.52,
+     "onset": 809.56,
+     "last_voice_ms": 2337.92,
+     "reply_start": 3028.38,
+     "last_reply_ms": 3407.98,
+     "last_voice_to_sound": 690.46,
+     "topic": "drawing",
+     "move": "open",
+     "tokens": [
+      14,
+      0,
+      0,
+      1,
+      0
+     ],
+     "style": "neutral",
+     "delivery": "neutral"
+    },
+    {
+     "expected_input": "А можно что-то проще?",
+     "heard": "а можно чтото проще",
+     "response": "Хорошо. Тогда просто чашка и завиток пара над ней.",
+     "intent": null,
+     "source": null,
+     "prepared": 5179,
+     "model_ms": 12.95,
+     "onset": 3664.75,
+     "last_voice_ms": 4677.04,
+     "reply_start": 5302.29,
+     "last_reply_ms": 8653.42,
+     "last_voice_to_sound": 625.25,
+     "topic": "drawing",
+     "move": "easier",
+     "tokens": [
+      14,
+      2,
+      2,
+      2,
+      0
+     ],
+     "style": "neutral",
+     "delivery": "neutral"
+    },
+    {
+     "expected_input": "Предложи другой вариант.",
+     "heard": "предоложи другой вариант",
+     "response": "Можно иначе. Как насчёт фонаря, который освещает одну-единственную снежинку?",
+     "intent": null,
+     "source": null,
+     "prepared": 13042,
+     "model_ms": 10.94,
+     "onset": 11351.75,
+     "last_voice_ms": 12425.35,
+     "reply_start": 13197.39,
+     "last_reply_ms": 18337.22,
+     "last_voice_to_sound": 772.04,
+     "topic": "drawing",
+     "move": "other",
+     "tokens": [
+      14,
+      3,
+      3,
+      6,
+      0
+     ],
+     "style": "neutral",
+     "delivery": "neutral"
+    }
+   ],
+   "overlap": true,
+   "hold_after_user_ms": 111.25,
+   "last_render_ms": 3774.58,
+   "held_silent": true,
+   "held_range": [
+    3776,
+    5168
+   ],
+   "echo_coefficient": 0.09000000357627869,
+   "late_callbacks": 0,
+   "peak_late_ms": 5.616,
+   "process": {
+    "platform": "Windows-2025Server-10.0.26100-SP0",
+    "cpu": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+    "affinity": 4,
+    "peak_by_counter": {
+     "t_ms": 38938.0,
+     "processes": 7,
+     "rss_sum": 491978752,
+     "private_committed_win": 485863424,
+     "threads": 46,
+     "harness_rss": 30568448,
+     "children_rss": 468459520,
+     "cpu_sum_ms": 8937.5
+    },
+    "returncode": 0
+   },
+   "lost": {
+    "capture": 0,
+    "output": 0,
+    "transport": 0
+   },
+   "warning": "",
+   "verified_answer": true,
+   "verified_session": true
+  },
+  {
+   "scenario": "voicepitch",
+   "voice": "dmitri",
+   "input_is_generated": true,
+   "near_end_sha256": "ceed8b3e9f2a769b55d1ec595ac0aa37899bc011d6fe810c1c345d21d06bfe24",
+   "session_sha256": "4e23f088b815c255d5fe1f54b0ca9ed9954dae22fbe9f686befa9793ba0f678f",
+   "log_sha256": "276b3a3d8c34f7a869b0ac42b5fca7a2144de4f1a34d4204c2e9b92bf2d9a74f",
+   "cold_ms": 3543.834,
+   "turns": [
+    {
+     "expected_input": "Я волнуюсь перед выступлением.",
+     "heard": "я волнуюсь вперед выступлением",
+     "response": "Попробуй вслух сказать только первую фразу. Пусть она будет совсем короткой.",
+     "intent": null,
+     "source": null,
+     "prepared": 2841,
+     "model_ms": 21.6,
+     "onset": 820.25,
+     "last_voice_ms": 2343.54,
+     "reply_start": 2995.35,
+     "last_reply_ms": 3375.98,
+     "last_voice_to_sound": 651.81,
+     "topic": "speech",
+     "move": "open",
+     "tokens": [
+      8,
+      0,
+      0,
+      0,
+      0
+     ],
+     "style": "calm",
+     "delivery": "calm"
+    },
+    {
+     "expected_input": "А если я всё забуду?",
+     "heard": "а если я все забуду",
+     "response": "Давай без спешки. Если собьёшься, сделай паузу и загляни в подсказку. Хватит трёх опорных слов.",
+     "intent": null,
+     "source": null,
+     "prepared": 5290,
+     "model_ms": 11.04,
+     "onset": 3632.25,
+     "last_voice_ms": 4807.42,
+     "reply_start": 5434.44,
+     "last_reply_ms": 11823.52,
+     "last_voice_to_sound": 627.02,
+     "topic": "speech",
+     "move": "doubt",
+     "tokens": [
+      8,
+      4,
+      4,
+      4,
+      0
+     ],
+     "style": "calm",
+     "delivery": "calm"
+    },
+    {
+     "expected_input": "Почему именно так?",
+     "heard": "почему именно так",
+     "response": "Когда есть знакомая точка старта, не приходится вспоминать всю речь сразу.",
+     "intent": null,
+     "source": null,
+     "prepared": 13479,
+     "model_ms": 7.72,
+     "onset": 12061.69,
+     "last_voice_ms": 13000.79,
+     "reply_start": 13619.79,
+     "last_reply_ms": 18394.12,
+     "last_voice_to_sound": 619.0,
+     "topic": "speech",
+     "move": "why",
+     "tokens": [
+      8,
+      5,
+      5,
+      0,
+      0
+     ],
+     "style": "bright",
+     "delivery": "bright"
+    }
+   ],
+   "overlap": true,
+   "hold_after_user_ms": 111.75,
+   "last_render_ms": 3743.35,
+   "held_silent": true,
+   "held_range": [
+    3744,
+    5280
+   ],
+   "echo_coefficient": 0.09000000357627869,
+   "late_callbacks": 0,
+   "peak_late_ms": 1.614,
+   "process": {
+    "platform": "Windows-2025Server-10.0.26100-SP0",
+    "cpu": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+    "affinity": 4,
+    "peak_by_counter": {
+     "t_ms": 37734.0,
+     "processes": 7,
+     "rss_sum": 492453888,
+     "private_committed_win": 484925440,
+     "threads": 46,
+     "harness_rss": 30740480,
+     "children_rss": 468172800,
+     "cpu_sum_ms": 8062.5
+    },
+    "returncode": 0
+   },
+   "lost": {
+    "capture": 0,
+    "output": 0,
+    "transport": 0
+   },
+   "warning": "",
+   "verified_answer": true,
+   "verified_session": true
+  },
+  {
+   "scenario": "voicework",
+   "voice": "dmitri",
+   "input_is_generated": true,
+   "near_end_sha256": "75e032be6309c8c8c2e5ee8e5427b52343a3612529dbf6193b5648720b233773",
+   "session_sha256": "96a761ec46c2e434f5630d58b12f93dfa6ded04f36444bb5953389ed65e76225",
+   "log_sha256": "2e527521c8d214ce3ec8d406d8c8e8284a13c371b06eea84c6f44c3198c3c166",
+   "cold_ms": 4191.806,
+   "turns": [
+    {
+     "expected_input": "Не могу заставить себя начать работу.",
+     "heard": "не могу заставить тебя начать работу",
+     "response": "Давай на две минуты забудем про качество. Начни с нарочно грубого черновика.",
+     "intent": null,
+     "source": null,
+     "prepared": 3022,
+     "model_ms": 20.23,
+     "onset": 821.44,
+     "last_voice_ms": 2547.85,
+     "reply_start": 3223.16,
+     "last_reply_ms": 3599.98,
+     "last_voice_to_sound": 675.31,
+     "topic": "work",
+     "move": "open",
+     "tokens": [
+      0,
+      0,
+      0,
+      4,
+      0
+     ],
+     "style": "calm",
+     "delivery": "calm"
+    },
+    {
+     "expected_input": "Давай без советов.",
+     "heard": "давай без советов",
+     "response": "Хорошо, без советов. Я слушаю.",
+     "intent": null,
+     "source": null,
+     "prepared": 5264,
+     "model_ms": 12.87,
+     "onset": 3863.12,
+     "last_voice_ms": 4751.23,
+     "reply_start": 5429.42,
+     "last_reply_ms": 7828.25,
+     "last_voice_to_sound": 678.19,
+     "topic": "work",
+     "move": "listen",
+     "tokens": [
+      0,
+      6,
+      8,
+      0,
+      0
+     ],
+     "style": "calm",
+     "delivery": "calm"
+    },
+    {
+     "expected_input": "Спасибо, что выслушала.",
+     "heard": "спасибо что выслушала",
+     "response": "Пожалуйста!",
+     "intent": null,
+     "source": null,
+     "prepared": 12263,
+     "model_ms": 7.68,
+     "onset": 10512.56,
+     "last_voice_ms": 11788.85,
+     "reply_start": 12359.6,
+     "last_reply_ms": 13120.52,
+     "last_voice_to_sound": 570.75,
+     "topic": "work",
+     "move": "thanks",
+     "tokens": [
+      0,
+      8,
+      10,
+      0,
+      0
+     ],
+     "style": "calm",
+     "delivery": "calm"
+    }
+   ],
+   "overlap": true,
+   "hold_after_user_ms": 136.88,
+   "last_render_ms": 3999.98,
+   "held_silent": true,
+   "held_range": [
+    4000,
+    5256
+   ],
+   "echo_coefficient": 0.09000000357627869,
+   "late_callbacks": 3,
+   "peak_late_ms": 29.335,
+   "process": {
+    "platform": "Windows-2025Server-10.0.26100-SP0",
+    "cpu": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+    "affinity": 4,
+    "peak_by_counter": {
+     "t_ms": 38047.0,
+     "processes": 7,
+     "rss_sum": 491143168,
+     "private_committed_win": 486748160,
+     "threads": 46,
+     "harness_rss": 30736384,
+     "children_rss": 468549632,
+     "cpu_sum_ms": 8671.875
+    },
+    "returncode": 0
+   },
+   "lost": {
+    "capture": 0,
+    "output": 0,
+    "transport": 0
+   },
+   "warning": "",
+   "verified_answer": true,
+   "verified_session": true
+  },
+  {
+   "scenario": "voiceart",
+   "voice": "natasha",
+   "input_is_generated": true,
+   "near_end_sha256": "b92c9638847b74b9bc024cc8e6abe98489a1ce54bf1401edfefbdebd5241630f",
+   "session_sha256": "f16dd2596953c4067f24b2db324c341c8d6396995de47004018fb749b609d741",
+   "log_sha256": "65358d7982d040a1d06411f40e0077cf97b5a4382e03bac0ffe2dd92eeccee27",
+   "cold_ms": 3817.476,
+   "turns": [
+    {
+     "expected_input": "Не могу придумать, что нарисовать.",
+     "heard": "не могу придумать что нарисовать",
+     "response": "О, придумала. Нарисуй крошечный город внутри чайной чашки. Пусть из пара получаются облака.",
+     "intent": null,
+     "source": null,
+     "prepared": 2941,
+     "model_ms": 19.73,
+     "onset": 744.06,
+     "last_voice_ms": 2486.42,
+     "reply_start": 3100.38,
+     "last_reply_ms": 3479.98,
+     "last_voice_to_sound": 613.96,
+     "topic": "drawing",
+     "move": "open",
+     "tokens": [
+      14,
+      0,
+      0,
+      1,
+      0
+     ],
+     "style": "neutral",
+     "delivery": "neutral"
+    },
+    {
+     "expected_input": "А можно что-то проще?",
+     "heard": "а можно что то проще",
+     "response": "Хорошо. Тогда просто чашка и завиток пара над ней.",
+     "intent": null,
+     "source": null,
+     "prepared": 5368,
+     "model_ms": 12.79,
+     "onset": 3679.88,
+     "last_voice_ms": 4877.35,
+     "reply_start": 5486.29,
+     "last_reply_ms": 8829.5,
+     "last_voice_to_sound": 608.94,
+     "topic": "drawing",
+     "move": "easier",
+     "tokens": [
+      14,
+      2,
+      2,
+      2,
+      0
+     ],
+     "style": "neutral",
+     "delivery": "neutral"
+    },
+    {
+     "expected_input": "Предложи другой вариант.",
+     "heard": "предложи другой вариант",
+     "response": "Можно иначе. Как насчёт фонаря, который освещает одну-единственную снежинку?",
+     "intent": null,
+     "source": null,
+     "prepared": 12965,
+     "model_ms": 7.28,
+     "onset": 11359.75,
+     "last_voice_ms": 12514.85,
+     "reply_start": 13106.56,
+     "last_reply_ms": 18282.08,
+     "last_voice_to_sound": 591.71,
+     "topic": "drawing",
+     "move": "other",
+     "tokens": [
+      14,
+      3,
+      3,
+      6,
+      0
+     ],
+     "style": "neutral",
+     "delivery": "neutral"
+    }
+   ],
+   "overlap": true,
+   "hold_after_user_ms": 256.12,
+   "last_render_ms": 3935.98,
+   "held_silent": true,
+   "held_range": [
+    3936,
+    5352
+   ],
+   "echo_coefficient": 0.09000000357627869,
+   "late_callbacks": 0,
+   "peak_late_ms": 1.874,
+   "process": {
+    "platform": "Windows-2025Server-10.0.26100-SP0",
+    "cpu": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+    "affinity": 4,
+    "peak_by_counter": {
+     "t_ms": 37812.0,
+     "processes": 7,
+     "rss_sum": 491233280,
+     "private_committed_win": 485081088,
+     "threads": 46,
+     "harness_rss": 30568448,
+     "children_rss": 467689472,
+     "cpu_sum_ms": 8343.75
+    },
+    "returncode": 0
+   },
+   "lost": {
+    "capture": 0,
+    "output": 0,
+    "transport": 0
+   },
+   "warning": "",
+   "verified_answer": true,
+   "verified_session": true
+  },
+  {
+   "scenario": "voicepitch",
+   "voice": "natasha",
+   "input_is_generated": true,
+   "near_end_sha256": "b4876843c13162d425ae0b5bd1084c277fabde9217b43baf842c484c1157f844",
+   "session_sha256": "abda63d5d3dbb57ea1c9cc2cacb4100f5cbb01649d2c3f823842cb48de66c992",
+   "log_sha256": "752945f4fa2d1e38ce77553fbeafe94d78e620d3f2688979bd21112298d5a043",
+   "cold_ms": 3613.546,
+   "turns": [
+    {
+     "expected_input": "Я волнуюсь перед выступлением.",
+     "heard": "я волнуюсь перед выступлением",
+     "response": "Попробуй вслух сказать только первую фразу. Пусть она будет совсем короткой.",
+     "intent": null,
+     "source": null,
+     "prepared": 2773,
+     "model_ms": 20.93,
+     "onset": 744.06,
+     "last_voice_ms": 2312.1,
+     "reply_start": 2931.35,
+     "last_reply_ms": 3311.98,
+     "last_voice_to_sound": 619.25,
+     "topic": "speech",
+     "move": "open",
+     "tokens": [
+      8,
+      0,
+      0,
+      0,
+      0
+     ],
+     "style": "calm",
+     "delivery": "calm"
+    },
+    {
+     "expected_input": "А если я всё забуду?",
+     "heard": "а если я все забуду",
+     "response": "Давай без спешки. Если собьёшься, сделай паузу и загляни в подсказку. Хватит трёх опорных слов.",
+     "intent": null,
+     "source": null,
+     "prepared": 5260,
+     "model_ms": 11.1,
+     "onset": 3511.94,
+     "last_voice_ms": 4799.73,
+     "reply_start": 5418.44,
+     "last_reply_ms": 11705.21,
+     "last_voice_to_sound": 618.71,
+     "topic": "speech",
+     "move": "doubt",
+     "tokens": [
+      8,
+      4,
+      4,
+      4,
+      0
+     ],
+     "style": "calm",
+     "delivery": "calm"
+    },
+    {
+     "expected_input": "Почему именно так?",
+     "heard": "почему именно так",
+     "response": "Когда есть знакомая точка старта, не приходится вспоминать всю речь сразу.",
+     "intent": null,
+     "source": null,
+     "prepared": 13286,
+     "model_ms": 7.81,
+     "onset": 11960.56,
+     "last_voice_ms": 12820.6,
+     "reply_start": 13411.79,
+     "last_reply_ms": 18207.97,
+     "last_voice_to_sound": 591.19,
+     "topic": "speech",
+     "move": "why",
+     "tokens": [
+      8,
+      5,
+      5,
+      0,
+      0
+     ],
+     "style": "bright",
+     "delivery": "bright"
+    }
+   ],
+   "overlap": true,
+   "hold_after_user_ms": 136.06,
+   "last_render_ms": 3647.98,
+   "held_silent": true,
+   "held_range": [
+    3648,
+    5248
+   ],
+   "echo_coefficient": 0.09000000357627869,
+   "late_callbacks": 0,
+   "peak_late_ms": 3.524,
+   "process": {
+    "platform": "Windows-2025Server-10.0.26100-SP0",
+    "cpu": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+    "affinity": 4,
+    "peak_by_counter": {
+     "t_ms": 37438.0,
+     "processes": 7,
+     "rss_sum": 492318720,
+     "private_committed_win": 484986880,
+     "threads": 46,
+     "harness_rss": 30826496,
+     "children_rss": 468058112,
+     "cpu_sum_ms": 8250.0
+    },
+    "returncode": 0
+   },
+   "lost": {
+    "capture": 0,
+    "output": 0,
+    "transport": 0
+   },
+   "warning": "",
+   "verified_answer": true,
+   "verified_session": true
+  },
+  {
+   "scenario": "voicework",
+   "voice": "natasha",
+   "input_is_generated": true,
+   "near_end_sha256": "e719205751dab7ec1ea8700e12a747a6f4d022ff4cc6e80981656c231b52de8f",
+   "session_sha256": "734f922000ea889d762032fe3014a123b915344238f1e1d45c343e444ad87b8d",
+   "log_sha256": "58cbe949b8adf20e9baf62b18878d42a1402606adb1b8f974f34ba4cc2c1f6b3",
+   "cold_ms": 3539.861,
+   "turns": [
+    {
+     "expected_input": "Не могу заставить себя начать работу.",
+     "heard": "не могу заставить себя начать работу",
+     "response": "Давай на две минуты забудем про качество. Начни с нарочно грубого черновика.",
+     "intent": null,
+     "source": null,
+     "prepared": 3093,
+     "model_ms": 19.14,
+     "onset": 744.06,
+     "last_voice_ms": 2599.48,
+     "reply_start": 3254.92,
+     "last_reply_ms": 3631.96,
+     "last_voice_to_sound": 655.44,
+     "topic": "work",
+     "move": "open",
+     "tokens": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "style": "calm",
+     "delivery": "calm"
+    },
+    {
+     "expected_input": "Давай без советов.",
+     "heard": "давай без советов",
+     "response": "Хорошо, без советов. Я слушаю.",
+     "intent": null,
+     "source": null,
+     "prepared": 5259,
+     "model_ms": 12.31,
+     "onset": 3832.06,
+     "last_voice_ms": 4806.85,
+     "reply_start": 5373.41,
+     "last_reply_ms": 7763.39,
+     "last_voice_to_sound": 566.56,
+     "topic": "work",
+     "move": "listen",
+     "tokens": [
+      0,
+      6,
+      8,
+      0,
+      0
+     ],
+     "style": "calm",
+     "delivery": "calm"
+    },
+    {
+     "expected_input": "Спасибо, что выслушала.",
+     "heard": "спасибо что выслушала",
+     "response": "Пожалуйста!",
+     "intent": null,
+     "source": null,
+     "prepared": 12463,
+     "model_ms": 7.59,
+     "onset": 10491.31,
+     "last_voice_ms": 12030.79,
+     "reply_start": 12559.6,
+     "last_reply_ms": 13320.52,
+     "last_voice_to_sound": 528.81,
+     "topic": "work",
+     "move": "thanks",
+     "tokens": [
+      0,
+      8,
+      10,
+      0,
+      0
+     ],
+     "style": "calm",
+     "delivery": "calm"
+    }
+   ],
+   "overlap": true,
+   "hold_after_user_ms": 103.94,
+   "last_render_ms": 3935.98,
+   "held_silent": true,
+   "held_range": [
+    3936,
+    5248
+   ],
+   "echo_coefficient": 0.09000000357627869,
+   "late_callbacks": 0,
+   "peak_late_ms": 0.803,
+   "process": {
+    "platform": "Windows-2025Server-10.0.26100-SP0",
+    "cpu": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+    "affinity": 4,
+    "peak_by_counter": {
+     "t_ms": 37453.0,
+     "processes": 7,
+     "rss_sum": 492023808,
+     "private_committed_win": 486555648,
+     "threads": 46,
+     "harness_rss": 30502912,
+     "children_rss": 469204992,
+     "cpu_sum_ms": 7265.625
+    },
+    "returncode": 0
+   },
+   "lost": {
+    "capture": 0,
+    "output": 0,
+    "transport": 0
+   },
+   "warning": "",
+   "verified_answer": true,
+   "verified_session": true
+  }
+ ]
+}
