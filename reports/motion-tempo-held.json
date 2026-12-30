@@ -1,0 +1,316 @@
+{
+  "lock": "ffaa08c8f933377b0377fed68be39135ed593e9dbc46c784538f1456b4ff1abe",
+  "test_signature": "ff7e77acbb7bc3714bafa48cd7bfe746d3f7e93eea493571a54ef8f31779e55c",
+  "gates": {
+    "combined": false,
+    "both": false,
+    "paired": false
+  },
+  "passed": false,
+  "held": {
+    "recordings": 54,
+    "eligible_recordings": 54,
+    "pairs": 728,
+    "eligible": 505,
+    "scored": 479,
+    "forward": 32016,
+    "forward_all": 38652,
+    "sprint": 10268,
+    "eligible_rate": 0.3207146,
+    "eligible_scores": {
+      "training_prior": {
+        "brier": 0.2255364,
+        "share_mae": 0.3835036,
+        "mean": 0.4083481
+      },
+      "last_state": {
+        "brier": 0.1978386,
+        "share_mae": 0.1978386,
+        "mean": 0.1951524
+      },
+      "last_forward": {
+        "brier": 0.1970265,
+        "share_mae": 0.1970265,
+        "mean": 0.2188906
+      },
+      "recent": {
+        "brier": 0.1777316,
+        "share_mae": 0.1807706,
+        "mean": 0.2576778
+      },
+      "fraction": {
+        "brier": 0.1427631,
+        "share_mae": 0.1486204,
+        "mean": 0.2748056
+      },
+      "smoothed": {
+        "brier": 0.1319933,
+        "share_mae": 0.176789,
+        "mean": 0.313736
+      },
+      "tuned": {
+        "brier": 0.1319688,
+        "share_mae": 0.1918617,
+        "mean": 0.326789
+      },
+      "linear": {
+        "brier": 0.1324799,
+        "share_mae": 0.1740189,
+        "mean": 0.2953434
+      },
+      "network": {
+        "brier": 0.1421529,
+        "share_mae": 0.1514774,
+        "mean": 0.2612039
+      },
+      "crossed": {
+        "brier": 0.3013547,
+        "share_mae": 0.3376684,
+        "mean": 0.2491358
+      }
+    },
+    "improvement_intervals": {
+      "training_prior": {
+        "brier": [
+          0.047084,
+          0.116221
+        ],
+        "share_mae": [
+          0.173706,
+          0.284062
+        ]
+      },
+      "last_state": {
+        "brier": [
+          0.030449,
+          0.087268
+        ],
+        "share_mae": [
+          0.021327,
+          0.076505
+        ]
+      },
+      "last_forward": {
+        "brier": [
+          0.031039,
+          0.083863
+        ],
+        "share_mae": [
+          0.022741,
+          0.073104
+        ]
+      },
+      "recent": {
+        "brier": [
+          0.019664,
+          0.055396
+        ],
+        "share_mae": [
+          0.01264,
+          0.047381
+        ]
+      },
+      "fraction": {
+        "brier": [
+          -0.002955,
+          0.003891
+        ],
+        "share_mae": [
+          -0.008204,
+          0.002038
+        ]
+      },
+      "smoothed": {
+        "brier": [
+          -0.018451,
+          -0.002992
+        ],
+        "share_mae": [
+          0.010143,
+          0.040526
+        ]
+      },
+      "tuned": {
+        "brier": [
+          -0.021192,
+          -0.000663
+        ],
+        "share_mae": [
+          0.020771,
+          0.060057
+        ]
+      },
+      "linear": {
+        "brier": [
+          -0.016807,
+          -0.003519
+        ],
+        "share_mae": [
+          0.009725,
+          0.035593
+        ]
+      },
+      "crossed": {
+        "brier": [
+          0.076249,
+          0.254109
+        ],
+        "share_mae": [
+          0.102292,
+          0.285101
+        ]
+      }
+    },
+    "first_4s": {
+      "training_prior": {
+        "brier": 0.2219088,
+        "share_mae": 0.3953661,
+        "mean": 0.4083481
+      },
+      "last_state": {
+        "brier": 0.1636781,
+        "share_mae": 0.1636781,
+        "mean": 0.2066141
+      },
+      "last_forward": {
+        "brier": 0.1663461,
+        "share_mae": 0.1663461,
+        "mean": 0.2291369
+      },
+      "recent": {
+        "brier": 0.1494533,
+        "share_mae": 0.1552852,
+        "mean": 0.2649071
+      },
+      "fraction": {
+        "brier": 0.1248796,
+        "share_mae": 0.139002,
+        "mean": 0.2749672
+      },
+      "smoothed": {
+        "brier": 0.1177731,
+        "share_mae": 0.1784468,
+        "mean": 0.3140662
+      },
+      "tuned": {
+        "brier": 0.1189839,
+        "share_mae": 0.1961603,
+        "mean": 0.3271753
+      },
+      "linear": {
+        "brier": 0.1148951,
+        "share_mae": 0.171078,
+        "mean": 0.2985306
+      },
+      "network": {
+        "brier": 0.1217591,
+        "share_mae": 0.1397126,
+        "mean": 0.2642606
+      },
+      "crossed": {
+        "brier": 0.2899518,
+        "share_mae": 0.3325657,
+        "mean": 0.2483888
+      }
+    },
+    "last_4s": {
+      "training_prior": {
+        "brier": 0.2292137,
+        "share_mae": 0.4004297,
+        "mean": 0.4083481
+      },
+      "last_state": {
+        "brier": 0.2324675,
+        "share_mae": 0.2324675,
+        "mean": 0.1835336
+      },
+      "last_forward": {
+        "brier": 0.2281276,
+        "share_mae": 0.2281276,
+        "mean": 0.2085037
+      },
+      "recent": {
+        "brier": 0.2063975,
+        "share_mae": 0.2132472,
+        "mean": 0.2503493
+      },
+      "fraction": {
+        "brier": 0.1608919,
+        "share_mae": 0.175156,
+        "mean": 0.2746417
+      },
+      "smoothed": {
+        "brier": 0.1464086,
+        "share_mae": 0.2038964,
+        "mean": 0.3134013
+      },
+      "tuned": {
+        "brier": 0.1451317,
+        "share_mae": 0.2174427,
+        "mean": 0.3263973
+      },
+      "linear": {
+        "brier": 0.1503057,
+        "share_mae": 0.2045996,
+        "mean": 0.2921125
+      },
+      "network": {
+        "brier": 0.1628263,
+        "share_mae": 0.1816742,
+        "mean": 0.2581053
+      },
+      "crossed": {
+        "brier": 0.312914,
+        "share_mae": 0.3516599,
+        "mean": 0.249893
+      }
+    },
+    "unfiltered": {
+      "training_prior": {
+        "brier": 0.2214187,
+        "share_mae": 0.381239,
+        "mean": 0.4083481
+      },
+      "last_state": {
+        "brier": 0.1936769,
+        "share_mae": 0.1936769,
+        "mean": 0.1668219
+      },
+      "last_forward": {
+        "brier": 0.1971689,
+        "share_mae": 0.2014174,
+        "mean": 0.1955895
+      },
+      "recent": {
+        "brier": 0.180587,
+        "share_mae": 0.1878808,
+        "mean": 0.2283209
+      },
+      "fraction": {
+        "brier": 0.1514562,
+        "share_mae": 0.1614057,
+        "mean": 0.243418
+      },
+      "smoothed": {
+        "brier": 0.1382832,
+        "share_mae": 0.2000564,
+        "mean": 0.3120677
+      },
+      "tuned": {
+        "brier": 0.1392239,
+        "share_mae": 0.2151586,
+        "mean": 0.3277477
+      },
+      "linear": {
+        "brier": 0.1368954,
+        "share_mae": 0.1853469,
+        "mean": 0.2691541
+      },
+      "network": {
+        "brier": 0.1495443,
+        "share_mae": 0.1583375,
+        "mean": 0.2200701
+      }
+    }
+  }
+}
