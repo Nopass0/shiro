@@ -1,0 +1,70 @@
+name: Shiro Optics portable Windows loop
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Uses a private GDI bitmap and a locally generated movie. It never reads the
+# desktop, a camera or a game profile and never dispatches input outside the fixture.
+jobs:
+  optics:
+    runs-on: windows-2025
+    timeout-minutes: 12
+    env:
+      PYTHONUTF8: '1'
+      MKL_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OPENCV_VIDEOIO_PRIORITY_FFMPEG: '0'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+        env:
+          # Reproduce the bytes of the signed-off experiment protocol.
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Verify the frozen model and prepare the same embedded Python and headless wheels
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Path optics-wheels | Out-Null
+          Invoke-WebRequest -Uri 'https://www.python.org/ftp/python/3.12.10/python-3.12.10-embed-amd64.zip' -OutFile optics-wheels/python.zip
+          python -m pip download --only-binary=:all: --no-deps -d optics-wheels numpy==2.2.6 opencv-python-headless==4.12.0.88
+          if ($LASTEXITCODE -ne 0) { throw 'Missing embedded libraries' }
+          python -m pip install --only-binary=:all: numpy==2.2.6 opencv-python-headless==4.12.0.88 requests==2.32.5
+          if ($LASTEXITCODE -ne 0) { throw 'Missing audit libraries' }
+          # The read-only experiment registry imports the trainer while validating
+          # its records. The runnable add-on never imports or ships torch.
+          python -m pip install --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu torch==2.8.0
+          if ($LASTEXITCODE -ne 0) { throw 'Missing audit libraries' }
+          python -B -m bench.motion_optics_windows optics-check --wheels optics-wheels
+          if ($LASTEXITCODE -ne 0) { throw 'Runtime assembly or protocol mismatch' }
+      - name: Run the room and both Motion JPEG paths through the actual add-on
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:OPTICS_CPU = ((Get-CimInstance Win32_Processor | Select-Object -First 1).Name).Trim()
+          Get-CimInstance Win32_OperatingSystem | Format-List Caption,Version,OSArchitecture
+          Get-CimInstance Win32_Processor | Format-List Name,NumberOfLogicalProcessors
+          & .\optics-check\runtime\python.exe -I -B bench\motion_optics_windows.py optics-check
+          if ($LASTEXITCODE -ne 0) { throw 'One or more camera or playback checks failed' }
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: shiro-optics
+          path: |
+            optics-check/evidence/report.json
+            optics-check/evidence/smooth.png
+            optics-check/evidence/fused.png
+            optics-check/evidence/off.png
+            optics-check/evidence/movie.png
+            optics-check/evidence/unicode.png
+          retention-days: 3
+          if-no-files-found: error

@@ -1,10 +1,9 @@
 @echo off
-setlocal
+setlocal DisableDelayedExpansion
 set "OPENBLAS_NUM_THREADS=1"
 set "OMP_NUM_THREADS=1"
 set "MKL_NUM_THREADS=1"
 set "OPENCV_VIDEOIO_PRIORITY_FFMPEG=0"
-set "OPENCV_FFMPEG_CAPTURE_OPTIONS=threads;1"
 set "APP=%~dp0..\runtime\python.exe"
 if not exist "%APP%" (
  echo Put the Shiro-Optics folder next to Shiro.exe and runtime.
@@ -16,4 +15,6 @@ if "%~1"=="" (
 ) else (
  "%APP%" -I -B "%~dp0view.py" "%~1"
 )
-if errorlevel 1 pause
+set "RESULT=%ERRORLEVEL%"
+if not "%RESULT%"=="0" pause
+exit /b %RESULT%
