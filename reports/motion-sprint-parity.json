@@ -1,0 +1,49 @@
+{
+  "jar": "135637181d9b440ae9400ad9a23241eef807f8e928d9762799faaa4856b33450",
+  "drift": "457590e111084fed5788296fee148c7a390021c45bd677da7dcfb86ca40a3bd5",
+  "exact_baseline": "All ages, raw and guarded keys and both camera axes against an unmodified Drift JVM",
+  "python_gate_mismatches": 0,
+  "cold_changes": 0,
+  "test": {
+    "c10/02662": {
+      "pairs": 17,
+      "compared": 27200,
+      "new_actions": 0,
+      "camera_changes": 0,
+      "removed": [
+        127,
+        94,
+        21,
+        57,
+        0
+      ],
+      "lost_true": [
+        104,
+        76,
+        21,
+        51,
+        0
+      ]
+    },
+    "c10/00210": {
+      "pairs": 17,
+      "compared": 27200,
+      "new_actions": 0,
+      "camera_changes": 0,
+      "removed": [
+        88,
+        53,
+        4,
+        54,
+        0
+      ],
+      "lost_true": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}
