@@ -9,6 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
+from .help_intent import aligned
 from .reply_match import WIDTH, feature, normalize, view
 
 FILE = "windows_help.npz"
@@ -270,6 +271,8 @@ def applicable(card, v, scopes):
 def compatible(card, v):
     """Reject conflicting operands even when the speech model is confident."""
     q = v[0]
+    if not aligned(card, q):
+        return False
     if (
         card.key == "clear"
         and re.search(
@@ -595,7 +598,7 @@ class Help:
 SPOKEN = {
     "lock": "Нажми две клавиши, Виндоус и э́ль. Экран заблокируется, а программы останутся открыты.",
     "switchdesk": "Удерживай Виндоус и контро́л, затем нажимай стрелку влево или вправо.",
-    "history": "Нажми Виндоус и ви́. Выбери нужный фрагмент. Если история буфера была выключена, старых копий там не будет.",
+    "history": "Нажми Виндоус и ви́. Выбери из списка то, что хочешь вставить. Если история бу́фера была выключена, старых копий там не будет.",
     "capture": "Удерживай Виндоус и шифт, затем нажми э́с. Выбери прямоугольник и выдели мышкой нужную область. Чтобы вставить снимок, нажми контро́л и ви́.",
     "url": "В браузере нажми контро́л и э́ль, чтобы выделить адрес страницы. Для копирования нажми контро́л и си́.",
     "absolute": "В формуле выдели ссылку на ячейку и нажимай эф четыре. Знак доллара перед буквой закрепляет столбец, а перед числом закрепляет строку.",

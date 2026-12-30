@@ -151,3 +151,29 @@ def test_copyable_commands_and_readable_spoken_shortcuts(model):
     assert "Win+L" in model.cards[0].reply
     assert "э́ль" in narration("help.lock", model.cards[0].reply)
     assert "контро́л, шифт и" in narration("help.bookmarks", "Ctrl+Shift+O")
+
+
+@pytest.mark.parametrize(
+    ("key", "prompt"),
+    [
+        ("history", "Как мне очистить историю буфера обмена?"),
+        ("freeze", "Как в Excel закрепить верхнюю строку при печати?"),
+        ("switchdesk", "Как перенести приложение между рабочими столами?"),
+        ("layout", "Как убрать раскладку с панели?"),
+        ("tabclose", "Как закрепить вкладку в браузере?"),
+        ("newdesk", "Как переименовать новый рабочий стол?"),
+    ],
+)
+def test_intent_checks_distinguish_similar_operands(model, key, prompt):
+    from shira.help_acoustic import supports
+    from shira.help_intent import aligned
+
+    card = next(c for c in model.cards if c.key == key)
+    assert not aligned(card, prompt)
+    assert not supports(card, prompt)
+    q = normalize(prompt)
+    # Even an embedding copied exactly from a valid prompt is not authority
+    # to respond to another operation on the same object.
+    v = model.embeddings[4 * model.cards.index(card)]
+    got = model.choose(view(q), v, prompt)
+    assert got is None or got[0].key != key
