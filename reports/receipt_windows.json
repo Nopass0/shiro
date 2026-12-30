@@ -1,0 +1,351 @@
+{
+  "platform": "GitHub hosted windows-2025",
+  "run": 52702944127,
+  "job": 163106493855,
+  "artifact": 18220853531,
+  "artifact_sha256": "db5f2f987c855de4fdb91b01de87ebe800a022a4dddc2dcfae8dbaeaaaaf14c6",
+  "commit": "be637b8548e3223e29b4bb58411c9ccee4ea1e94",
+  "target": "Win32 GDI in second process",
+  "input": "Test harness, fictional documents",
+  "native_camera": false,
+  "private_data": false,
+  "verified": {
+    "seed": 98056174,
+    "viewport": [
+      892,
+      832
+    ],
+    "transport": "Win32 WM_PRINTCLIENT",
+    "frames": 25,
+    "frames_sha256": "55c6265c83509fb7162c90c9b599acfb169c7b27a7a39a23e9d3a3d058a9010b",
+    "elapsed_ms": 12878,
+    "steps": [
+      [
+        "photo",
+        75050,
+        true,
+        false
+      ],
+      [
+        "ambiguous",
+        null,
+        false,
+        true
+      ],
+      [
+        "paper",
+        75050,
+        false,
+        true
+      ],
+      [
+        "difference",
+        75051,
+        false,
+        true
+      ],
+      [
+        "window",
+        75050,
+        true,
+        false
+      ]
+    ],
+    "original": true,
+    "book": true,
+    "draft": true,
+    "sent": false,
+    "direct": true,
+    "synthetic_camera": true
+  },
+  "timeline": [
+    [
+      224,
+      "start"
+    ],
+    [
+      533,
+      "listing"
+    ],
+    [
+      842,
+      "picked"
+    ],
+    [
+      1149,
+      "request"
+    ],
+    [
+      1705,
+      "scan"
+    ],
+    [
+      2500,
+      "scan"
+    ],
+    [
+      2827,
+      "selected"
+    ],
+    [
+      3360,
+      "book"
+    ],
+    [
+      3889,
+      "choice"
+    ],
+    [
+      4190,
+      "photo_mode"
+    ],
+    [
+      5101,
+      "photo"
+    ],
+    [
+      5404,
+      "reset"
+    ],
+    [
+      6250,
+      "ambiguous"
+    ],
+    [
+      6549,
+      "paper_mode"
+    ],
+    [
+      8290,
+      "paper"
+    ],
+    [
+      8592,
+      "reset_again"
+    ],
+    [
+      9428,
+      "difference"
+    ],
+    [
+      9735,
+      "refused"
+    ],
+    [
+      10041,
+      "guard"
+    ],
+    [
+      10348,
+      "again"
+    ],
+    [
+      10736,
+      "attached"
+    ],
+    [
+      11766,
+      "window"
+    ],
+    [
+      12143,
+      "back"
+    ],
+    [
+      12454,
+      "letter"
+    ],
+    [
+      12776,
+      "saved"
+    ]
+  ],
+  "replay": {
+    "models": {
+      "receipt_words.onnx": "a16d0a421ab0580e07125c736f5151c443aebb6c1eb9704def6ed0829086f7a6",
+      "window_caption.onnx": "8a68138dd75c537be6d65a016659e6d198c25b0e674bf94b56b28552fc8ab4f3",
+      "window_table.onnx": "052b249a5e437c92342d868149fa6eb997cdb008281c6f128f7b25a05131128b",
+      "window_numbers.onnx": "12809ec57be342a0ab8d940dac2602701161d678a468972d4e8bb4e00ac0dc44",
+      "window_panel.npz": "02d77a596083607c9d87963b4496e3ec751d42eaebefc247254475517aa70f18",
+      "panel.onnx": "4a445c386f8a597c7bb4ca766156f83b72d054ab1d78ec6c4c9e047bcea7ab87"
+    },
+    "platform": "Windows",
+    "fonts": {
+      "seguisb.ttf": "2d9b22d71f72de2823fee5d9c8bc1b0fc32b2577c4c27b9ec6abdbb8df0e1731",
+      "calibrib.ttf": "0a8296747536ead27d5f48f67e911cc3b207742b3f704e66995251d12fd422e5",
+      "times.ttf": "fbb57cdb0079137adc0e478913ca134dfee02aa2ef443738ec5e839bf97a1f7f",
+      "verdana.ttf": "6a8481fe107ee547893c018b13dba291c2020bec3de5da6525d9ac09f6bc2105"
+    },
+    "runs": [
+      {
+        "seed": 95728036,
+        "n": 96,
+        "camera": false,
+        "fresh_fonts": true,
+        "displayed": 60,
+        "correct": 56,
+        "ambiguous": 36,
+        "rejected": 36,
+        "wrong": 0,
+        "miss_reason": {
+          "number": 4
+        },
+        "failure_info": [
+          [
+            95728043,
+            "regular",
+            "number"
+          ],
+          [
+            95728067,
+            "regular",
+            "number"
+          ],
+          [
+            95728105,
+            "regular",
+            "number"
+          ],
+          [
+            95728131,
+            "regular",
+            "number"
+          ]
+        ],
+        "latency_ms": {
+          "median": 42.85,
+          "p95": 57.21,
+          "max": 72.46
+        },
+        "label_classifier": true,
+        "selective": true
+      },
+      {
+        "seed": 95728036,
+        "n": 96,
+        "camera": true,
+        "fresh_fonts": true,
+        "displayed": 60,
+        "correct": 49,
+        "ambiguous": 36,
+        "rejected": 36,
+        "wrong": 0,
+        "miss_reason": {
+          "number": 8,
+          "absent": 1,
+          "geometry": 1,
+          "label": 1
+        },
+        "failure_info": [
+          [
+            95728036,
+            "regular",
+            "number"
+          ],
+          [
+            95728037,
+            "regular",
+            "absent"
+          ],
+          [
+            95728043,
+            "regular",
+            "number"
+          ],
+          [
+            95728061,
+            "regular",
+            "geometry"
+          ],
+          [
+            95728091,
+            "regular",
+            "number"
+          ],
+          [
+            95728096,
+            "small_change",
+            "label"
+          ],
+          [
+            95728099,
+            "small_change",
+            "number"
+          ],
+          [
+            95728105,
+            "regular",
+            "number"
+          ],
+          [
+            95728109,
+            "regular",
+            "number"
+          ],
+          [
+            95728112,
+            "regular",
+            "number"
+          ],
+          [
+            95728121,
+            "regular",
+            "number"
+          ]
+        ],
+        "latency_ms": {
+          "median": 89.73,
+          "p95": 105.19,
+          "max": 297.92
+        },
+        "label_classifier": true,
+        "selective": true
+      }
+    ]
+  },
+  "paper": {
+    "seed": 30668194,
+    "cases": 8,
+    "model_sha256": "9233958dd46f54b725fb70ec1a16e8a04413837d19cca84c51be240998c2089d",
+    "runs": {
+      "clear": {
+        "cases": 8,
+        "correct": 8
+      },
+      "thin": {
+        "cases": 8,
+        "correct": 8
+      },
+      "similar": {
+        "cases": 8,
+        "correct": 8
+      },
+      "duplicate": {
+        "cases": 8,
+        "refused": 8,
+        "duplicate": 8
+      },
+      "wrong_label": {
+        "cases": 8,
+        "refused": 8,
+        "absent": 8
+      },
+      "discount": {
+        "cases": 8,
+        "refused": 8,
+        "number": 8
+      },
+      "decimal": {
+        "cases": 8,
+        "refused": 8,
+        "number": 8
+      },
+      "missing": {
+        "cases": 8,
+        "refused": 8,
+        "several_numbers": 8
+      }
+    },
+    "median_ms": 272.3
+  }
+}
