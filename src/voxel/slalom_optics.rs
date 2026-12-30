@@ -215,43 +215,38 @@ mod tests {
         })
     }
 
-    #[test]
-    fn speed_drop_replays_development_course_with_commands() {
-        assert_eq!(loss_window(1371911), (47, 138, 1));
-        for retime in [false, true] {
-            let mut a = speed_trial(retime);
-            a.clock_samples = Some(Vec::with_capacity(480));
-            let mut jumps = vec![];
-            let mut plans = vec![];
-            while a.active {
-                let at = a.course.ticks;
-                let before = a.course.jumps;
-                drive(&mut a);
-                if (47..138).contains(&at) {
-                    assert_eq!(a.latest.mask & 32, 0);
-                }
-                if before != a.course.jumps {
-                    jumps.push(at);
-                }
-                if let Some((tick, wait)) = a.jump_note {
-                    if tick == at {
-                        plans.push((tick, wait));
-                    }
+    #[derive(Debug, PartialEq)]
+    struct Trace {
+        commands: Vec<[f32; 12]>,
+        plans: Vec<(u32, u8)>,
+        jumps: Vec<u32>,
+        state: State,
+        faults: u32,
+    }
+
+    // Rendering and nonlinear activations depend on platform math. Replay
+    // strictly on this build, emit both endpoints before checking efficacy.
+    fn replay(retime: bool, report: bool) -> Trace {
+        let mut a = speed_trial(retime);
+        a.clock_samples = Some(Vec::with_capacity(480));
+        a.optical_samples = Some(Vec::with_capacity(480));
+        let mut jumps = vec![];
+        let mut plans = vec![];
+        while a.active {
+            let at = a.course.ticks;
+            let before = a.course.jumps;
+            drive(&mut a);
+            if before != a.course.jumps {
+                jumps.push(at);
+            }
+            if let Some((tick, wait)) = a.jump_note {
+                if tick == at {
+                    plans.push((tick, wait));
                 }
             }
-            if retime {
-                assert_eq!(a.course.state, State::Complete);
-                assert_eq!((a.course.ticks, a.course.faults), (243, 0));
-                assert_eq!(plans, [(118, 7), (159, 6)]);
-                assert_eq!(jumps, [125, 165]);
-            } else {
-                assert_eq!(a.course.state, State::WrongGate);
-                assert_eq!((a.course.ticks, a.course.faults), (139, 2));
-            }
-            assert!(a.jump_timer.is_none() && a.jump_note.is_none());
-            let tape = a.clock_samples.as_ref().unwrap();
-            assert_eq!(tape.len(), a.course.ticks as usize);
-            assert!(tape.iter().all(|row| row[2] >= row[1]));
+        }
+        let tape = a.clock_samples.as_ref().unwrap();
+        if report {
             let summary = serde_json::json!({
                 "route": a.course.seed, "retime": retime,
                 "gate": a.course.done, "faults": a.course.faults,
@@ -264,15 +259,71 @@ mod tests {
             });
             println!("SHIRO_SLALOM_LATENCY {summary}");
         }
+        assert!(a.jump_timer.is_none() && a.jump_note.is_none());
+        assert_eq!(tape.len(), a.course.ticks as usize);
+        assert!(tape.iter().all(|row| row[2] >= row[1]));
+        let commands = a.optical_samples.take().unwrap();
+        assert_eq!(commands.len(), tape.len());
+        Trace {
+            commands,
+            plans,
+            jumps,
+            state: a.course.state,
+            faults: a.course.faults,
+        }
+    }
+
+    #[test]
+    fn speed_drop_replays_development_course_with_commands() {
+        assert_eq!(loss_window(1371911), (47, 138, 1));
+        let raw = replay(false, true);
+        let timed = replay(true, true);
+        for (retime, run) in [(false, &raw), (true, &timed)] {
+            assert_eq!(run, &replay(retime, false));
+            assert_eq!(
+                run.commands[47..138]
+                    .iter()
+                    .filter(|r| r[6] as u8 & 32 != 0)
+                    .count(),
+                0
+            );
+            assert!(run
+                .jumps
+                .iter()
+                .all(|&t| run.commands[t as usize][6] as u8 & 16 != 0));
+        }
+        assert_eq!((raw.state, raw.faults), (State::WrongGate, 2));
+        assert!(raw.plans.is_empty() && !raw.jumps.is_empty());
+        assert_eq!((timed.state, timed.faults), (State::Complete, 0));
+        assert_eq!(timed.plans.len(), 2);
+        assert_eq!(timed.jumps.len(), timed.plans.len());
+        let first = timed.plans[0].0;
+        assert_eq!(first, raw.jumps[0]);
+        assert!((47..138).contains(&first));
+        assert_eq!(
+            raw.commands[..first as usize],
+            timed.commands[..first as usize]
+        );
+        for (&(at, wait), &fired) in timed.plans.iter().zip(&timed.jumps) {
+            assert!((1..=8).contains(&wait));
+            assert_eq!(fired, at + u32::from(wait));
+            assert!(timed.commands[at as usize..fired as usize]
+                .iter()
+                .all(|r| r[6] as u8 & 16 == 0));
+        }
     }
 
     #[test]
     fn pausing_drops_a_pending_jump_and_restores_manual_controls() {
         let mut a = speed_trial(true);
-        for _ in 0..119 {
+        while a.active && a.jump_note.is_none() {
             drive(&mut a);
         }
-        assert_eq!(a.jump_note, Some((118, 7)));
+        let (at, wait) = a.jump_note.expect("no scheduled jump before the end");
+        assert!(a.active && (1..=8).contains(&wait));
+        assert_eq!(at + 1, a.course.ticks);
+        assert_eq!(a.course.jumps, 0);
+        assert_eq!(a.latest.mask & 16, 0);
         a.pause();
         assert!(a.jump_timer.is_none() && a.jump_note.is_none());
         a.begin(false);
@@ -282,6 +333,7 @@ mod tests {
             assert_eq!(a.latest.mask & 16, 0);
             assert!(a.jump_timer.is_none() && a.jump_note.is_none());
         }
+        assert_eq!(a.course.jumps, 0);
         a.restart(1371911, 0);
         a.economy = false;
         a.begin(true);
