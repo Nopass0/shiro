@@ -254,6 +254,7 @@ enum Action {
     Save(Check),
     Draft(Report),
     Reopen(Undo),
+    PairWindows(outbox::View, Option<Undo>),
     Statement(Report, statement::Step),
 }
 enum Outcome {
@@ -275,6 +276,7 @@ enum Engine {
     Statement,
     Browser,
     Proof,
+    PairWindows(PathBuf),
     Receipt,
     Note,
     Compare,
@@ -287,6 +289,7 @@ fn command(engine: Engine, root: &Path) -> Result<Command, String> {
     let mut cmd = Command::new(python);
     cmd.current_dir(root).env_clear().arg("-I");
     let entry = match engine {
+        Engine::PairWindows(scratch) => outbox::command(&mut cmd, scratch),
         Engine::Statement => {
             cmd.arg("-S");
             "integrations.office.statement"
@@ -352,6 +355,7 @@ fn compute(
 ) -> Result<Vec<u8>, String> {
     stop.check()?;
     global.check()?;
+    let native = matches!(&engine, Engine::PairWindows(_));
     let mut child = command(engine, root)?.spawn().map_err(|_| INVALID)?;
     input.push(b'\n');
     let result = (|| -> Result<Vec<u8>, String> {
@@ -372,7 +376,10 @@ fn compute(
         loop {
             stop.check()?;
             global.check()?;
-            if started.elapsed() > Duration::from_secs(25) {
+            if native && started.elapsed() > Duration::from_secs(42) {
+                return Err("Не дождалась обоих окон LibreOffice. Сверь вложения вручную.".into());
+            }
+            if !native && started.elapsed() > Duration::from_secs(25) {
                 return Err("Проверка заняла больше 25 секунд. Выбери таблицу поменьше.".into());
             }
             if let Some(status) = child.try_wait().map_err(|_| INVALID)? {
@@ -424,11 +431,15 @@ fn perform(
         Action::Toggle(receipt) => return Ok(Outcome::Renamed(receipt.toggle(stop, global)?)),
         Action::Reopen(receipt) => {
             let raw = receipt.read_pair(stop, global)?;
-            let letter = outbox::inspect(root, &raw, stop, global)?;
+            let letter = outbox::inspect(root, &raw, None, stop, global)?;
             if receipt.read_pair(stop, global)? != raw {
                 return Err(STALE.into());
             }
             return Ok(Outcome::Pair(letter, Some(receipt)));
+        }
+        Action::PairWindows(mut view, receipt) => {
+            view.verify_windows(root, receipt.as_ref(), stop, global)?;
+            return Ok(Outcome::Pair(view, receipt));
         }
         Action::Statement(mut report, step) => {
             let checked = statement::advance(root, &mut report, step, stop, global);
@@ -491,7 +502,7 @@ fn perform(
         }
     };
     if !training && source.kind() == "eml" && prior.is_none() && Letter::is_pair(&bytes) {
-        let preview = outbox::inspect(root, &bytes, stop, global)?;
+        let preview = outbox::inspect(root, &bytes, Some(source.clone()), stop, global)?;
         source.read(stop)?;
         global.check()?;
         return Ok(Outcome::Pair(preview, None));
@@ -598,6 +609,7 @@ pub(super) struct Sheet {
     job: Option<JoinHandle<Result<Outcome, String>>>,
     writing: bool,
     drafting: bool,
+    windows: bool,
     reporting: Option<statement::Step>,
     spoken: spoken::Spoken,
     csv: Csv,
@@ -714,6 +726,7 @@ impl Sheet {
         self.next = None;
         self.writing = matches!(action, Action::Save(_));
         self.drafting = matches!(action, Action::Draft(_));
+        self.windows = matches!(action, Action::PairWindows(_, _));
         self.reporting = match &action {
             Action::Statement(_, step) => Some(step.clone()),
             _ => None,
@@ -856,6 +869,7 @@ impl Sheet {
                         self.forget_transfer();
                         self.folder.clear();
                         self.folder.receipt = receipt;
+                        self.spoken.next = view.notification();
                         self.outbox = Some(view);
                     }
                     Ok(Ok(Outcome::Ready(plan))) => {
@@ -912,6 +926,7 @@ impl Sheet {
             }
             self.writing = false;
             self.drafting = false;
+            self.windows = false;
             self.reporting = None;
             self.folder.listing = false;
             self.folder.moving = false;
@@ -940,6 +955,11 @@ impl Drop for Sheet {
     fn drop(&mut self) {
         if !self.training_only || self.job.is_some() {
             self.stop.stop();
+        }
+        if self.windows {
+            if let Some(job) = self.job.take() {
+                let _ = job.join();
+            }
         }
     }
 }

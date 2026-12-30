@@ -335,7 +335,7 @@ def proof(folder, seed, direct=None):
     }
 
 
-def verify(folder, require_browser=False, direct=None):
+def verify(folder, require_browser=False, direct=None, *, pair_apps=False):
     require(direct in (None, "csv", "xlsx", "columns"), "Неподдерживаемый источник")
     require(read(folder / "fixture") == MARKER, "Нет маркера")
     seed = int(read(folder / "seed.txt"))
@@ -346,6 +346,7 @@ def verify(folder, require_browser=False, direct=None):
     files = proof(folder, seed, direct)
     log = json.loads(read(folder / "route.json"))
     steps = []
+    apps = {}
     receipts = []
     frames = drivers = scans = 0
     last = 0
@@ -399,6 +400,22 @@ def verify(folder, require_browser=False, direct=None):
                 "Нет кадра браузера",
             )
             receipts.append(p)
+            steps.append(t)
+        elif t == "native" and pair_apps:
+            from .office_native_client import verify_windows
+
+            require(
+                p == {"calc": [6, 0, 0], "writer": [6, 0, 0], "removed": True},
+                "Не сверены оба окна",
+            )
+            apps = verify_windows(folder, files)
+            steps.append(t)
+        elif t == "interrupted" and pair_apps:
+            require(
+                apps and p["removed"] and type(p["ms"]) is int and 0 <= p["ms"] < 8000,
+                "Прерывание двух окон",
+            )
+            apps["stop_ms"] = p["ms"]
             steps.append(t)
         elif t == "complete":
             require(
@@ -486,6 +503,11 @@ def verify(folder, require_browser=False, direct=None):
         "view.written",
         "click.Сверить оба вложения",
         "view.reviewed",
+        *(
+            ["click.Сравнить в LibreOffice", "view.opening", "view.compared", "native"]
+            if pair_apps
+            else []
+        ),
         "click.Отменить сохранение",
         "view.ask",
         "click.Подтвердить перенос",
@@ -496,6 +518,17 @@ def verify(folder, require_browser=False, direct=None):
         "view.restored",
         "view.closed",
         "view.reopened",
+        *(
+            [
+                "click.Сравнить в LibreOffice",
+                "view.interrupt",
+                "click.Остановить    F9",
+                "view.stopped",
+                "interrupted",
+            ]
+            if pair_apps
+            else []
+        ),
         "view.refused",
         "complete",
     ]
@@ -504,6 +537,7 @@ def verify(folder, require_browser=False, direct=None):
         "seed": seed,
         **({"direct": direct} if direct else {}),
         **({"speech": speech} if speech else {}),
+        **({"native": apps} if apps else {}),
         "files": files,
         "ms": last,
         "transport": log["transport"],

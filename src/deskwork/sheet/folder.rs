@@ -70,6 +70,7 @@ impl Panel {
             }
             Action::Save(_)
             | Action::Reopen(_)
+            | Action::PairWindows(_, _)
             | Action::Draft(_)
             | Action::Statement(_, _)
             | Action::Recheck(_, _) => self.confirm = false,

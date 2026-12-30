@@ -161,11 +161,12 @@ if __name__ == "__main__":
     mode.add_argument("--verify", action="store_true")
     parser.add_argument("--base", type=Path, default=Path(".local/models"))
     parser.add_argument("--browser", action="store_true")
+    parser.add_argument("--pair-apps", action="store_true")
     args = parser.parse_args()
     if args.prepare is not None:
         setup(args.folder, args.prepare, args.base)
     else:
-        report = verify(args.folder, args.browser, "columns")
+        report = verify(args.folder, args.browser, "columns", pair_apps=args.pair_apps)
         with (args.folder / "verified.json").open("x", encoding="utf8") as file:
             json.dump(report, file, ensure_ascii=False, indent=2)
         print(report["frames"], report["clicks"], report["ms"])

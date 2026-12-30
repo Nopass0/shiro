@@ -6,7 +6,7 @@ use crate::theme::*;
 use egui::{Grid, ScrollArea, Ui};
 use sha2::{Digest, Sha256};
 
-mod proof;
+pub(super) mod proof;
 mod receipt;
 
 const VERIFY: &str = "Числа или названия столбцов не подтверждены. Новый отчёт не записан.";

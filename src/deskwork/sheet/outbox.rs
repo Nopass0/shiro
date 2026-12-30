@@ -1,9 +1,12 @@
-//! Повторная сверка готового письма. Вложенные документы не извлекаются
-//! на диск. Проверка вложений не подтверждает текст письма или его автора.
+//! Повторная сверка готового письма. Вложения читаются в памяти. Временные
+//! копии используются только по отдельной кнопке проверки в LibreOffice.
+//! Сверка вложений не подтверждает текст письма или его автора.
 use super::*;
 use crate::theme::*;
 use egui::{Grid, ScrollArea, Ui};
 use sha2::{Digest, Sha256};
+mod windows;
+pub(super) use self::windows::command;
 
 const ERROR:&str="Не удалось сверить два вложения. Проверь, что выбран исходный черновик Ши́ро со сводкой и отчётом Word.";
 
@@ -20,13 +23,22 @@ struct Checked {
 pub(super) struct View {
     pub(super) note: Letter,
     checked: Checked,
+    source: Option<Snapshot>,
+    raw_hash: String,
+    windows: windows::Review,
 }
 
 fn digest(data: &[u8]) -> String {
     crate::local::sha256_hex(Sha256::digest(data).into())
 }
 
-pub(super) fn inspect(root: &Path, raw: &[u8], stop: &Halt, global: &Halt) -> Result<View, String> {
+pub(super) fn inspect(
+    root: &Path,
+    raw: &[u8],
+    source: Option<Snapshot>,
+    stop: &Halt,
+    global: &Halt,
+) -> Result<View, String> {
     stop.check()?;
     global.check()?;
     // Даже у заново открытого EML тело и тема не покидают Rust.
@@ -50,11 +62,18 @@ pub(super) fn inspect(root: &Path, raw: &[u8], stop: &Halt, global: &Halt) -> Re
     {
         return Err(ERROR.into());
     }
-    Ok(View { note, checked })
+    let windows = windows::Review::new(root, checked.rows.len());
+    Ok(View {
+        note,
+        checked,
+        source,
+        raw_hash: digest(raw),
+        windows,
+    })
 }
 
 impl View {
-    pub(super) fn ui(&self, ui: &mut Ui) {
+    pub(super) fn ui(&self, ui: &mut Ui) -> bool {
         let values = &self.checked;
         card(TURQ,12).show(ui,|ui|{
             ui.set_min_width(ui.available_width());
@@ -79,6 +98,7 @@ impl View {
             ui.label(text("Проверены суммы в двух вложениях и арифметика разницы. Для пересчёта по строкам открой исходник.",13.,MUTE));
         });
         ui.add_space(6.);
+        let clicked = self.windows.panel(ui);
         card(PANEL, 12).show(ui, |ui| {
             ui.set_min_width(ui.available_width());
             ui.label(title("Тема и текст из файла", 16., INK));
@@ -96,5 +116,6 @@ impl View {
                     ui.label(text(&self.note.body, 14., INK));
                 });
         });
+        clicked
     }
 }

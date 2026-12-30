@@ -7,7 +7,7 @@ const HEADERS: [&str; 3] = ["Было", "По строкам", "Разница"]
 
 #[derive(Deserialize, Debug, Clone, Copy, PartialEq)]
 #[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
-pub(super) enum Cell {
+pub(in crate::deskwork::sheet) enum Cell {
     Amount { cents: i64 },
     Blank {},
     Uncertain {},
@@ -71,13 +71,13 @@ fn label(value: Cell) -> String {
 }
 
 #[derive(Debug)]
-pub(super) struct Check {
-    pub(super) matched: usize,
-    pub(super) unclear: usize,
-    pub(super) different: usize,
-    pub(super) total: usize,
+pub(in crate::deskwork::sheet) struct Check {
+    pub(in crate::deskwork::sheet) matched: usize,
+    pub(in crate::deskwork::sheet) unclear: usize,
+    pub(in crate::deskwork::sheet) different: usize,
+    pub(in crate::deskwork::sheet) total: usize,
     pub(super) attempts: u8,
-    first: Option<String>,
+    pub(in crate::deskwork::sheet) first: Option<String>,
 }
 
 impl Check {
@@ -93,7 +93,7 @@ impl Check {
         }
     }
 
-    pub(super) fn confirmed(&self) -> bool {
+    pub(in crate::deskwork::sheet) fn confirmed(&self) -> bool {
         self.total != 0 && self.matched == self.total
     }
 
@@ -130,7 +130,10 @@ impl Check {
     }
 }
 
-pub(super) fn compare(expected: &[[String; 4]], cells: &[[Cell; 3]]) -> Result<Check, String> {
+pub(in crate::deskwork::sheet) fn compare(
+    expected: &[[String; 4]],
+    cells: &[[Cell; 3]],
+) -> Result<Check, String> {
     use Cell::*;
     if expected.is_empty() || expected.len() > 40 {
         return Err(VERIFY.into());
@@ -173,7 +176,7 @@ pub(super) fn compare(expected: &[[String; 4]], cells: &[[Cell; 3]]) -> Result<C
             };
             if result.first.is_none() || important {
                 result.first = Some(format!(
-                    "Строка {}, «{}». По книге {}, в браузере {}.",
+                    "Строка {}, «{}». По книге {}, в окне {}.",
                     index + 1,
                     HEADERS[col],
                     label(want),

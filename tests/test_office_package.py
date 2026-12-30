@@ -43,6 +43,15 @@ def test_both_profiles_include_invoice_ocr(project, lite):  # noqa: F811
     manifest = json.loads((out / pack.INPUTS).read_text())
     assert manifest["office"] is True
     assert (out / "gguf" / pack.GGUF).exists() is (not lite)
-    for s in ("models/receipt_invoice.onnx", "integrations/office/receipt_invoice.py"):
+    for s in (
+        "models/receipt_invoice.onnx",
+        "integrations/office/receipt_invoice.py",
+        "models/office_pair_digits.npz",
+        "integrations/office/pair_win.py",
+        "integrations/office/pair_pixels.py",
+        "integrations/office/pair_check.py",
+    ):
         assert pack.digest(out / s) == pack.digest(ROOT / s)
     assert not (out / "bench/office_receipt/train_invoice.py").exists()
+    assert not (out / "bench/office_native_client.py").exists()
+    assert not (out / "bench/train_office_pair_pixels.py").exists()

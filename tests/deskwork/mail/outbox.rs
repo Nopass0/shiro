@@ -1,6 +1,8 @@
 //! Неизвестные до запуска суммы. Драйвер выбирает источник и подтверждает
 //! операции. Отметки в таблице, извлечение и повторная сверка идут в приложении.
 use super::*;
+#[path = "outbox/apps.rs"]
+mod apps;
 #[path = "outbox/speech.rs"]
 pub(super) mod speech;
 
@@ -201,6 +203,10 @@ fn office_outbox_runtime() {
     lab.click("Сверить оба вложения");
     lab.settle("reviewed");
     text_rect(&lab.out, "Сводка и отчёт совпадают");
+    if std::env::var("SHIRO_TEST_APPS").as_deref() == Ok("1") {
+        assert!(columns && cfg!(windows));
+        apps::check(&mut lab);
+    }
     for (label, stage, undone) in [
         ("Отменить сохранение", "archived", true),
         ("Вернуть результат", "restored", false),
@@ -223,6 +229,10 @@ fn office_outbox_runtime() {
     drop_file(&mut lab, draft.clone(), "reopened");
     text_rect(&lab.out, "Сводка и отчёт совпадают");
     assert!(lab.app.work.sheet.folder.receipt.is_none());
+    if std::env::var("SHIRO_TEST_APPS").as_deref() == Ok("1") {
+        apps::interrupt(&mut lab);
+        assert_eq!(fs::read(&draft).unwrap(), message);
+    }
     // Ещё одно письмо имеет корректный MIME, но DOCX из другого расчёта.
     let bad = lab.scene.join("Изменено.eml");
     let (_, bad_short, bad_word) =

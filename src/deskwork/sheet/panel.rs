@@ -235,6 +235,8 @@ impl Sheet {
                         "Сверяю файлы и имя папки перед переносом…"
                     } else if self.drafting {
                         "Проверяю источник, книгу и письмо с вложением…"
+                    } else if self.windows {
+                        "Читаю временные окна Calc и Writer. Они закроются сами…"
                     } else if let Some(request) = self.reporting.as_ref() {
                         request.status()
                     } else if self.writing {
@@ -305,7 +307,11 @@ impl Sheet {
                     || self.saved.is_none() && self.written.is_none() && self.outbox.is_none(){return;}
             }
             if let Some(view)=self.outbox.as_ref(){
-                view.ui(ui);
+                if view.ui(ui) && !self.training_only {
+                    if let Some(view)=self.outbox.take(){
+                        folder_action=Some(Action::PairWindows(view,self.folder.receipt.clone()));
+                    }
+                }
                 return;
             }
             if let Some((path,mail))=self.written.as_ref(){

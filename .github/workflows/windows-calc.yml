@@ -16,6 +16,7 @@ on:
           - route
           - pair_windows
           - pair_holdout
+          - pair_client
 
 permissions:
   contents: read
@@ -28,6 +29,7 @@ env:
 
 jobs:
   calc:
+    if: inputs.suite != 'pair_client'
     runs-on: windows-2025
     timeout-minutes: 25
     name: Calc visual input on Windows
@@ -123,3 +125,79 @@ jobs:
         if: steps.conversion.outcome == 'failure'
         shell: pwsh
         run: throw 'The independent XLSX to CSV export did not match.'
+
+  pair_client:
+    if: inputs.suite == 'pair_client'
+    name: Dictate columns, review EML in Calc and Writer, then interrupt a second launch
+    runs-on: windows-2025
+    timeout-minutes: 28
+    env:
+      CARGO_PROFILE_TEST_DEBUG: '0'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Prepare a verified temporary installation
+        shell: pwsh
+        run: |
+          $deps = Join-Path $env:RUNNER_TEMP 'calc-olefile.txt'
+          'olefile==0.47 --hash=sha256:543c7da2a7adadf21214938bb79c83ea12b473a4b6ee4ad4bf854e7715e13d1f' | Set-Content -Encoding ascii -LiteralPath $deps
+          python -m pip install --no-deps --only-binary=:all: --require-hashes -r $deps
+      - name: Validate the official MSI and headers, extract to temporary storage
+        shell: pwsh
+        run: ./bench/office_calc_prepare.ps1
+      - name: Prepare the isolated runtime and verified speech assets
+        run: |
+          python -m venv .venv
+          if ($LASTEXITCODE -ne 0) { throw 'No private runtime' }
+          & .\.venv\Scripts\python.exe -m pip install --only-binary=:all: numpy==2.2.6 onnxruntime==1.24.4 opencv-python-headless==4.12.0.88 pillow==11.3.0 requests==2.32.5 openpyxl==3.1.5 pytest scipy==1.15.3 onnx==1.24.0 safetensors==0.8.0
+          if ($LASTEXITCODE -ne 0) { throw 'Missing dependencies' }
+          & .\.venv\Scripts\python.exe -m pip install --only-binary=:all: --no-deps tokenizers==0.22.2
+          if ($LASTEXITCODE -ne 0) { throw 'No tokenizer' }
+          & .\.venv\Scripts\python.exe -m pip install --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu torch==2.8.0
+          if ($LASTEXITCODE -ne 0) { throw 'CPU vocoder conversion unavailable' }
+          & .\.venv\Scripts\python.exe -B -u -m bench.voice_setup --base .local/models
+          if ($LASTEXITCODE -ne 0) { throw 'Acoustic assets failed verification' }
+          & .\.venv\Scripts\python.exe -B -m scripts.get_audio
+          if ($LASTEXITCODE -ne 0) { throw 'Missing pinned audio input models' }
+      - name: Check ambiguity, cancellation and a fresh external workbook
+        run: |
+          & .\.venv\Scripts\python.exe -B -m pytest -q tests/test_office_statement.py tests/test_office_outbox.py tests/test_office_columns.py tests/test_office_pair_apps.py tests/test_office_pair_pixels.py
+          if ($LASTEXITCODE -ne 0) { throw 'Failed independent validation' }
+          cargo test --quiet --locked --bin shiro sheet_pair_ -- --test-threads=1
+          if ($LASTEXITCODE -ne 0) { throw 'Comparison regression' }
+          cargo test --quiet --locked --bin shiro sheet_scratch_ -- --test-threads=1
+          if ($LASTEXITCODE -ne 0) { throw 'Temporary directory regression' }
+          cargo test --quiet --locked --bin shiro sheet_columns_ -- --test-threads=1
+          if ($LASTEXITCODE -ne 0) { throw 'Dictation regression' }
+          $seed = Get-Random -Minimum 1000000 -Maximum 990000000
+          Write-Host "Synthetic seed $seed"
+          & .\.venv\Scripts\python.exe -B -m bench.office_columns staging/office-columns --prepare $seed
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot create the isolated examples' }
+      - name: Stream three local exercises and inspect the unsent draft
+        env:
+          SHIRO_TEST_APPS: '1'
+          SHIRO_OUTBOX: '1'
+          SHIRO_OFFICE_REPORT: '1'
+          SHIRO_DIRECT: 'columns'
+          SHIRO_LAB_PLAYBACK: '1'
+          SHIRO_OFFICE_VOICE: '1'
+        run: |
+          cargo test --quiet --locked --bin shiro office_outbox_runtime -- --ignored --nocapture --test-threads=1
+          if ($LASTEXITCODE -ne 0) { throw 'Window route failed' }
+          & .\.venv\Scripts\python.exe -B -m bench.office_columns staging/office-columns --verify --browser --pair-apps
+          if ($LASTEXITCODE -ne 0) { throw 'Mismatched audio, evidence or attachments' }
+      - name: Save the synthetic commands, workbook and evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: office-pair-client
+          path: |
+            staging/office-columns/**
+            !staging/office-columns/apps/*.txt
+          if-no-files-found: warn
+          retention-days: 5
