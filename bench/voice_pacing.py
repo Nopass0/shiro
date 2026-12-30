@@ -307,7 +307,14 @@ def comparison(results, ids):
         data[:, ~usable] = np.nan
         reducer = np.nansum if key in SUMS else np.nanmean
         first, second = reducer(data, axis=1)
-        diff = reducer((data[1] - data[0])[draws], axis=1)
+        changes = (data[1] - data[0])[draws]
+        if key not in SUMS:
+            # Within-utterance speaker cosine needs two long windows. For
+            # small subsets a draw can contain only the shorter utterances.
+            changes = changes[np.isfinite(changes).any(axis=1)]
+        if not len(changes):
+            return None
+        diff = reducer(changes, axis=1)
         interval = np.nanpercentile(diff, [2.5, 97.5])
         return [round(float(v), 6) for v in (first, second, second - first, *interval)]
 

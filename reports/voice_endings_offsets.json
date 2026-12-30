@@ -1,0 +1,124 @@
+{
+  "prompts": "32f8c8fe42e14c0534275c17e10cf94ea7c3734414a2d1fcd5a7b3e3eaa05a82",
+  "source": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+  "training_examples_checked": 18316,
+  "boundaries": "56cc46d2c337e49b738c60ae4717b6084cd2844feb4c179fdf942e4ad46255ef",
+  "asr": "b7e843dee0e656374e778171f9eaf0fbf2cc40c3226da45b903f81d5f17d4c59",
+  "camp": "dd1740aa1e1ffa3895f96aef2166b8af2bb2ad09c00769dd275ee36aef6a2a7f",
+  "views_ms": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28
+  ],
+  "words_per_view": 643,
+  "items": 96,
+  "utterance_bootstrap": 10000,
+  "recordings": 105,
+  "errors": {
+    "by_view": {
+      "baseline": [
+        45,
+        56,
+        47,
+        48,
+        47,
+        43,
+        49,
+        51
+      ],
+      "ending": [
+        46,
+        57,
+        48,
+        49,
+        50,
+        46,
+        52,
+        54
+      ],
+      "both": [
+        46,
+        57,
+        48,
+        49,
+        50,
+        46,
+        52,
+        54
+      ]
+    },
+    "paired_difference_mean_per_view": {
+      "baseline_to_ending": [
+        2.0,
+        0.0,
+        5.0
+      ],
+      "ending_to_both": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "baseline_to_both": [
+        2.0,
+        0.0,
+        5.0
+      ]
+    }
+  },
+  "last_word_errors": {
+    "by_view": {
+      "baseline": [
+        9,
+        8,
+        9,
+        9,
+        8,
+        6,
+        8,
+        8
+      ],
+      "ending": [
+        10,
+        9,
+        10,
+        10,
+        9,
+        7,
+        9,
+        9
+      ],
+      "both": [
+        10,
+        9,
+        10,
+        10,
+        9,
+        7,
+        9,
+        9
+      ]
+    },
+    "paired_difference_mean_per_view": {
+      "baseline_to_ending": [
+        1.0,
+        0.0,
+        3.0
+      ],
+      "ending_to_both": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "baseline_to_both": [
+        1.0,
+        0.0,
+        3.0
+      ]
+    }
+  }
+}

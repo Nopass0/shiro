@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 
 import soundfile as sf
@@ -176,6 +177,14 @@ def comparison_pair(records, left, right):
 
     def compare(selected):
         row = comparison(data, selected)
+        row["within_pairs"] = sum(
+            all(
+                data[key][i].get("within") is not None
+                and math.isfinite(data[key][i]["within"])
+                for key in TAGS
+            )
+            for i in selected
+        )
         row["last_word_errors"] = [
             sum(data[key][i]["last"] for i in selected) for key in TAGS
         ]
