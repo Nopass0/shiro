@@ -11,6 +11,7 @@ from bench.voice_turn_board import board as previous
 from bench.voice_turn_homes import SIGNATURE, board
 from shira.mel_emphasis import SOURCE
 from shira.mel_sampler import DesktopVoice
+from shira.mel_turn import Rest, extend, plan, regions
 from shira.vocos import HOP
 
 
@@ -23,7 +24,66 @@ def test_challenge_is_disjoint_and_fixed():
     assert len([row for row in rows if row[0] == "protected"]) == 12
 
 
-def test_real_voice_resets_after_interrupt(tmp_path):
+def test_require_both_word_boundary_and_sustained_deep_gap():
+    text = "пора. ты готов?"
+    d = np.full(len(text), 8)
+    n = int(d.sum())
+    boundary = int(d[:4].sum())
+    selected = tuple(regions(text))
+    z = np.zeros((1, n // 2, 200), "f")
+    mel = z.reshape(-1, 100)
+    mel[:20] = -3
+    assert not plan(text, d, selected, 1.09, z)
+    mel[boundary + 2 : boundary + 5] = -3
+    assert not plan(text, d, selected, 1.09, z)
+    mel[boundary + 5 : boundary + 9] = -3
+    assert not plan(text, d, (), 1.09, z)
+    assert plan(text, d, selected, 1.09, z) == (Rest(boundary + 5, 18),)
+    assert not plan(text, d, selected, 1.09, z[:, :-2])
+
+
+def test_immutable_phones_and_no_repeated_chunk_when_inserting_quiet():
+    x = np.full(30 * HOP, 1200, "<i2")
+    x[4 * HOP : 5 * HOP] = 6
+    x[12 * HOP : 13 * HOP] = 5
+    x[20 * HOP : 21 * HOP] = 0
+    x[20 * HOP + 130] = 400
+    x[22 * HOP : 23 * HOP] = 101
+    rests = (Rest(4, 7), Rest(12, 18), Rest(20, 8), Rest(22, 4), Rest(25, 9))
+    saved = x.copy()
+    result = extend(x, 0, rests)
+    assert result.dtype == x.dtype
+    assert len(result) == len(x) + 25 * HOP
+    np.testing.assert_array_equal(x, saved)
+    np.testing.assert_array_equal(result[: 4 * HOP], x[: 4 * HOP])
+    np.testing.assert_array_equal(result[12 * HOP : 19 * HOP], x[5 * HOP : 12 * HOP])
+    np.testing.assert_array_equal(result[38 * HOP :], x[13 * HOP :])
+    assert extend(x, 0, rests[2:]) is x
+    for block in (1, 2, 3, 4, 5, 8, 16, 24, 64):
+        chunks = [
+            extend(x[i : i + block * HOP], i, rests)
+            for i in range(0, len(x), block * HOP)
+        ]
+        np.testing.assert_array_equal(np.concatenate(chunks), result)
+
+
+@pytest.mark.parametrize("word", ("спят", "петь", "ночь", "знак", "дуб"))
+def test_do_not_hold_a_stop_closure_before_release(word):
+    text = word + ". а дальше?"
+    d = np.full(len(text), 8)
+    n = int(d.sum())
+    a = int(d[: len(word)].sum())
+    selected = tuple(regions(text))
+    z = np.zeros((1, n // 2, 200), "f")
+    mel = z.reshape(-1, 100)
+    mel[a - 2 : a + 6] = -3
+    assert not plan(text, d, selected, 1.09, z)
+    mel[a + 9 : a + 15] = -3
+    assert plan(text, d, selected, 1.09, z) == (Rest(a + 11, 18),)
+
+
+@pytest.mark.parametrize("phase", ("prior", True))
+def test_real_voice_resets_after_interrupt(tmp_path, phase):
     base = Path("runs/mel90-base")
     if not (base / "mel/flow.onnx").is_file():
         pytest.skip("local cl15 graphs required")
@@ -59,8 +119,9 @@ def test_real_voice_resets_after_interrupt(tmp_path):
     ]
     baseline = render(text)
     unchanged = [render(t, **kw) for t, kw in opts]
-    voice.turn_pauses = True
+    voice.turn_pauses = phase
     current = render(text)
+    assert voice.synth._rests == ()
     assert 2 * HOP <= len(current) - len(baseline) <= 54 * HOP
     playing = True
     stream = voice.stream(text, cancel=lambda: not playing)

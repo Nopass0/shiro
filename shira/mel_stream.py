@@ -145,6 +145,7 @@ class StreamingSynth(Synth):
 
     def _condition(self, text, style, stop):
         self._noise_order = None
+        self._rests = ()
         articulate = self.settings.get("articulation", False)
         profile = self.settings.get("profile")
         dialogue = self.settings.get("dialogue") if profile is not None else None
@@ -442,7 +443,7 @@ class StreamingSynth(Synth):
             ):
                 self._noise_order = mel_links.noise_order(original, spans)
             if (
-                self.settings.get("turn_pauses")
+                self.settings.get("turn_pauses") == "prior"
                 and clusters is not None
                 and mel_turn.eligible(self.settings)
             ):
@@ -633,6 +634,15 @@ class StreamingSynth(Synth):
                     return n, cond, prior, None, None, rows
             if pause is not None:
                 return n, cond, prior, pause
+            if (
+                self.settings.get("turn_pauses") is True
+                and clusters is not None
+                and mel_turn.eligible(self.settings)
+            ):
+                selected = tuple(mel_turn.regions(plain, following=following))
+                self._rests = mel_turn.plan(
+                    plain, spans, selected, self.settings["rate"], prior
+                )
         return n, cond, prior
 
     def _emit(self, n, cond, prior, rng, stop, pause=None, intro=None, rows=None):

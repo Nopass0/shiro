@@ -51,7 +51,7 @@ def render(voice, row):
 def verify(voice, rows, records):
     for i, row in enumerate(rows):
         for mode in MODES[:: 1 if i % 2 else -1]:
-            voice.turn_pauses = mode == "live"
+            voice.turn_pauses = "prior" if mode == "live" else False
             _, measured = render(voice, row)
             if measured["hash"] != records[mode][i]["hash"]:
                 raise ValueError(f"unmatched replay {mode} {i}")
@@ -139,7 +139,7 @@ def run(a):
             cache = {}
             group, _, text, *_ = row
             for mode in MODES[:: 1 if i % 2 else -1]:
-                voice.turn_pauses = mode == "live"
+                voice.turn_pauses = "prior" if mode == "live" else False
                 marks = []
                 with probe(voice, "stock", marks):
                     pcm, info = render(voice, row)

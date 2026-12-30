@@ -10,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import mel_emphasis, mel_links, mel_numbers, mel_packet
+from . import mel_emphasis, mel_links, mel_numbers, mel_packet, mel_turn
 from .articulation import ArticulatedFront, split_intro
 from .mel import SPEECH, segment
 from .mel_boundaries import WINDOW, Boundaries
@@ -190,7 +190,9 @@ class DesktopVoice:
         self.contacts = bool(contacts)
         self.lift = bool(lift)
         self.request_joins = bool(request_joins)
-        self.turn_pauses = bool(turn_pauses)
+        if turn_pauses not in (False, True, "prior"):
+            raise ValueError("invalid turn pause control")
+        self.turn_pauses = turn_pauses
         if bridge not in (False, True, "local"):
             raise ValueError("invalid reaction bridge")
         self.bridge = bridge if bridge == "local" else bool(bridge)
@@ -540,6 +542,9 @@ class DesktopVoice:
             if args is None or stop():
                 return
             n = frame_count(args)
+            # Claim the pending boundary positions locally before yielding.
+            # Neither cancellation nor another request can reuse this plan.
+            rests, self.synth._rests = self.synth._rests, ()
             offset = 0
             for frame in self.synth._emit(*args[:3], rng, stop, *args[3:]):
                 if stop():
@@ -561,4 +566,7 @@ class DesktopVoice:
                     samples[-length:] *= np.linspace(1.0, 0.0, length, dtype=np.float32)
                 if self.profile and self.dialogue:
                     soften_peaks(samples)
-                yield np.rint(np.clip(samples, -1.0, 1.0) * 32767).astype("<i2")
+                pcm = np.rint(np.clip(samples, -1.0, 1.0) * 32767).astype("<i2")
+                if self.turn_pauses is True:
+                    pcm = mel_turn.extend(pcm, offset - len(pcm), rests)
+                yield pcm

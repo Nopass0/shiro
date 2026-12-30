@@ -458,6 +458,7 @@ class Audio:
                         from .mel_sampler import DesktopVoice
 
                         voice = DesktopVoice(self.base, threads=threads)
+                        voice.turn_pauses = True
                         self.emit(
                             {
                                 "event": "speaker",

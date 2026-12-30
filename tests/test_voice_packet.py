@@ -36,6 +36,7 @@ def bridge(tmp_path, monkeypatch):
             assert base == tmp_path
 
         def stream(self, text, *, cancel, **options):
+            assert self.turn_pauses is True
             incoming.put(
                 (text, options.get("prior_mark"), options.get("continues", False))
             )

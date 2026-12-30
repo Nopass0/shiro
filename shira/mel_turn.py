@@ -1,7 +1,7 @@
 """Inter-sentence timing for connected cl15 speech.
 
-Only the relative lengths of punctuation and its whitespace are adjusted,
-before the acoustic prior. The source of the time scale is documented in
+Timing comes from punctuation and its whitespace. The live pause extender
+never changes the denoiser or vocoder timeline. The time scale is documented in
 reports/voice_turn_fit.json. No previous request or generated audio is kept.
 """
 
@@ -13,6 +13,7 @@ from typing import NamedTuple
 import numpy as np
 
 from .mel_emphasis import SOURCE
+from .vocos import HOP
 
 BREAK = re.compile(r"[.!?](?= [а-яё])")
 ENDING = re.compile(r"[.!?]")
@@ -101,3 +102,96 @@ def eligible(cfg):
             )
         )
     )
+
+
+class Rest(NamedTuple):
+    frame: int
+    frames: int
+
+
+def plan(t, spans, selected, rate, prior):
+    """Look for a quiet centre at a compressed sentence boundary.
+
+    Each centre is a single 256-sample frame wholly inside one PCM block,
+    regardless of the dynamic voice scheduling policy. A quiet prior only
+    nominates a frame. The actual output must independently pass the gate.
+    """
+    requested = on_clock(t, spans, selected, rate)
+    if requested is spans:
+        return ()
+    edge = np.r_[0, np.cumsum(spans)]
+    n = int(edge[-1])
+    if n < 16 or n > 2048 or prior.size != ((n + 1) // 2) * 200:
+        return ()
+    flat = prior.reshape(-1, 100)[:n]
+    level = 10 * np.log10(np.exp(np.clip(flat * 4, -42, 32)).sum(axis=1))
+    level -= np.percentile(level, 90)
+    additions = []
+    for r in selected:
+        j = r.right
+        a = int(edge[j])
+        b = int(edge[j + 1 if r.final else j + 2])
+        extra = int((requested[j : j + 2] - spans[j : j + 2]).sum())
+        if extra < 3 or a < 6 or b - a > 32:
+            continue
+        lo = max(2, a - 2)
+        hi = min(n - 2, b + 2)
+        quiet = level[lo:hi] < -34
+        edges = np.flatnonzero(np.diff(np.r_[False, quiet, False])).reshape(-1, 2)
+        # A stop can have a long silent closure followed by a quiet release
+        # mapped to the punctuation. Never hold that closure. Look for a
+        # later valley and abstain if it cannot be distinguished.
+        word = t[r.left : j].rstrip("ь")
+        stop = word.endswith(tuple("бгдкптцч"))
+        earliest = a + max(2, int(np.ceil((b - a) * (0.50 if stop else 0.20))))
+        candidates = []
+        for left, right in edges:
+            mid = max(earliest, int(lo + (left + right - 1) // 2))
+            if right - left >= 4 and mid + 1 < lo + right and level[mid] <= -36:
+                candidates.append((right - left, mid))
+        if candidates:
+            _, mid = max(candidates)
+            if not additions or mid > additions[-1].frame:
+                additions.append(Rest(mid, min(extra, 18)))
+    return tuple(additions)
+
+
+_FADE = np.cos(np.linspace(0, np.pi / 2, 96)) ** 2
+
+
+def extend(pcm, first, rests):
+    """Extend verified near-silence after quantisation, in the current block.
+
+    A 4 ms cosine-squared taper on either side of a low-amplitude crossing
+    prevents a DC step. All distant samples retain the original int16 values.
+    """
+    if not rests:
+        return pcm
+    out = None
+    offset = 0
+    for rest in rests:
+        start = rest.frame * HOP - first
+        if start < 0 or start + HOP > len(pcm):
+            continue
+        frame = pcm[start : start + HOP].astype(np.float64)
+        # Check both mean square level and peaks. A single burst can be
+        # quiet on average and still carry an audible consonant release.
+        if frame @ frame > HOP * (0.003 * 32768) ** 2 or np.max(np.abs(frame)) > 320:
+            continue
+        mid = start + 104 + int(np.argmin(np.abs(frame[104:152])))
+        if out is None:
+            out = []
+        width = len(_FADE)
+        out.extend(
+            (
+                pcm[offset : mid - width],
+                np.rint(pcm[mid - width : mid] * _FADE).astype(pcm.dtype),
+                np.zeros(rest.frames * HOP, dtype=pcm.dtype),
+                np.rint(pcm[mid : mid + width] * _FADE[::-1]).astype(pcm.dtype),
+            )
+        )
+        offset = mid + width
+    if out is None:
+        return pcm
+    out.append(pcm[offset:])
+    return np.concatenate(out)
