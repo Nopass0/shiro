@@ -1,0 +1,51 @@
+name: Shiro sensitivity changes in 3D
+on:
+  workflow_dispatch:
+
+# Manual replay only. Native code receives its own software-rendered RGB, never
+# the Windows desktop. Do not publish the episode logs or executable files.
+permissions:
+  contents: read
+
+env:
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  PYTHONUTF8: '1'
+
+jobs:
+  gain:
+    name: Optical sensitivity in Slalom
+    runs-on: windows-2025
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Identify the CPU and verify the telemetry reader
+        run: |
+          Get-CimInstance Win32_OperatingSystem | Select-Object Caption,Version,OSArchitecture
+          Get-CimInstance Win32_Processor | Select-Object Name,NumberOfLogicalProcessors
+          rustc --version --verbose
+          python -m pip install --only-binary=:all: numpy==2.2.6 pytest
+          if ($LASTEXITCODE -ne 0) { throw 'Missing CPU test dependencies' }
+          python -B -m pytest -q tests/test_gain_report.py
+      - name: Verify the Rust motor and optical estimator
+        run: |
+          rustc --edition=2021 -C target-cpu=x86-64 -O --test bench/gain.rs -o tests-gain.exe
+          if ($LASTEXITCODE -ne 0) { throw 'Test compilation failed' }
+          .\tests-gain.exe --test-threads=1
+          if ($LASTEXITCODE -ne 0) { throw 'Optical tests failed' }
+          rustc --edition=2021 -C target-cpu=x86-64 -O bench/gain.rs -o gain.exe
+      - name: Run 2304 closed-loop trials and verify their pairing
+        run: python -B -u -m bench.gain_report test gain.csv gain-windows.json --run gain.exe
+      - name: Save only the validated aggregate
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: gain-windows
+          path: gain-windows.json
+          retention-days: 3
+          if-no-files-found: error

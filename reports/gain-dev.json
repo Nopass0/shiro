@@ -1,0 +1,742 @@
+{
+  "first": 1371909,
+  "tracks": 10,
+  "trials": 240,
+  "ticks": 45673,
+  "outcome_sha256": "01e8a84dfb41c1c9ac6f16a8fa698529b9997caee9ce87c4097c3e8c84f1d231",
+  "changed": {
+    "tracks": 10,
+    "trials": 80,
+    "same": 44,
+    "gained": 35,
+    "lost": 1,
+    "delta_pp": 42.5,
+    "paired_ci95_pp": [
+      31.25,
+      53.75
+    ]
+  },
+  "unchanged": {
+    "tracks": 10,
+    "trials": 40,
+    "same": 40,
+    "delta_pp": 0.0,
+    "paired_ci95_pp": [
+      0.0,
+      0.0
+    ]
+  },
+  "conditions": {
+    "0ms_x0.5": {
+      "baseline": {
+        "trials": 20,
+        "finish_without_collision": 12,
+        "state": {
+          "Complete": 12,
+          "WrongGate": 8
+        },
+        "done": 96,
+        "jumps": 52,
+        "bars": 48,
+        "faults": 0,
+        "gusts": 104,
+        "knocks": 32,
+        "ticks": 3489,
+        "visual": 1535,
+        "run_turn": 1902,
+        "run_turn_jump_command": 51,
+        "run_turn_takeoff": 51,
+        "hz": 8.7991,
+        "post_switch": {
+          "ticks": 2225,
+          "activated": 20,
+          "residual_degrees_mae": 1.3967,
+          "turn_variation_per_tick": 2.2239,
+          "large_reversals_per_1000": 13.0337,
+          "gains_within_15pct_three_ticks": 0,
+          "first_lock_ms_p50_p95_p99_max": [],
+          "gusts": 74,
+          "gusts_crossed_without_collision_in_600ms": 63,
+          "gust_crossing_ms_p50_p95_p99_max": [
+            400.0,
+            500.0,
+            550.0,
+            550.0
+          ]
+        }
+      },
+      "adaptive": {
+        "trials": 20,
+        "finish_without_collision": 20,
+        "state": {
+          "Complete": 20
+        },
+        "done": 120,
+        "jumps": 60,
+        "bars": 60,
+        "faults": 0,
+        "gusts": 120,
+        "knocks": 40,
+        "ticks": 4019,
+        "visual": 1773,
+        "run_turn": 1914,
+        "run_turn_jump_command": 59,
+        "run_turn_takeoff": 59,
+        "hz": 8.8231,
+        "post_switch": {
+          "ticks": 2755,
+          "activated": 20,
+          "residual_degrees_mae": 0.3489,
+          "turn_variation_per_tick": 2.2731,
+          "large_reversals_per_1000": 26.8603,
+          "gains_within_15pct_three_ticks": 20,
+          "first_lock_ms_p50_p95_p99_max": [
+            400.0,
+            1235.0,
+            1767.0,
+            1900.0
+          ],
+          "gusts": 90,
+          "gusts_crossed_without_collision_in_600ms": 89,
+          "gust_crossing_ms_p50_p95_p99_max": [
+            400.0,
+            500.0,
+            600.0,
+            600.0
+          ]
+        }
+      },
+      "paired": {
+        "tracks": 10,
+        "trials": 20,
+        "same": 12,
+        "gained": 8,
+        "delta_pp": 40.0,
+        "paired_ci95_pp": [
+          15.0,
+          70.0
+        ]
+      }
+    },
+    "0ms_x1.0": {
+      "baseline": {
+        "trials": 20,
+        "finish_without_collision": 20,
+        "state": {
+          "Complete": 20
+        },
+        "done": 120,
+        "jumps": 60,
+        "bars": 60,
+        "faults": 0,
+        "gusts": 120,
+        "knocks": 40,
+        "ticks": 4012,
+        "visual": 1775,
+        "run_turn": 1512,
+        "run_turn_jump_command": 59,
+        "run_turn_takeoff": 59,
+        "hz": 8.8485,
+        "post_switch": {
+          "ticks": 2748,
+          "activated": 20,
+          "residual_degrees_mae": 0.1723,
+          "turn_variation_per_tick": 2.495,
+          "large_reversals_per_1000": 30.5677,
+          "gains_within_15pct_three_ticks": 14,
+          "first_lock_ms_p50_p95_p99_max": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "gusts": 90,
+          "gusts_crossed_without_collision_in_600ms": 89,
+          "gust_crossing_ms_p50_p95_p99_max": [
+            400.0,
+            500.0,
+            506.0,
+            550.0
+          ]
+        }
+      },
+      "adaptive": {
+        "trials": 20,
+        "finish_without_collision": 20,
+        "state": {
+          "Complete": 20
+        },
+        "done": 120,
+        "jumps": 60,
+        "bars": 60,
+        "faults": 0,
+        "gusts": 120,
+        "knocks": 40,
+        "ticks": 4013,
+        "visual": 1768,
+        "run_turn": 1519,
+        "run_turn_jump_command": 58,
+        "run_turn_takeoff": 58,
+        "hz": 8.8114,
+        "post_switch": {
+          "ticks": 2749,
+          "activated": 20,
+          "residual_degrees_mae": 0.2245,
+          "turn_variation_per_tick": 2.5361,
+          "large_reversals_per_1000": 28.374,
+          "gains_within_15pct_three_ticks": 20,
+          "first_lock_ms_p50_p95_p99_max": [
+            0.0,
+            25.0,
+            405.0,
+            500.0
+          ],
+          "gusts": 90,
+          "gusts_crossed_without_collision_in_600ms": 89,
+          "gust_crossing_ms_p50_p95_p99_max": [
+            400.0,
+            500.0,
+            506.0,
+            550.0
+          ]
+        }
+      },
+      "paired": {
+        "tracks": 10,
+        "trials": 20,
+        "same": 20,
+        "delta_pp": 0.0,
+        "paired_ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "0ms_x2.0": {
+      "baseline": {
+        "trials": 20,
+        "finish_without_collision": 17,
+        "state": {
+          "Edge": 3,
+          "Complete": 17
+        },
+        "done": 110,
+        "jumps": 53,
+        "bars": 53,
+        "faults": 0,
+        "gusts": 110,
+        "knocks": 38,
+        "ticks": 3826,
+        "visual": 1638,
+        "run_turn": 1973,
+        "run_turn_jump_command": 48,
+        "run_turn_takeoff": 48,
+        "hz": 8.5625,
+        "post_switch": {
+          "ticks": 2562,
+          "activated": 20,
+          "residual_degrees_mae": 2.9742,
+          "turn_variation_per_tick": 5.5578,
+          "large_reversals_per_1000": 94.0671,
+          "gains_within_15pct_three_ticks": 0,
+          "first_lock_ms_p50_p95_p99_max": [],
+          "gusts": 80,
+          "gusts_crossed_without_collision_in_600ms": 80,
+          "gust_crossing_ms_p50_p95_p99_max": [
+            400.0,
+            452.5,
+            510.5,
+            550.0
+          ]
+        }
+      },
+      "adaptive": {
+        "trials": 20,
+        "finish_without_collision": 18,
+        "state": {
+          "Edge": 1,
+          "Complete": 18,
+          "WrongGate": 1
+        },
+        "done": 112,
+        "jumps": 56,
+        "bars": 56,
+        "faults": 0,
+        "gusts": 113,
+        "knocks": 38,
+        "ticks": 3810,
+        "visual": 1671,
+        "run_turn": 1211,
+        "run_turn_jump_command": 46,
+        "run_turn_takeoff": 46,
+        "hz": 8.7717,
+        "post_switch": {
+          "ticks": 2546,
+          "activated": 20,
+          "residual_degrees_mae": 0.6879,
+          "turn_variation_per_tick": 3.0949,
+          "large_reversals_per_1000": 40.8484,
+          "gains_within_15pct_three_ticks": 20,
+          "first_lock_ms_p50_p95_p99_max": [
+            975.0,
+            2417.5,
+            2683.5,
+            2750.0
+          ],
+          "gusts": 83,
+          "gusts_crossed_without_collision_in_600ms": 82,
+          "gust_crossing_ms_p50_p95_p99_max": [
+            400.0,
+            497.5,
+            559.5,
+            600.0
+          ]
+        }
+      },
+      "paired": {
+        "tracks": 10,
+        "trials": 20,
+        "same": 17,
+        "gained": 2,
+        "lost": 1,
+        "delta_pp": 5.0,
+        "paired_ci95_pp": [
+          -10.0,
+          20.0
+        ]
+      }
+    },
+    "100ms_x0.5": {
+      "baseline": {
+        "trials": 20,
+        "finish_without_collision": 6,
+        "state": {
+          "Complete": 6,
+          "WrongGate": 14
+        },
+        "done": 80,
+        "jumps": 46,
+        "bars": 39,
+        "faults": 0,
+        "gusts": 94,
+        "knocks": 30,
+        "ticks": 3236,
+        "visual": 1543,
+        "run_turn": 1978,
+        "run_turn_jump_command": 32,
+        "run_turn_takeoff": 32,
+        "hz": 9.5365,
+        "post_switch": {
+          "ticks": 1972,
+          "activated": 20,
+          "residual_degrees_mae": 1.7763,
+          "turn_variation_per_tick": 2.4056,
+          "large_reversals_per_1000": 3.5497,
+          "gains_within_15pct_three_ticks": 0,
+          "first_lock_ms_p50_p95_p99_max": [],
+          "gusts": 66,
+          "gusts_crossed_without_collision_in_600ms": 49,
+          "gust_crossing_ms_p50_p95_p99_max": [
+            400.0,
+            550.0,
+            576.0,
+            600.0
+          ]
+        }
+      },
+      "adaptive": {
+        "trials": 20,
+        "finish_without_collision": 16,
+        "state": {
+          "Complete": 16,
+          "Edge": 3,
+          "WrongGate": 1
+        },
+        "done": 109,
+        "jumps": 57,
+        "bars": 54,
+        "faults": 1,
+        "gusts": 112,
+        "knocks": 39,
+        "ticks": 3922,
+        "visual": 1873,
+        "run_turn": 2157,
+        "run_turn_jump_command": 37,
+        "run_turn_takeoff": 37,
+        "hz": 9.5512,
+        "post_switch": {
+          "ticks": 2658,
+          "activated": 20,
+          "residual_degrees_mae": 0.631,
+          "turn_variation_per_tick": 2.4283,
+          "large_reversals_per_1000": 9.4056,
+          "gains_within_15pct_three_ticks": 20,
+          "first_lock_ms_p50_p95_p99_max": [
+            525.0,
+            1250.0,
+            1250.0,
+            1250.0
+          ],
+          "gusts": 84,
+          "gusts_crossed_without_collision_in_600ms": 79,
+          "gust_crossing_ms_p50_p95_p99_max": [
+            400.0,
+            505.0,
+            600.0,
+            600.0
+          ]
+        }
+      },
+      "paired": {
+        "tracks": 10,
+        "trials": 20,
+        "same": 10,
+        "gained": 10,
+        "delta_pp": 50.0,
+        "paired_ci95_pp": [
+          30.0,
+          70.0
+        ]
+      }
+    },
+    "100ms_x1.0": {
+      "baseline": {
+        "trials": 20,
+        "finish_without_collision": 20,
+        "state": {
+          "Complete": 20
+        },
+        "done": 120,
+        "jumps": 60,
+        "bars": 60,
+        "faults": 0,
+        "gusts": 120,
+        "knocks": 40,
+        "ticks": 4125,
+        "visual": 1979,
+        "run_turn": 1856,
+        "run_turn_jump_command": 25,
+        "run_turn_takeoff": 25,
+        "hz": 9.5952,
+        "post_switch": {
+          "ticks": 2861,
+          "activated": 20,
+          "residual_degrees_mae": 0.2818,
+          "turn_variation_per_tick": 3.012,
+          "large_reversals_per_1000": 7.6896,
+          "gains_within_15pct_three_ticks": 14,
+          "first_lock_ms_p50_p95_p99_max": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "gusts": 92,
+          "gusts_crossed_without_collision_in_600ms": 90,
+          "gust_crossing_ms_p50_p95_p99_max": [
+            400.0,
+            500.0,
+            600.0,
+            600.0
+          ]
+        }
+      },
+      "adaptive": {
+        "trials": 20,
+        "finish_without_collision": 20,
+        "state": {
+          "Complete": 20
+        },
+        "done": 120,
+        "jumps": 60,
+        "bars": 60,
+        "faults": 0,
+        "gusts": 120,
+        "knocks": 40,
+        "ticks": 4121,
+        "visual": 1977,
+        "run_turn": 1892,
+        "run_turn_jump_command": 28,
+        "run_turn_takeoff": 28,
+        "hz": 9.5948,
+        "post_switch": {
+          "ticks": 2857,
+          "activated": 20,
+          "residual_degrees_mae": 0.3644,
+          "turn_variation_per_tick": 3.0841,
+          "large_reversals_per_1000": 9.4505,
+          "gains_within_15pct_three_ticks": 20,
+          "first_lock_ms_p50_p95_p99_max": [
+            0.0,
+            17.5,
+            283.5,
+            350.0
+          ],
+          "gusts": 92,
+          "gusts_crossed_without_collision_in_600ms": 90,
+          "gust_crossing_ms_p50_p95_p99_max": [
+            400.0,
+            500.0,
+            505.5,
+            550.0
+          ]
+        }
+      },
+      "paired": {
+        "tracks": 10,
+        "trials": 20,
+        "same": 20,
+        "delta_pp": 0.0,
+        "paired_ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "100ms_x2.0": {
+      "baseline": {
+        "trials": 20,
+        "finish_without_collision": 3,
+        "state": {
+          "Edge": 9,
+          "WrongGate": 8,
+          "Complete": 3
+        },
+        "done": 62,
+        "jumps": 37,
+        "bars": 30,
+        "faults": 0,
+        "gusts": 76,
+        "knocks": 28,
+        "ticks": 3217,
+        "visual": 1485,
+        "run_turn": 1697,
+        "run_turn_jump_command": 17,
+        "run_turn_takeoff": 17,
+        "hz": 9.2322,
+        "post_switch": {
+          "ticks": 1953,
+          "activated": 20,
+          "residual_degrees_mae": 3.699,
+          "turn_variation_per_tick": 5.3179,
+          "large_reversals_per_1000": 43.0108,
+          "gains_within_15pct_three_ticks": 0,
+          "first_lock_ms_p50_p95_p99_max": [],
+          "gusts": 48,
+          "gusts_crossed_without_collision_in_600ms": 33,
+          "gust_crossing_ms_p50_p95_p99_max": [
+            400.0,
+            500.0,
+            500.0,
+            500.0
+          ]
+        }
+      },
+      "adaptive": {
+        "trials": 20,
+        "finish_without_collision": 18,
+        "state": {
+          "WrongGate": 2,
+          "Complete": 18
+        },
+        "done": 110,
+        "jumps": 54,
+        "bars": 54,
+        "faults": 0,
+        "gusts": 112,
+        "knocks": 36,
+        "ticks": 3883,
+        "visual": 1856,
+        "run_turn": 1484,
+        "run_turn_jump_command": 24,
+        "run_turn_takeoff": 24,
+        "hz": 9.5596,
+        "post_switch": {
+          "ticks": 2619,
+          "activated": 20,
+          "residual_degrees_mae": 0.6965,
+          "turn_variation_per_tick": 3.5626,
+          "large_reversals_per_1000": 18.3276,
+          "gains_within_15pct_three_ticks": 20,
+          "first_lock_ms_p50_p95_p99_max": [
+            575.0,
+            1360.0,
+            1512.0,
+            1550.0
+          ],
+          "gusts": 84,
+          "gusts_crossed_without_collision_in_600ms": 81,
+          "gust_crossing_ms_p50_p95_p99_max": [
+            400.0,
+            500.0,
+            600.0,
+            600.0
+          ]
+        }
+      },
+      "paired": {
+        "tracks": 10,
+        "trials": 20,
+        "same": 5,
+        "gained": 15,
+        "delta_pp": 75.0,
+        "paired_ci95_pp": [
+          50.0,
+          95.0
+        ]
+      }
+    }
+  },
+  "timing": {
+    "baseline_rgb": {
+      "ticks": 9955,
+      "over_50ms": 52,
+      "ms_p50_p95_p99_max": {
+        "render": [
+          2.685121,
+          10.889774,
+          26.230624,
+          492.178581
+        ],
+        "sensor": [
+          3e-05,
+          0.00014,
+          0.00024,
+          0.000731
+        ],
+        "pilot": [
+          0.203848,
+          0.487105,
+          8.724757,
+          119.359424
+        ],
+        "total": [
+          2.908287,
+          11.193344,
+          34.492256,
+          538.508644
+        ],
+        "sensor_plus_pilot": [
+          0.203887,
+          0.487145,
+          8.724833,
+          119.359585
+        ]
+      }
+    },
+    "baseline_reuse": {
+      "ticks": 11950,
+      "over_50ms": 0,
+      "ms_p50_p95_p99_max": {
+        "render": [
+          3e-05,
+          5.1e-05,
+          0.00015,
+          0.18569
+        ],
+        "sensor": [
+          3e-05,
+          3.1e-05,
+          4e-05,
+          0.034562
+        ],
+        "pilot": [
+          0.010275,
+          0.014332,
+          0.04289,
+          18.371234
+        ],
+        "total": [
+          0.010476,
+          0.014597,
+          0.044153,
+          18.776624
+        ],
+        "sensor_plus_pilot": [
+          0.010305,
+          0.014367,
+          0.043037,
+          18.371274
+        ]
+      }
+    },
+    "adaptive_rgb": {
+      "ticks": 10918,
+      "over_50ms": 64,
+      "ms_p50_p95_p99_max": {
+        "render": [
+          2.67527,
+          10.907011,
+          31.28052,
+          858.89697
+        ],
+        "sensor": [
+          0.027917,
+          0.073675,
+          0.275548,
+          36.579226
+        ],
+        "pilot": [
+          0.201233,
+          0.493456,
+          8.356786,
+          171.555732
+        ],
+        "total": [
+          2.931618,
+          11.316378,
+          38.678271,
+          977.854173
+        ],
+        "sensor_plus_pilot": [
+          0.236177,
+          0.569126,
+          8.44264,
+          171.821573
+        ]
+      }
+    },
+    "adaptive_reuse": {
+      "ticks": 12850,
+      "over_50ms": 0,
+      "ms_p50_p95_p99_max": {
+        "render": [
+          3e-05,
+          5e-05,
+          0.00014,
+          0.087402
+        ],
+        "sensor": [
+          3e-05,
+          4.1e-05,
+          5.1e-05,
+          0.003435
+        ],
+        "pilot": [
+          0.010276,
+          0.014537,
+          0.040752,
+          12.836412
+        ],
+        "total": [
+          0.010476,
+          0.014782,
+          0.041614,
+          12.837854
+        ],
+        "sensor_plus_pilot": [
+          0.010306,
+          0.014562,
+          0.040777,
+          12.836442
+        ]
+      }
+    }
+  },
+  "split": "dev",
+  "signature": "d3acae820f9d9361d620c0e86463fad0be7b9b9ddfa5341eb8c3f1bf3c265368",
+  "platform": "Linux",
+  "arch": "x86_64",
+  "numpy": "2.5.5",
+  "python": "3.12.14"
+}
