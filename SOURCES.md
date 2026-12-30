@@ -92,3 +92,21 @@ GoldP (источник выше). Тексты этих двух внешних
 ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
 Города сопоставляются со словами из расшифровок для вычисления статистики.
 В клиенте нет аудиозаписей Golos или копии этого справочника.
+
+## Память знакомого сигнала
+
+- Eduardo Fonseca, Xavier Favory, Jordi Pons, Frederic Font, Xavier Serra.
+  [FSD50K. An Open Dataset of Human-Labeled Sound Events](https://doi.org/10.5281/zenodo.4060432),
+  IEEE/ACM Transactions on Audio, Speech, and Language Processing.
+  Из [фиксированной копии данных](https://huggingface.co/datasets/Fhrozen/FSD50k/tree/ccf1acaff12f3f4a4c10052dddafbb6d22152c9b)
+  отобраны только 525 отдельных записей Freesound с пометкой CC0.
+  Используются идентификаторы, контрольные суммы и классы в
+  [манифесте](data/manifests/known_audio.json). Авторы записей разделены
+  между выборками. Сами исходники в репозиторий и клиент не входят.
+  Скрипт подготовки приводит звук к одному каналу 16 кГц и вырезает
+  фрагменты для имитации повторного воспроизведения.
+- [DEMAND](https://doi.org/10.5281/zenodo.1227121), Joachim Thiemann,
+  Nobutaka Ito, Emmanuel Vincent, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  К фрагментам примешивается один канал записи акустической среды с изменённым
+  уровнем. Для контроля на русской речи используется подвыборка FLEURS.
+  Веса `models/known_audio.npz` обучены на числовых признаках пар фрагментов.
