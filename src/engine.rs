@@ -1107,6 +1107,7 @@ impl App {
                     self.stop();
                 }
                 self.state.listening_turn = id;
+                self.state.reader.begin_draft_turn(self.state.generation, id);
                 self.state.pointer_turn = self.feed.start_spoken()
                     .map(|stream| (self.state.generation, id, stream));
                 if self.page==Page::Notes {self.state.lessons.start_voice(self.state.generation,id);}
@@ -1256,6 +1257,11 @@ impl App {
                 };
                 #[cfg(test)]
                 self.state.race_chat.heard.push((body.to_owned(), vote));
+                if here == 0 && !body.is_empty()
+                    && event["draft_cue"].as_str().is_some_and(|cue| self.draft_cue(id, cue)) {
+                    self.drop_spoken();
+                    return;
+                }
                 if let Some(prefix) = event["prior_clause"].as_str().filter(|p| {
                     self.page == Page::Chat && self.state.mic && self.state.target.is_none()
                         && !self.state.reader.active() && !self.state.pending && here == 0

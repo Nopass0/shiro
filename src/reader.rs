@@ -211,6 +211,7 @@ impl Reader {
         }
     }
     pub(crate) fn mute_file(&mut self) {
+        self.begin_draft_turn(0, 0);
         self.drop_choices();
         self.hands_free = false;
         self.disarm();

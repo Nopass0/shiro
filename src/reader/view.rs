@@ -526,6 +526,7 @@ impl App {
             Some(Intent::Draft(action)) => self.draft_action(action, Some(&ctx)),
             Some(Intent::Select(_)) => unreachable!(),
             Some(Intent::Voice(enabled)) => {
+                self.state.reader.begin_draft_turn(0, 0);
                 self.state.reader.hands_free = enabled && self.file_voice_ready();
                 self.file_speech_mode(self.state.reader.hands_free);
                 if !enabled {

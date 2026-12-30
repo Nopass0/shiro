@@ -380,6 +380,14 @@ class Decoder:
                 audio_hint = encode(text, self.net.turn_scores)
                 if audio_hint:
                     result["file_scores"] = audio_hint
+                else:
+                    from .agenda_speech import suggest
+                    try:
+                        cue = suggest(text, self.net.turn_scores)
+                    except (ValueError, ArithmeticError, TypeError, IndexError):
+                        cue = None
+                    if cue:
+                        result["draft_cue"] = cue
             elif self.in_chat and not key and self.net.turn_scores:
                 # A hint can only select read-only help. Keep the plain
                 # transcript even if the optional support model fails.

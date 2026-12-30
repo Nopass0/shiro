@@ -20,6 +20,7 @@ pub(super) struct Agenda {
     wait: Option<Ticket>,
     pub(super) prompt: Option<Prompt>,
     card: Option<Draft>,
+    voice: Option<(u64, u64)>,
 }
 pub(super) struct Prompt {
     prefix: String,
@@ -191,6 +192,17 @@ impl Reader {
     pub(crate) fn retains_draft(&self) -> bool {
         self.active() && !self.working() && self.agenda.card.is_some()
     }
+    pub(crate) fn begin_draft_turn(&mut self, generation: u64, id: u64) {
+        self.agenda.voice =
+            (self.hands_free && self.retains_draft() && self.queued.is_none() && id != 0)
+                .then_some((generation, id));
+    }
+    fn take_draft_turn(&mut self, generation: u64, id: u64) -> bool {
+        self.agenda.voice.take() == Some((generation, id))
+            && self.hands_free
+            && self.retains_draft()
+            && self.queued.is_none()
+    }
     fn checked_lines(&self) -> Result<Vec<&str>, &'static str> {
         let f = self.found.as_ref().ok_or(FAILED)?;
         if f.count == 0 {
@@ -327,6 +339,7 @@ impl App {
         let msg =
             json!({"cmd":"agenda","query":r.query,"lines":lines,"style":style,"change":change});
         let round = r.round;
+        self.state.reader.agenda.voice = None;
         self.command(msg);
         if !self.state.busy {
             return self.fail_draft(OFFLINE);
@@ -439,6 +452,42 @@ impl App {
         }
         r.queued = Some((spoken::quote(&p.prefix, &p.names[n]), false));
         r.notice.clear();
+    }
+    /// Consume only the typed action tag for an already displayed draft.
+    /// No suggested transcript can enter search, conversation or desktop actions.
+    pub(crate) fn draft_cue(&mut self, id: u64, tag: &str) -> bool {
+        if !self.state.reader.take_draft_turn(self.state.generation, id)
+            || !self.file_voice_ready()
+            || self.state.busy
+            || self.state.pending
+            || self.state.target.is_some()
+            || self.state.halt.stopped()
+        {
+            return false;
+        }
+        let Some(card) = self.state.reader.agenda.card.as_ref() else {
+            return false;
+        };
+        let before = card.style;
+        let action = match tag {
+            "read" => Action::Speak,
+            "brief" => Action::Change((before | 2) & !4),
+            "full" => Action::Change(before & !2),
+            "hello" => Action::Change(before | 4),
+            "plain" => Action::Change(before & !4),
+            "thanks" => Action::Change(before | 16),
+            "remove" => Action::Change(before & !16),
+            "formal" => Action::Change(before | 1),
+            "informal" => Action::Change(before & !1),
+            "repeat" => {
+                self.state.reader.notice =
+                    "Не уверена в команде. Повтори или выбери кнопку у черновика.".into();
+                return true;
+            }
+            _ => return false,
+        };
+        self.draft_action(action, None);
+        true
     }
     pub(super) fn draft_command(&mut self, command: &str, spoken: bool) -> bool {
         let r = &self.state.reader;
@@ -564,6 +613,43 @@ impl Reader {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn draft_voice_belongs_to_one_visible_card_and_one_turn() {
+        let mut r = Reader {
+            open: true,
+            ..Reader::default()
+        };
+        r.begin_draft_turn(4, 1);
+        assert!(!r.take_draft_turn(4, 1));
+        r.agenda.card = Some(Draft {
+            text: "Пример".into(),
+            style: 0,
+            clock: 0,
+            day: 0,
+            row: 0,
+            act: "confirm".into(),
+            topic: "meeting".into(),
+            span: (0, 0),
+        });
+        r.begin_draft_turn(4, 2);
+        r.hands_free = true;
+        assert!(!r.take_draft_turn(4, 2));
+        r.begin_draft_turn(4, 3);
+        assert!(!r.take_draft_turn(5, 3));
+        r.begin_draft_turn(4, 4);
+        assert!(!r.take_draft_turn(4, 3));
+        r.begin_draft_turn(4, 5);
+        assert!(r.take_draft_turn(4, 5));
+        assert!(!r.take_draft_turn(4, 5));
+        r.begin_draft_turn(4, 6);
+        r.mute_file();
+        r.hands_free = true;
+        assert!(!r.take_draft_turn(4, 6));
+        r.begin_draft_turn(4, 7);
+        r.stop();
+        assert!(!r.take_draft_turn(4, 7));
+    }
+
     #[test]
     fn do_not_activate_on_plain_search() {
         assert!(target("Во сколько встреча «Родник»?").is_none());
