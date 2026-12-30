@@ -18,6 +18,7 @@ from integrations.office.pair_pixels import (
     alternate,
     consensus,
     extract,
+    joined,
     locate,
     recovered,
     signed,
@@ -173,3 +174,22 @@ def test_connected_digit_and_separator_must_have_disjoint_ink():
 def test_red_missing_bracket_cannot_be_compensated_with_extra_ocr():
     assert sample_run("0.32)", red=True) is None
     assert recovered([("0.32", 0.97)] * 11 + [("0.33", 0.94)], 32, 0.999) is None
+
+
+def test_touching_horizontal_strokes_split_at_the_seam_without_eating_the_minus():
+    from integrations.office.pair_pixels import segments
+
+    ink = np.zeros((16, 42), np.uint8)
+    # Две широкие цифры касаются перекладинами в одной строке.
+    for start in (10, 17):
+        ink[3:12, start + 1 : start + 6] = 230
+        ink[9, start : start + 7] = 205
+    assert joined(ink, segments(ink, 108), 108) == [(10, 3, 17, 12), (17, 3, 24, 12)]
+    # Вплотную слева от цифры сохранился самостоятельный минус.
+    ink[:, 17:] = 0
+    ink[8, 4:10] = 255
+    assert joined(ink, segments(ink, 108), 108) == [(4, 8, 10, 9), (10, 3, 17, 12)]
+    # Перечёркнутую сумму или плотную кляксу делить нельзя.
+    ink[6:10, 4:17] = 255
+    with pytest.raises(Uncertain):
+        joined(ink, segments(ink, 108), 108)

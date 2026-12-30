@@ -173,6 +173,47 @@ def separate(ink, blocks, limit):
     return pieces
 
 
+def joined(ink, boxes, limit):
+    """Разделяем касающиеся знаки, не удаляя граничные пиксели.
+
+    У пары цифр со штрихом на одной высоте нет чистой вертикальной
+    полосы. Ищем слабую связь между колонками в центре двойной ячейки.
+    Минус тоже может касаться соседней цифры. Он должен пройти все
+    обычные проверки положения и формы отдельным контуром.
+    """
+    pieces = []
+    for x, y, r, b in boxes:
+        tile = ink[y:b, x:r]
+        height, width = tile.shape
+        if height < 7 or width <= height:
+            pieces.append((x, y, r, b))
+            continue
+        need(1.2 * height <= width <= 1.8 * height)
+        low = round(0.44 * width)
+        options = []
+        for col in range(low, width - low + 1):
+            left, right = tile[:, col - 1], tile[:, col]
+            link = np.minimum(left, right)
+            if np.count_nonzero(link >= limit) <= 2 and link.sum() <= 34 * height:
+                options.append(
+                    (int(link.sum()) * 8 + int(left.sum() + right.sum()), col)
+                )
+        need(options)
+        _, col = min(options)
+        for start, end in ((x, x + col), (x + col, r)):
+            ys, xs = np.nonzero(ink[y:b, start:end] >= limit)
+            need(xs.size > 0)
+            pieces.append(
+                (
+                    start + int(xs.min()),
+                    y + int(ys.min()),
+                    start + int(xs.max()) + 1,
+                    y + int(ys.max()) + 1,
+                )
+            )
+    return pieces
+
+
 def parse(ink, boxes, l, t, red, calc):
     """Знак проверяется по контуру до OCR цифр. Скобки допустимы лишь парой."""
 
@@ -255,7 +296,7 @@ def segments(ink, threshold):
     return boxes
 
 
-def segment(frame, rect, kind, threshold=108, *, components=False):
+def segment(frame, rect, kind, threshold=108, *, components=False, touching=False):
     l, t, r, b = rect
     pixels = frame[t:b, l:r]
     calc = kind == "Calc"
@@ -304,7 +345,8 @@ def segment(frame, rect, kind, threshold=108, *, components=False):
     red = cv2.inRange(pixels, (0, 0, 201), (189, 158, 255)) != 0
     fraction = np.count_nonzero(red & high) / max(1, np.count_nonzero(high))
     need(fraction < 0.06 or fraction >= 0.85)
-    return parse(ink, separate(ink, boxes, threshold), l, t, fraction >= 0.85, calc)
+    split = joined if touching else separate
+    return parse(ink, split(ink, boxes, threshold), l, t, fraction >= 0.85, calc)
 
 
 CUTS = (108, 145, 89, 131, 76, 156)
@@ -319,6 +361,11 @@ def extract(frame, box, kind):
     for limit in (95, 108, 87):
         try:
             return segment(frame, box, kind, limit, components=True)
+        except Uncertain:
+            pass
+    for limit in (108, 95, 125):
+        try:
+            return segment(frame, box, kind, limit, components=True, touching=True)
         except Uncertain:
             pass
     return None

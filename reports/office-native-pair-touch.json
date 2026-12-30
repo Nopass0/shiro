@@ -1,0 +1,198 @@
+{
+  "workflow": "52803441843",
+  "job": "163446563289",
+  "artifact": "18263535455",
+  "sha256": "ba6b7ec796e02ed058118c40f54952e7f789adc4aa6e9bf0bf8572136c498bf6",
+  "commit": "a5720ed",
+  "seed": 775489663,
+  "weights": {
+    "office_pair_digits.npz": "4c630cf4fb6353ea00c61adf30433ecefad4d99dd7bc1abf2e4c4429f53e215f",
+    "office_pair_fonts.npz": "a95c29ceab8ad6b82edcb4b6624c4c123c2583f9ea55143013f30ab940f75979",
+    "window_numbers.onnx": "12809ec57be342a0ab8d940dac2602701161d678a468972d4e8bb4e00ac0dc44"
+  },
+  "platform": "Windows-2025Server-10.0.26100-SP0",
+  "independent": {
+    "totals": {
+      "Calc": {
+        "cells": 171,
+        "negative": 49,
+        "empty": 8,
+        "raw_unclear": 57,
+        "raw_correct": 114,
+        "isolated_correct": 171,
+        "final_correct": 169,
+        "complete": 17,
+        "final_unclear": 2
+      },
+      "Writer": {
+        "cells": 171,
+        "negative": 49,
+        "empty": 8,
+        "raw_unclear": 10,
+        "raw_correct": 152,
+        "isolated_correct": 168,
+        "final_correct": 168,
+        "complete": 15,
+        "raw_incorrect": 9,
+        "isolated_unclear": 3,
+        "final_unclear": 3
+      },
+      "both": {
+        "cells": 342,
+        "negative": 98,
+        "empty": 16,
+        "raw_unclear": 67,
+        "raw_correct": 266,
+        "isolated_correct": 339,
+        "final_correct": 337,
+        "complete": 32,
+        "final_unclear": 5,
+        "raw_incorrect": 9,
+        "isolated_unclear": 3
+      }
+    },
+    "complete": 14,
+    "read_ms": {
+      "n": 36,
+      "median": 23.992,
+      "min": 12.632,
+      "max": 44.633
+    },
+    "windows_ms": {
+      "n": 18,
+      "median": 7923.5,
+      "min": 7815,
+      "max": 9273
+    }
+  },
+  "replay": {
+    "totals": {
+      "Calc": {
+        "cells": 171,
+        "negative": 49,
+        "empty": 8,
+        "raw_unclear": 57,
+        "raw_correct": 114,
+        "isolated_correct": 171,
+        "final_correct": 169,
+        "complete": 17,
+        "final_unclear": 2
+      },
+      "Writer": {
+        "cells": 171,
+        "negative": 49,
+        "empty": 8,
+        "raw_unclear": 10,
+        "raw_correct": 152,
+        "isolated_correct": 171,
+        "final_correct": 171,
+        "complete": 18,
+        "raw_incorrect": 9
+      },
+      "both": {
+        "cells": 342,
+        "negative": 98,
+        "empty": 16,
+        "raw_unclear": 67,
+        "raw_correct": 266,
+        "isolated_correct": 342,
+        "final_correct": 340,
+        "complete": 35,
+        "final_unclear": 2,
+        "raw_incorrect": 9
+      }
+    },
+    "complete": 17
+  },
+  "notes": "Windows Server 2025, исходная независимая серия и офлайн-повтор Linux после исправления границ соприкасающихся знаков. Искажённые копии тех же кадров не независимы. Новый seed синтетических сумм применён отдельно, там границы ячеек известны.",
+  "synthetic": {
+    "seed": 902714812,
+    "faces": [
+      "DejaVuSansMono",
+      "LiberationMono-Regular",
+      "NotoSansDisplay-Regular",
+      "NotoSansMono-Regular",
+      "NotoSerif-Regular"
+    ],
+    "totals": {
+      "cells": 3240,
+      "pages": 180,
+      "correct": 2917,
+      "complete": 122,
+      "unclear": 323,
+      "incorrect": 0,
+      "sign_flips": 0
+    }
+  },
+  "resize_all": {
+    "1": {
+      "cells": 1368,
+      "pages": 144,
+      "correct": 1366,
+      "complete": 143,
+      "unclear": 2,
+      "incorrect": 0,
+      "sign_flips": 0
+    },
+    "0.85": {
+      "cells": 1368,
+      "pages": 144,
+      "correct": 852,
+      "complete": 25,
+      "unclear": 516,
+      "layout": 13,
+      "incorrect": 0,
+      "sign_flips": 0
+    },
+    "1.15": {
+      "cells": 1368,
+      "pages": 144,
+      "correct": 1203,
+      "unclear": 165,
+      "complete": 114,
+      "layout": 16,
+      "incorrect": 0,
+      "sign_flips": 0
+    },
+    "1.25": {
+      "cells": 1368,
+      "pages": 144,
+      "unclear": 262,
+      "correct": 1106,
+      "complete": 110,
+      "layout": 21,
+      "incorrect": 0,
+      "sign_flips": 0
+    },
+    "1.5": {
+      "cells": 1368,
+      "pages": 144,
+      "unclear": 413,
+      "correct": 955,
+      "complete": 87,
+      "layout": 40,
+      "incorrect": 0,
+      "sign_flips": 0
+    },
+    "1.75": {
+      "cells": 1368,
+      "pages": 144,
+      "unclear": 328,
+      "correct": 1040,
+      "complete": 78,
+      "layout": 26,
+      "incorrect": 0,
+      "sign_flips": 0
+    },
+    "2": {
+      "cells": 1368,
+      "pages": 144,
+      "unclear": 375,
+      "correct": 993,
+      "complete": 90,
+      "layout": 40,
+      "incorrect": 0,
+      "sign_flips": 0
+    }
+  }
+}
