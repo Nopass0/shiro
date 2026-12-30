@@ -169,3 +169,29 @@ def test_cluster_resampling_is_deterministic_and_rejects_flat_transfers():
     assert per["full"]["episode_deltas"] == [6, 3, 6]
     assert per["joint_exact"]["interval_pp"] is None
     assert not fit.useful({"full": 0})
+
+
+def test_independent_results_keep_failed_gate_and_weak_camera_outcomes_visible():
+    from bench import motion_rhythm as rhythm
+
+    raw = json.loads(report.REPORT.read_bytes())
+    assert raw["lock"] == pairs.sha(report.LOCK)
+    assert not raw["promote"] and not raw["gates"]["personalization"]
+    assert len(raw["episodes"]) == 8 and sum(raw["pairs_per_recording"]) == 129
+    for row, case in zip(raw["episodes"], report.TEST, strict=True):
+        report.check(row, case)
+    assert raw["summary"]["20"]["delta"]["full"] == 47
+    assert (
+        raw["summary"]["20"]["other"]["full"] == raw["summary"]["20"]["adapted"]["full"]
+    )
+    for r in ("10", "5", "mixed", "4"):
+        assert raw["summary"][r]["delta"]["removed"] == 0
+    assert raw["summary"]["4"]["adapted"]["joint_exact"] == 0
+    secondary = json.loads(rhythm.REPORT.read_bytes())
+    assert secondary["source"] == pairs.sha(report.REPORT)
+    assert secondary["lock"] == pairs.sha(rhythm.LOCK)
+    assert secondary["candidate"] and secondary["full"]["walked"] == 7365
+    no_show = np.zeros((3, 160), np.uint8)
+    np.testing.assert_allclose(rhythm.infer(no_show, 0.34), 0.34)
+    no_show[2] = 33
+    assert rhythm.infer(no_show, 0.34)[2] > 0.9

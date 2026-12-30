@@ -1,0 +1,1795 @@
+{
+  "lock": "64b2412d773e9df5ccfeb0111d7849693bd59e20e56806da940b9927ad6c0261",
+  "episodes": [
+    {
+      "group": "c09",
+      "shard": 32,
+      "offset": 0,
+      "episode": "c09/01325",
+      "fold": "test",
+      "count": 5391,
+      "actions_sha256": "6021063574efa6a7a09679b5a31e6a2553bc17641f3f39b5439e0ad9d0291d7d",
+      "bytes": 158728089,
+      "start": 845312,
+      "sha256": "47485cd1f35fa471173ecc7bca38a97af1132facb34b59f8952d3a3a5d35da2d",
+      "mouse_pose": [
+        0.92894,
+        0.92672
+      ]
+    },
+    {
+      "group": "c09",
+      "shard": 118,
+      "offset": 2551983616,
+      "episode": "c09/06033",
+      "fold": "test",
+      "count": 5901,
+      "actions_sha256": "36260707acaa6ab7b5def0f5b646efb00cd0e67e396fbdcbc2a2821a2a2bf47b",
+      "bytes": 150303544,
+      "start": 2552873984,
+      "sha256": "528037954a37dcdd77c5a89bc4ee6d85320a7027c4f54ce3608ce5834c1c554a",
+      "mouse_pose": [
+        0.96593,
+        0.96169
+      ]
+    },
+    {
+      "group": "c07",
+      "shard": 260,
+      "offset": 1448865792,
+      "episode": "c07/17297",
+      "fold": "test",
+      "count": 5694,
+      "actions_sha256": "2a1eebe687221323f419766b1d17d66e53da340d4337393cb662c81fb87a4742",
+      "bytes": 95332132,
+      "start": 1449684992,
+      "sha256": "2be07b5942fd2e441c12e25a5ab54e97ae3127b81274d9496905b1de0de85646",
+      "mouse_pose": [
+        0.90708,
+        0.9048
+      ]
+    },
+    {
+      "group": "c09",
+      "shard": 62,
+      "offset": 2978264576,
+      "episode": "c09/03197",
+      "fold": "test",
+      "count": 5766,
+      "actions_sha256": "d47d48345445de29b588c94ac2292f83e3966b3f93799fca7eeb6229744bbc2a",
+      "bytes": 144434161,
+      "start": 2979078144,
+      "sha256": "db1c0b5fe6e09ab0a9c206bfc29f0f9d2ddcf1b54c81e9981ff204dc614883f5",
+      "mouse_pose": [
+        0.96843,
+        0.96843
+      ]
+    },
+    {
+      "group": "c07",
+      "shard": 98,
+      "offset": 1871589888,
+      "episode": "c07/05797",
+      "fold": "test",
+      "count": 5572,
+      "actions_sha256": "3a5f775ac7821f2450d8cb6edeacd0562c1c0267bac4816c37968119d10b5f17",
+      "bytes": 62232040,
+      "start": 1872342016,
+      "sha256": "b58c348dd63f90317448a92dd174592bf9241568d724bcc895711649431dc7e9",
+      "mouse_pose": [
+        0.97792,
+        0.97254
+      ]
+    },
+    {
+      "group": "c07",
+      "shard": 227,
+      "offset": 2788352512,
+      "episode": "c07/15281",
+      "fold": "test",
+      "count": 5257,
+      "actions_sha256": "81ffafe26a2f5d19f6966300bfd8b6c2c711b5bc3ee0493635a59e22a0336007",
+      "bytes": 58067288,
+      "start": 2789114368,
+      "sha256": "586de3e5be8877f3658af2b5ea8f8e6457c61443f10e6d97f6a2517e45d8a4bd",
+      "mouse_pose": [
+        0.94806,
+        0.95034
+      ]
+    },
+    {
+      "group": "c07",
+      "shard": 62,
+      "offset": 3233366016,
+      "episode": "c07/03657",
+      "fold": "test",
+      "count": 5924,
+      "actions_sha256": "8400490ae443bf999683c50de1bc0d761bf4409d3010fb61b301b27d97cccc01",
+      "bytes": 101039495,
+      "start": 3234173952,
+      "sha256": "06463e70feb00b8b706a0371c67fd0e0b078b3576282f955fe438a155f864df6",
+      "mouse_pose": [
+        0.99443,
+        1.0
+      ]
+    },
+    {
+      "group": "c07",
+      "shard": 168,
+      "offset": 3699043328,
+      "episode": "c07/11145",
+      "fold": "test",
+      "count": 5823,
+      "actions_sha256": "eb6ad015a19e26bea29b6e06a48d60102cdcc6ff9462a930a5218041086702bc",
+      "bytes": 96581384,
+      "start": 3699854336,
+      "sha256": "4738fd48df6f9ba51f6890a85c6443f165aa2b14fb17508b425fdd300d1871d4",
+      "mouse_pose": [
+        0.9246,
+        0.92649
+      ]
+    }
+  ],
+  "pairs_per_recording": [
+    15,
+    17,
+    16,
+    16,
+    16,
+    15,
+    17,
+    17
+  ],
+  "summary": {
+    "20": {
+      "cold": {
+        "ticks": 20640,
+        "keys": 12381,
+        "full": 9077,
+        "active": 13283,
+        "active_exact": 3017,
+        "idle_command": 1297,
+        "joint": 4174,
+        "joint_exact": 456,
+        "compound": 2224,
+        "compound_exact": 307,
+        "jump": 790,
+        "jump_exact": 117,
+        "side": 2328,
+        "side_command": 2586,
+        "side_right": 1051,
+        "motion_turn": 3975,
+        "side_fp": 1535,
+        "lateral_turn": 751,
+        "lateral_turn_exact": 60,
+        "side_f1": 0.427757,
+        "joint_f1": 0.111916
+      },
+      "static": {
+        "ticks": 20640,
+        "keys": 12494,
+        "full": 9155,
+        "active": 13283,
+        "active_exact": 3095,
+        "idle_command": 1297,
+        "joint": 4174,
+        "joint_exact": 477,
+        "compound": 2224,
+        "compound_exact": 328,
+        "jump": 790,
+        "jump_exact": 134,
+        "side": 2328,
+        "side_command": 2118,
+        "side_right": 930,
+        "motion_turn": 3975,
+        "side_fp": 1188,
+        "lateral_turn": 751,
+        "lateral_turn_exact": 54,
+        "side_f1": 0.418354,
+        "joint_f1": 0.11707
+      },
+      "lesson": {
+        "ticks": 20640,
+        "keys": 13112,
+        "full": 9589,
+        "active": 13283,
+        "active_exact": 3451,
+        "idle_command": 1219,
+        "joint": 4174,
+        "joint_exact": 542,
+        "compound": 2224,
+        "compound_exact": 346,
+        "jump": 790,
+        "jump_exact": 144,
+        "side": 2328,
+        "side_command": 2179,
+        "side_right": 969,
+        "motion_turn": 4022,
+        "side_fp": 1210,
+        "lateral_turn": 751,
+        "lateral_turn_exact": 62,
+        "side_f1": 0.429998,
+        "joint_f1": 0.13226
+      },
+      "fixed": {
+        "ticks": 20640,
+        "keys": 13180,
+        "full": 9630,
+        "active": 13283,
+        "active_exact": 3492,
+        "idle_command": 1219,
+        "joint": 4174,
+        "joint_exact": 556,
+        "compound": 2224,
+        "compound_exact": 360,
+        "jump": 790,
+        "jump_exact": 155,
+        "side": 2328,
+        "side_command": 1842,
+        "side_right": 873,
+        "motion_turn": 4022,
+        "side_fp": 969,
+        "lateral_turn": 751,
+        "lateral_turn_exact": 57,
+        "side_f1": 0.418705,
+        "joint_f1": 0.135676
+      },
+      "other": {
+        "ticks": 20640,
+        "keys": 13183,
+        "full": 9636,
+        "active": 13283,
+        "active_exact": 3498,
+        "idle_command": 1219,
+        "joint": 4174,
+        "joint_exact": 559,
+        "compound": 2224,
+        "compound_exact": 363,
+        "jump": 790,
+        "jump_exact": 155,
+        "side": 2328,
+        "side_command": 1843,
+        "side_right": 874,
+        "motion_turn": 4022,
+        "side_fp": 969,
+        "lateral_turn": 751,
+        "lateral_turn_exact": 59,
+        "side_f1": 0.419084,
+        "joint_f1": 0.136408
+      },
+      "adapted": {
+        "ticks": 20640,
+        "keys": 13187,
+        "full": 9636,
+        "active": 13283,
+        "active_exact": 3498,
+        "idle_command": 1219,
+        "joint": 4174,
+        "joint_exact": 557,
+        "compound": 2224,
+        "compound_exact": 361,
+        "jump": 790,
+        "jump_exact": 155,
+        "side": 2328,
+        "side_command": 1874,
+        "side_right": 893,
+        "motion_turn": 4022,
+        "side_fp": 981,
+        "lateral_turn": 751,
+        "lateral_turn_exact": 58,
+        "side_f1": 0.425036,
+        "joint_f1": 0.13592
+      },
+      "delta": {
+        "keys": 75,
+        "full": 47,
+        "active_exact": 47,
+        "joint_exact": 15,
+        "compound_exact": 15,
+        "jump_exact": 11,
+        "idle_command": 0,
+        "lateral_turn_exact": -4,
+        "side_f1": -0.004962,
+        "joint_f1": 0.00366,
+        "removed": 305,
+        "mistakes_removed": 229,
+        "valid_removed": 76,
+        "blocks_changed": 55,
+        "off_mask": 0,
+        "lateral_starts": -128
+      }
+    },
+    "10": {
+      "cold": {
+        "ticks": 20640,
+        "keys": 10556,
+        "full": 7242,
+        "active": 13283,
+        "active_exact": 834,
+        "idle_command": 949,
+        "joint": 4174,
+        "joint_exact": 108,
+        "compound": 2224,
+        "compound_exact": 81,
+        "jump": 790,
+        "jump_exact": 12,
+        "side": 2328,
+        "side_command": 1296,
+        "side_right": 418,
+        "motion_turn": 2607,
+        "side_fp": 878,
+        "lateral_turn": 751,
+        "lateral_turn_exact": 7,
+        "side_f1": 0.230684,
+        "joint_f1": 0.031854
+      },
+      "static": {
+        "ticks": 20640,
+        "keys": 10556,
+        "full": 7242,
+        "active": 13283,
+        "active_exact": 834,
+        "idle_command": 949,
+        "joint": 4174,
+        "joint_exact": 108,
+        "compound": 2224,
+        "compound_exact": 81,
+        "jump": 790,
+        "jump_exact": 12,
+        "side": 2328,
+        "side_command": 1296,
+        "side_right": 418,
+        "motion_turn": 2607,
+        "side_fp": 878,
+        "lateral_turn": 751,
+        "lateral_turn_exact": 7,
+        "side_f1": 0.230684,
+        "joint_f1": 0.031854
+      },
+      "lesson": {
+        "ticks": 20640,
+        "keys": 10874,
+        "full": 7437,
+        "active": 13283,
+        "active_exact": 983,
+        "idle_command": 903,
+        "joint": 4174,
+        "joint_exact": 134,
+        "compound": 2224,
+        "compound_exact": 96,
+        "jump": 790,
+        "jump_exact": 14,
+        "side": 2328,
+        "side_command": 1070,
+        "side_right": 398,
+        "motion_turn": 2648,
+        "side_fp": 672,
+        "lateral_turn": 751,
+        "lateral_turn_exact": 10,
+        "side_f1": 0.234255,
+        "joint_f1": 0.039285
+      },
+      "fixed": {
+        "ticks": 20640,
+        "keys": 10874,
+        "full": 7437,
+        "active": 13283,
+        "active_exact": 983,
+        "idle_command": 903,
+        "joint": 4174,
+        "joint_exact": 134,
+        "compound": 2224,
+        "compound_exact": 96,
+        "jump": 790,
+        "jump_exact": 14,
+        "side": 2328,
+        "side_command": 1070,
+        "side_right": 398,
+        "motion_turn": 2648,
+        "side_fp": 672,
+        "lateral_turn": 751,
+        "lateral_turn_exact": 10,
+        "side_f1": 0.234255,
+        "joint_f1": 0.039285
+      },
+      "other": {
+        "ticks": 20640,
+        "keys": 10874,
+        "full": 7437,
+        "active": 13283,
+        "active_exact": 983,
+        "idle_command": 903,
+        "joint": 4174,
+        "joint_exact": 134,
+        "compound": 2224,
+        "compound_exact": 96,
+        "jump": 790,
+        "jump_exact": 14,
+        "side": 2328,
+        "side_command": 1070,
+        "side_right": 398,
+        "motion_turn": 2648,
+        "side_fp": 672,
+        "lateral_turn": 751,
+        "lateral_turn_exact": 10,
+        "side_f1": 0.234255,
+        "joint_f1": 0.039285
+      },
+      "adapted": {
+        "ticks": 20640,
+        "keys": 10874,
+        "full": 7437,
+        "active": 13283,
+        "active_exact": 983,
+        "idle_command": 903,
+        "joint": 4174,
+        "joint_exact": 134,
+        "compound": 2224,
+        "compound_exact": 96,
+        "jump": 790,
+        "jump_exact": 14,
+        "side": 2328,
+        "side_command": 1070,
+        "side_right": 398,
+        "motion_turn": 2648,
+        "side_fp": 672,
+        "lateral_turn": 751,
+        "lateral_turn_exact": 10,
+        "side_f1": 0.234255,
+        "joint_f1": 0.039285
+      },
+      "delta": {
+        "keys": 0,
+        "full": 0,
+        "active_exact": 0,
+        "joint_exact": 0,
+        "compound_exact": 0,
+        "jump_exact": 0,
+        "idle_command": 0,
+        "lateral_turn_exact": 0,
+        "side_f1": 0.0,
+        "joint_f1": 0.0,
+        "removed": 0,
+        "mistakes_removed": 0,
+        "valid_removed": 0,
+        "blocks_changed": 0,
+        "off_mask": 0,
+        "lateral_starts": 0
+      }
+    },
+    "5": {
+      "cold": {
+        "ticks": 20640,
+        "keys": 10285,
+        "full": 6947,
+        "active": 13283,
+        "active_exact": 270,
+        "idle_command": 680,
+        "joint": 4174,
+        "joint_exact": 26,
+        "compound": 2224,
+        "compound_exact": 23,
+        "jump": 790,
+        "jump_exact": 4,
+        "side": 2328,
+        "side_command": 640,
+        "side_right": 152,
+        "motion_turn": 1431,
+        "side_fp": 488,
+        "lateral_turn": 751,
+        "lateral_turn_exact": 0,
+        "side_f1": 0.102426,
+        "joint_f1": 0.009277
+      },
+      "static": {
+        "ticks": 20640,
+        "keys": 10285,
+        "full": 6947,
+        "active": 13283,
+        "active_exact": 270,
+        "idle_command": 680,
+        "joint": 4174,
+        "joint_exact": 26,
+        "compound": 2224,
+        "compound_exact": 23,
+        "jump": 790,
+        "jump_exact": 4,
+        "side": 2328,
+        "side_command": 640,
+        "side_right": 152,
+        "motion_turn": 1431,
+        "side_fp": 488,
+        "lateral_turn": 751,
+        "lateral_turn_exact": 0,
+        "side_f1": 0.102426,
+        "joint_f1": 0.009277
+      },
+      "lesson": {
+        "ticks": 20640,
+        "keys": 10466,
+        "full": 7025,
+        "active": 13283,
+        "active_exact": 317,
+        "idle_command": 649,
+        "joint": 4174,
+        "joint_exact": 37,
+        "compound": 2224,
+        "compound_exact": 26,
+        "jump": 790,
+        "jump_exact": 7,
+        "side": 2328,
+        "side_command": 478,
+        "side_right": 132,
+        "motion_turn": 1474,
+        "side_fp": 346,
+        "lateral_turn": 751,
+        "lateral_turn_exact": 0,
+        "side_f1": 0.094084,
+        "joint_f1": 0.013102
+      },
+      "fixed": {
+        "ticks": 20640,
+        "keys": 10466,
+        "full": 7025,
+        "active": 13283,
+        "active_exact": 317,
+        "idle_command": 649,
+        "joint": 4174,
+        "joint_exact": 37,
+        "compound": 2224,
+        "compound_exact": 26,
+        "jump": 790,
+        "jump_exact": 7,
+        "side": 2328,
+        "side_command": 478,
+        "side_right": 132,
+        "motion_turn": 1474,
+        "side_fp": 346,
+        "lateral_turn": 751,
+        "lateral_turn_exact": 0,
+        "side_f1": 0.094084,
+        "joint_f1": 0.013102
+      },
+      "other": {
+        "ticks": 20640,
+        "keys": 10466,
+        "full": 7025,
+        "active": 13283,
+        "active_exact": 317,
+        "idle_command": 649,
+        "joint": 4174,
+        "joint_exact": 37,
+        "compound": 2224,
+        "compound_exact": 26,
+        "jump": 790,
+        "jump_exact": 7,
+        "side": 2328,
+        "side_command": 478,
+        "side_right": 132,
+        "motion_turn": 1474,
+        "side_fp": 346,
+        "lateral_turn": 751,
+        "lateral_turn_exact": 0,
+        "side_f1": 0.094084,
+        "joint_f1": 0.013102
+      },
+      "adapted": {
+        "ticks": 20640,
+        "keys": 10466,
+        "full": 7025,
+        "active": 13283,
+        "active_exact": 317,
+        "idle_command": 649,
+        "joint": 4174,
+        "joint_exact": 37,
+        "compound": 2224,
+        "compound_exact": 26,
+        "jump": 790,
+        "jump_exact": 7,
+        "side": 2328,
+        "side_command": 478,
+        "side_right": 132,
+        "motion_turn": 1474,
+        "side_fp": 346,
+        "lateral_turn": 751,
+        "lateral_turn_exact": 0,
+        "side_f1": 0.094084,
+        "joint_f1": 0.013102
+      },
+      "delta": {
+        "keys": 0,
+        "full": 0,
+        "active_exact": 0,
+        "joint_exact": 0,
+        "compound_exact": 0,
+        "jump_exact": 0,
+        "idle_command": 0,
+        "lateral_turn_exact": 0,
+        "side_f1": 0.0,
+        "joint_f1": 0.0,
+        "removed": 0,
+        "mistakes_removed": 0,
+        "valid_removed": 0,
+        "blocks_changed": 0,
+        "off_mask": 0,
+        "lateral_starts": 0
+      }
+    },
+    "mixed": {
+      "cold": {
+        "ticks": 20640,
+        "keys": 10730,
+        "full": 7440,
+        "active": 13283,
+        "active_exact": 988,
+        "idle_command": 905,
+        "joint": 4174,
+        "joint_exact": 117,
+        "compound": 2224,
+        "compound_exact": 84,
+        "jump": 790,
+        "jump_exact": 26,
+        "side": 2328,
+        "side_command": 1317,
+        "side_right": 428,
+        "motion_turn": 2487,
+        "side_fp": 889,
+        "lateral_turn": 751,
+        "lateral_turn_exact": 11,
+        "side_f1": 0.234842,
+        "joint_f1": 0.03513
+      },
+      "static": {
+        "ticks": 20640,
+        "keys": 10730,
+        "full": 7440,
+        "active": 13283,
+        "active_exact": 988,
+        "idle_command": 905,
+        "joint": 4174,
+        "joint_exact": 117,
+        "compound": 2224,
+        "compound_exact": 84,
+        "jump": 790,
+        "jump_exact": 26,
+        "side": 2328,
+        "side_command": 1317,
+        "side_right": 428,
+        "motion_turn": 2487,
+        "side_fp": 889,
+        "lateral_turn": 751,
+        "lateral_turn_exact": 11,
+        "side_f1": 0.234842,
+        "joint_f1": 0.03513
+      },
+      "lesson": {
+        "ticks": 20640,
+        "keys": 11041,
+        "full": 7640,
+        "active": 13283,
+        "active_exact": 1140,
+        "idle_command": 857,
+        "joint": 4174,
+        "joint_exact": 149,
+        "compound": 2224,
+        "compound_exact": 90,
+        "jump": 790,
+        "jump_exact": 29,
+        "side": 2328,
+        "side_command": 1073,
+        "side_right": 389,
+        "motion_turn": 2541,
+        "side_fp": 684,
+        "lateral_turn": 751,
+        "lateral_turn_exact": 9,
+        "side_f1": 0.228756,
+        "joint_f1": 0.044378
+      },
+      "fixed": {
+        "ticks": 20640,
+        "keys": 11041,
+        "full": 7640,
+        "active": 13283,
+        "active_exact": 1140,
+        "idle_command": 857,
+        "joint": 4174,
+        "joint_exact": 149,
+        "compound": 2224,
+        "compound_exact": 90,
+        "jump": 790,
+        "jump_exact": 29,
+        "side": 2328,
+        "side_command": 1073,
+        "side_right": 389,
+        "motion_turn": 2541,
+        "side_fp": 684,
+        "lateral_turn": 751,
+        "lateral_turn_exact": 9,
+        "side_f1": 0.228756,
+        "joint_f1": 0.044378
+      },
+      "other": {
+        "ticks": 20640,
+        "keys": 11041,
+        "full": 7640,
+        "active": 13283,
+        "active_exact": 1140,
+        "idle_command": 857,
+        "joint": 4174,
+        "joint_exact": 149,
+        "compound": 2224,
+        "compound_exact": 90,
+        "jump": 790,
+        "jump_exact": 29,
+        "side": 2328,
+        "side_command": 1073,
+        "side_right": 389,
+        "motion_turn": 2541,
+        "side_fp": 684,
+        "lateral_turn": 751,
+        "lateral_turn_exact": 9,
+        "side_f1": 0.228756,
+        "joint_f1": 0.044378
+      },
+      "adapted": {
+        "ticks": 20640,
+        "keys": 11041,
+        "full": 7640,
+        "active": 13283,
+        "active_exact": 1140,
+        "idle_command": 857,
+        "joint": 4174,
+        "joint_exact": 149,
+        "compound": 2224,
+        "compound_exact": 90,
+        "jump": 790,
+        "jump_exact": 29,
+        "side": 2328,
+        "side_command": 1073,
+        "side_right": 389,
+        "motion_turn": 2541,
+        "side_fp": 684,
+        "lateral_turn": 751,
+        "lateral_turn_exact": 9,
+        "side_f1": 0.228756,
+        "joint_f1": 0.044378
+      },
+      "delta": {
+        "keys": 0,
+        "full": 0,
+        "active_exact": 0,
+        "joint_exact": 0,
+        "compound_exact": 0,
+        "jump_exact": 0,
+        "idle_command": 0,
+        "lateral_turn_exact": 0,
+        "side_f1": 0.0,
+        "joint_f1": 0.0,
+        "removed": 0,
+        "mistakes_removed": 0,
+        "valid_removed": 0,
+        "blocks_changed": 0,
+        "off_mask": 0,
+        "lateral_starts": 0
+      }
+    },
+    "4": {
+      "cold": {
+        "ticks": 20640,
+        "keys": 10484,
+        "full": 7357,
+        "active": 13283,
+        "active_exact": 0,
+        "idle_command": 0,
+        "joint": 4174,
+        "joint_exact": 0,
+        "compound": 2224,
+        "compound_exact": 0,
+        "jump": 790,
+        "jump_exact": 0,
+        "side": 2328,
+        "side_command": 0,
+        "side_right": 0,
+        "motion_turn": 0,
+        "side_fp": 0,
+        "lateral_turn": 751,
+        "lateral_turn_exact": 0,
+        "side_f1": 0.0,
+        "joint_f1": 0.0
+      },
+      "static": {
+        "ticks": 20640,
+        "keys": 10484,
+        "full": 7357,
+        "active": 13283,
+        "active_exact": 0,
+        "idle_command": 0,
+        "joint": 4174,
+        "joint_exact": 0,
+        "compound": 2224,
+        "compound_exact": 0,
+        "jump": 790,
+        "jump_exact": 0,
+        "side": 2328,
+        "side_command": 0,
+        "side_right": 0,
+        "motion_turn": 0,
+        "side_fp": 0,
+        "lateral_turn": 751,
+        "lateral_turn_exact": 0,
+        "side_f1": 0.0,
+        "joint_f1": 0.0
+      },
+      "lesson": {
+        "ticks": 20640,
+        "keys": 10484,
+        "full": 7357,
+        "active": 13283,
+        "active_exact": 0,
+        "idle_command": 0,
+        "joint": 4174,
+        "joint_exact": 0,
+        "compound": 2224,
+        "compound_exact": 0,
+        "jump": 790,
+        "jump_exact": 0,
+        "side": 2328,
+        "side_command": 0,
+        "side_right": 0,
+        "motion_turn": 0,
+        "side_fp": 0,
+        "lateral_turn": 751,
+        "lateral_turn_exact": 0,
+        "side_f1": 0.0,
+        "joint_f1": 0.0
+      },
+      "fixed": {
+        "ticks": 20640,
+        "keys": 10484,
+        "full": 7357,
+        "active": 13283,
+        "active_exact": 0,
+        "idle_command": 0,
+        "joint": 4174,
+        "joint_exact": 0,
+        "compound": 2224,
+        "compound_exact": 0,
+        "jump": 790,
+        "jump_exact": 0,
+        "side": 2328,
+        "side_command": 0,
+        "side_right": 0,
+        "motion_turn": 0,
+        "side_fp": 0,
+        "lateral_turn": 751,
+        "lateral_turn_exact": 0,
+        "side_f1": 0.0,
+        "joint_f1": 0.0
+      },
+      "other": {
+        "ticks": 20640,
+        "keys": 10484,
+        "full": 7357,
+        "active": 13283,
+        "active_exact": 0,
+        "idle_command": 0,
+        "joint": 4174,
+        "joint_exact": 0,
+        "compound": 2224,
+        "compound_exact": 0,
+        "jump": 790,
+        "jump_exact": 0,
+        "side": 2328,
+        "side_command": 0,
+        "side_right": 0,
+        "motion_turn": 0,
+        "side_fp": 0,
+        "lateral_turn": 751,
+        "lateral_turn_exact": 0,
+        "side_f1": 0.0,
+        "joint_f1": 0.0
+      },
+      "adapted": {
+        "ticks": 20640,
+        "keys": 10484,
+        "full": 7357,
+        "active": 13283,
+        "active_exact": 0,
+        "idle_command": 0,
+        "joint": 4174,
+        "joint_exact": 0,
+        "compound": 2224,
+        "compound_exact": 0,
+        "jump": 790,
+        "jump_exact": 0,
+        "side": 2328,
+        "side_command": 0,
+        "side_right": 0,
+        "motion_turn": 0,
+        "side_fp": 0,
+        "lateral_turn": 751,
+        "lateral_turn_exact": 0,
+        "side_f1": 0.0,
+        "joint_f1": 0.0
+      },
+      "delta": {
+        "keys": 0,
+        "full": 0,
+        "active_exact": 0,
+        "joint_exact": 0,
+        "compound_exact": 0,
+        "jump_exact": 0,
+        "idle_command": 0,
+        "lateral_turn_exact": 0,
+        "side_f1": 0.0,
+        "joint_f1": 0.0,
+        "removed": 0,
+        "mistakes_removed": 0,
+        "valid_removed": 0,
+        "blocks_changed": 0,
+        "off_mask": 0,
+        "lateral_starts": 0
+      }
+    }
+  },
+  "paired_20hz": {
+    "lesson": {
+      "keys": {
+        "episode_deltas": [
+          27,
+          36,
+          5,
+          2,
+          6,
+          -4,
+          0,
+          3
+        ],
+        "episode_denominators": [
+          2400,
+          2720,
+          2560,
+          2560,
+          2560,
+          2400,
+          2720,
+          2720
+        ],
+        "pp": 0.363372,
+        "interval_pp": [
+          0.042736,
+          0.734733
+        ],
+        "valid_replicates": 4096
+      },
+      "full": {
+        "episode_deltas": [
+          11,
+          24,
+          7,
+          -1,
+          3,
+          0,
+          1,
+          2
+        ],
+        "episode_denominators": [
+          2400,
+          2720,
+          2560,
+          2560,
+          2560,
+          2400,
+          2720,
+          2720
+        ],
+        "pp": 0.227713,
+        "interval_pp": [
+          0.04845,
+          0.460271
+        ],
+        "valid_replicates": 4096
+      },
+      "active_exact": {
+        "episode_deltas": [
+          11,
+          24,
+          7,
+          -1,
+          3,
+          0,
+          1,
+          2
+        ],
+        "episode_denominators": [
+          1924,
+          2190,
+          1514,
+          1731,
+          1024,
+          1958,
+          1470,
+          1472
+        ],
+        "pp": 0.353836,
+        "interval_pp": [
+          0.077876,
+          0.657955
+        ],
+        "valid_replicates": 4096
+      },
+      "joint_exact": {
+        "episode_deltas": [
+          9,
+          1,
+          3,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "episode_denominators": [
+          746,
+          818,
+          508,
+          509,
+          253,
+          661,
+          308,
+          371
+        ],
+        "pp": 0.359368,
+        "interval_pp": [
+          0.077621,
+          0.715261
+        ],
+        "valid_replicates": 4096
+      },
+      "compound_exact": {
+        "episode_deltas": [
+          9,
+          1,
+          3,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "episode_denominators": [
+          595,
+          514,
+          240,
+          162,
+          142,
+          269,
+          167,
+          135
+        ],
+        "pp": 0.67446,
+        "interval_pp": [
+          0.163924,
+          1.156559
+        ],
+        "valid_replicates": 4096
+      },
+      "jump_exact": {
+        "episode_deltas": [
+          8,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "episode_denominators": [
+          253,
+          239,
+          62,
+          18,
+          79,
+          19,
+          31,
+          89
+        ],
+        "pp": 1.392405,
+        "interval_pp": [
+          0.302115,
+          2.51049
+        ],
+        "valid_replicates": 4096
+      }
+    },
+    "fixed": {
+      "keys": {
+        "episode_deltas": [
+          2,
+          -5,
+          0,
+          4,
+          2,
+          4,
+          -1,
+          1
+        ],
+        "episode_denominators": [
+          2400,
+          2720,
+          2560,
+          2560,
+          2560,
+          2400,
+          2720,
+          2720
+        ],
+        "pp": 0.033915,
+        "interval_pp": [
+          -0.043605,
+          0.104167
+        ],
+        "valid_replicates": 4096
+      },
+      "full": {
+        "episode_deltas": [
+          2,
+          -4,
+          1,
+          3,
+          1,
+          2,
+          0,
+          1
+        ],
+        "episode_denominators": [
+          2400,
+          2720,
+          2560,
+          2560,
+          2560,
+          2400,
+          2720,
+          2720
+        ],
+        "pp": 0.02907,
+        "interval_pp": [
+          -0.028626,
+          0.075
+        ],
+        "valid_replicates": 4096
+      },
+      "active_exact": {
+        "episode_deltas": [
+          2,
+          -4,
+          1,
+          3,
+          1,
+          2,
+          0,
+          1
+        ],
+        "episode_denominators": [
+          1924,
+          2190,
+          1514,
+          1731,
+          1024,
+          1958,
+          1470,
+          1472
+        ],
+        "pp": 0.045171,
+        "interval_pp": [
+          -0.042863,
+          0.115022
+        ],
+        "valid_replicates": 4096
+      },
+      "joint_exact": {
+        "episode_deltas": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "episode_denominators": [
+          746,
+          818,
+          508,
+          509,
+          253,
+          661,
+          308,
+          371
+        ],
+        "pp": 0.023958,
+        "interval_pp": [
+          0.0,
+          0.067619
+        ],
+        "valid_replicates": 4096
+      },
+      "compound_exact": {
+        "episode_deltas": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "episode_denominators": [
+          595,
+          514,
+          240,
+          162,
+          142,
+          269,
+          167,
+          135
+        ],
+        "pp": 0.044964,
+        "interval_pp": [
+          0.0,
+          0.108824
+        ],
+        "valid_replicates": 4096
+      },
+      "jump_exact": {
+        "episode_deltas": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "episode_denominators": [
+          253,
+          239,
+          62,
+          18,
+          79,
+          19,
+          31,
+          89
+        ],
+        "pp": 0.0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "valid_replicates": 4096
+      }
+    },
+    "static": {
+      "keys": {
+        "episode_deltas": [
+          52,
+          34,
+          49,
+          147,
+          126,
+          167,
+          22,
+          96
+        ],
+        "episode_denominators": [
+          2400,
+          2720,
+          2560,
+          2560,
+          2560,
+          2400,
+          2720,
+          2720
+        ],
+        "pp": 3.357558,
+        "interval_pp": [
+          2.012653,
+          4.868922
+        ],
+        "valid_replicates": 4096
+      },
+      "full": {
+        "episode_deltas": [
+          27,
+          14,
+          38,
+          75,
+          106,
+          136,
+          17,
+          68
+        ],
+        "episode_denominators": [
+          2400,
+          2720,
+          2560,
+          2560,
+          2560,
+          2400,
+          2720,
+          2720
+        ],
+        "pp": 2.330426,
+        "interval_pp": [
+          1.276032,
+          3.570447
+        ],
+        "valid_replicates": 4096
+      },
+      "active_exact": {
+        "episode_deltas": [
+          38,
+          25,
+          9,
+          59,
+          83,
+          107,
+          31,
+          51
+        ],
+        "episode_denominators": [
+          1924,
+          2190,
+          1514,
+          1731,
+          1024,
+          1958,
+          1470,
+          1472
+        ],
+        "pp": 3.033953,
+        "interval_pp": [
+          1.761226,
+          4.549361
+        ],
+        "valid_replicates": 4096
+      },
+      "joint_exact": {
+        "episode_deltas": [
+          12,
+          8,
+          14,
+          17,
+          0,
+          14,
+          6,
+          9
+        ],
+        "episode_denominators": [
+          746,
+          818,
+          508,
+          509,
+          253,
+          661,
+          308,
+          371
+        ],
+        "pp": 1.916627,
+        "interval_pp": [
+          1.338481,
+          2.54337
+        ],
+        "valid_replicates": 4096
+      },
+      "compound_exact": {
+        "episode_deltas": [
+          10,
+          0,
+          6,
+          3,
+          3,
+          0,
+          7,
+          4
+        ],
+        "episode_denominators": [
+          595,
+          514,
+          240,
+          162,
+          142,
+          269,
+          167,
+          135
+        ],
+        "pp": 1.483813,
+        "interval_pp": [
+          0.660211,
+          2.56458
+        ],
+        "valid_replicates": 4096
+      },
+      "jump_exact": {
+        "episode_deltas": [
+          6,
+          8,
+          0,
+          2,
+          1,
+          0,
+          1,
+          3
+        ],
+        "episode_denominators": [
+          253,
+          239,
+          62,
+          18,
+          79,
+          19,
+          31,
+          89
+        ],
+        "pp": 2.658228,
+        "interval_pp": [
+          1.623377,
+          3.614458
+        ],
+        "valid_replicates": 4096
+      }
+    },
+    "other": {
+      "keys": {
+        "episode_deltas": [
+          -1,
+          -2,
+          2,
+          0,
+          3,
+          3,
+          0,
+          -1
+        ],
+        "episode_denominators": [
+          2400,
+          2720,
+          2560,
+          2560,
+          2560,
+          2400,
+          2720,
+          2720
+        ],
+        "pp": 0.01938,
+        "interval_pp": [
+          -0.028409,
+          0.07
+        ],
+        "valid_replicates": 4096
+      },
+      "full": {
+        "episode_deltas": [
+          -2,
+          -3,
+          2,
+          0,
+          1,
+          2,
+          1,
+          -1
+        ],
+        "episode_denominators": [
+          2400,
+          2720,
+          2560,
+          2560,
+          2560,
+          2400,
+          2720,
+          2720
+        ],
+        "pp": 0.0,
+        "interval_pp": [
+          -0.047215,
+          0.045363
+        ],
+        "valid_replicates": 4096
+      },
+      "active_exact": {
+        "episode_deltas": [
+          -2,
+          -3,
+          2,
+          0,
+          1,
+          2,
+          1,
+          -1
+        ],
+        "episode_denominators": [
+          1924,
+          2190,
+          1514,
+          1731,
+          1024,
+          1958,
+          1470,
+          1472
+        ],
+        "pp": 0.0,
+        "interval_pp": [
+          -0.067384,
+          0.075161
+        ],
+        "valid_replicates": 4096
+      },
+      "joint_exact": {
+        "episode_deltas": [
+          -1,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "episode_denominators": [
+          746,
+          818,
+          508,
+          509,
+          253,
+          661,
+          308,
+          371
+        ],
+        "pp": -0.047916,
+        "interval_pp": [
+          -0.091087,
+          0.0
+        ],
+        "valid_replicates": 4096
+      },
+      "compound_exact": {
+        "episode_deltas": [
+          -1,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "episode_denominators": [
+          595,
+          514,
+          240,
+          162,
+          142,
+          269,
+          167,
+          135
+        ],
+        "pp": -0.089928,
+        "interval_pp": [
+          -0.144269,
+          0.0
+        ],
+        "valid_replicates": 4096
+      },
+      "jump_exact": {
+        "episode_deltas": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "episode_denominators": [
+          253,
+          239,
+          62,
+          18,
+          79,
+          19,
+          31,
+          89
+        ],
+        "pp": 0.0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "valid_replicates": 4096
+      }
+    },
+    "cold": {
+      "keys": {
+        "episode_deltas": [
+          97,
+          76,
+          55,
+          147,
+          136,
+          163,
+          24,
+          108
+        ],
+        "episode_denominators": [
+          2400,
+          2720,
+          2560,
+          2560,
+          2560,
+          2400,
+          2720,
+          2720
+        ],
+        "pp": 3.905039,
+        "interval_pp": [
+          2.679748,
+          5.156089
+        ],
+        "valid_replicates": 4096
+      },
+      "full": {
+        "episode_deltas": [
+          47,
+          43,
+          45,
+          75,
+          111,
+          140,
+          19,
+          79
+        ],
+        "episode_denominators": [
+          2400,
+          2720,
+          2560,
+          2560,
+          2560,
+          2400,
+          2720,
+          2720
+        ],
+        "pp": 2.708333,
+        "interval_pp": [
+          1.76306,
+          3.833661
+        ],
+        "valid_replicates": 4096
+      },
+      "active_exact": {
+        "episode_deltas": [
+          58,
+          54,
+          16,
+          59,
+          88,
+          111,
+          33,
+          62
+        ],
+        "episode_denominators": [
+          1924,
+          2190,
+          1514,
+          1731,
+          1024,
+          1958,
+          1470,
+          1472
+        ],
+        "pp": 3.62117,
+        "interval_pp": [
+          2.517017,
+          5.010696
+        ],
+        "valid_replicates": 4096
+      },
+      "joint_exact": {
+        "episode_deltas": [
+          24,
+          14,
+          14,
+          17,
+          0,
+          16,
+          6,
+          10
+        ],
+        "episode_denominators": [
+          746,
+          818,
+          508,
+          509,
+          253,
+          661,
+          308,
+          371
+        ],
+        "pp": 2.419741,
+        "interval_pp": [
+          1.787655,
+          2.916725
+        ],
+        "valid_replicates": 4096
+      },
+      "compound_exact": {
+        "episode_deltas": [
+          22,
+          6,
+          6,
+          3,
+          3,
+          2,
+          7,
+          5
+        ],
+        "episode_denominators": [
+          595,
+          514,
+          240,
+          162,
+          142,
+          269,
+          167,
+          135
+        ],
+        "pp": 2.428058,
+        "interval_pp": [
+          1.455862,
+          3.376975
+        ],
+        "valid_replicates": 4096
+      },
+      "jump_exact": {
+        "episode_deltas": [
+          16,
+          12,
+          1,
+          2,
+          1,
+          1,
+          1,
+          4
+        ],
+        "episode_denominators": [
+          253,
+          239,
+          62,
+          18,
+          79,
+          19,
+          31,
+          89
+        ],
+        "pp": 4.810127,
+        "interval_pp": [
+          2.849873,
+          5.869565
+        ],
+        "valid_replicates": 4096
+      }
+    }
+  },
+  "gates": {
+    "joint_improvement": true,
+    "cluster_support": true,
+    "personalization": false,
+    "sparse_cameras": true,
+    "four_hz_stop": true
+  },
+  "promote": false
+}

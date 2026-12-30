@@ -1,0 +1,134 @@
+{
+  "lock": "ddb4f720b34a7dadb142b711877019df9d904a67f7e373ac5572845c6f2f2f7e",
+  "source": "022eded851e41ca4de14bf9a89251b0286ef6f4a8bdc81d2eac40d0bb5bb70bd",
+  "full": {
+    "pairs": 129,
+    "pairs_with_forward": 113,
+    "pairs_with_evidence": 100,
+    "walked": 7365,
+    "ran": 2385,
+    "values": {
+      "prior": {
+        "brier": 0.221291,
+        "share_mae": 0.350127
+      },
+      "crossed": {
+        "brier": 0.27609,
+        "share_mae": 0.365171
+      },
+      "demonstration": {
+        "brier": 0.132714,
+        "share_mae": 0.182725
+      }
+    },
+    "improvements": {
+      "prior": {
+        "brier": [
+          0.018045,
+          0.176024
+        ],
+        "share_mae": [
+          0.078052,
+          0.262554
+        ]
+      },
+      "crossed": {
+        "brier": [
+          0.065235,
+          0.248251
+        ],
+        "share_mae": [
+          0.093073,
+          0.288827
+        ]
+      }
+    }
+  },
+  "first": {
+    "pairs": 129,
+    "pairs_with_forward": 98,
+    "pairs_with_evidence": 90,
+    "walked": 3856,
+    "ran": 1127,
+    "values": {
+      "prior": {
+        "brier": 0.207127,
+        "share_mae": 0.350844
+      },
+      "crossed": {
+        "brier": 0.256097,
+        "share_mae": 0.3543
+      },
+      "demonstration": {
+        "brier": 0.097377,
+        "share_mae": 0.171285
+      }
+    },
+    "improvements": {
+      "prior": {
+        "brier": [
+          0.043664,
+          0.208211
+        ],
+        "share_mae": [
+          0.099069,
+          0.281156
+        ]
+      },
+      "crossed": {
+        "brier": [
+          0.069727,
+          0.283871
+        ],
+        "share_mae": [
+          0.096618,
+          0.299941
+        ]
+      }
+    }
+  },
+  "second": {
+    "pairs": 129,
+    "pairs_with_forward": 96,
+    "pairs_with_evidence": 88,
+    "walked": 3509,
+    "ran": 1258,
+    "values": {
+      "prior": {
+        "brier": 0.236855,
+        "share_mae": 0.376635
+      },
+      "crossed": {
+        "brier": 0.298061,
+        "share_mae": 0.397079
+      },
+      "demonstration": {
+        "brier": 0.171545,
+        "share_mae": 0.238385
+      }
+    },
+    "improvements": {
+      "prior": {
+        "brier": [
+          -0.02883,
+          0.144224
+        ],
+        "share_mae": [
+          0.038981,
+          0.214299
+        ]
+      },
+      "crossed": {
+        "brier": [
+          0.051501,
+          0.217642
+        ],
+        "share_mae": [
+          0.076496,
+          0.247885
+        ]
+      }
+    }
+  },
+  "candidate": true
+}
