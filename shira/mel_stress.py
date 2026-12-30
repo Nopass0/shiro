@@ -152,6 +152,82 @@ POSSESSION = _words(
 WATER = _words(
     "мало много немного ведро стакан стакана глоток капля капли добудь нужно налей принеси набери зачерпни"
 )
+SIZE_FORM = {
+    "большая": "больш+ая",
+    "большую": "больш+ую",
+    "большие": "больш+ие",
+    "большим": "больш+им",
+    "большими": "больш+ими",
+    "больших": "больш+их",
+}
+SHARE = _words(
+    "часть части частью доля долю доли половина половину половиной "
+    "сторону мере пропорция пропорцию степень степени долей вероятность "
+    "шансом преимуществом числом количеством весом значением перевесом"
+)
+COMPARISON = _words("всё гораздо намного заметно значительно несравненно куда ещё еще")
+MASS = {"снега": "сн+ега", "сахара": "с+ахара", "места": "м+еста"}
+QUANTITY = _words(
+    "сколько столько мало много немного хватает хватит нет достаточно "
+    "недостаточно побольше больше меньше поменьше"
+)
+FEW = _words(
+    "времени денег дней лет часов минут сил писем опыта работы терпения вопросов "
+    "попыток очков данных информации людей слов букв страниц памяти света "
+    "еды воды воздуха топлива шансов места сахара снега"
+)
+MEASURE = _words(
+    "кусок куска кусочек кусочка стакан стакана полстакана ложка ложки ложку грамм грамма "
+    "килограмм килограмма щепотка щепотку слой слоя ком комок сугроб сантиметров"
+)
+
+
+def everyday(word, prev, left, following, after):
+    """Contrast adjectival size and comparison, and counted mass nouns."""
+    if word in SIZE_FORM:
+        # «две больши́е чашки», but «бо́льшую часть», «всё бо́льшие»
+        # and «бо́льшая из двух». Keep comparative-only forms like большего.
+        if (
+            prev in COMPARISON
+            or (prev == "все" and following in {"суммы", "расходы", "права"})
+            or following in SHARE
+            or following in {"из", "чем"}
+            or after == "чем"
+            or following.startswith(("размер", "затрат", "усили"))
+        ):
+            return None
+        return SIZE_FORM[word]
+    if word == "мало" and following in FEW:
+        return "м+ало"
+    if word not in MASS:
+        return None
+    head = left if prev.endswith(("ого", "его")) and prev not in NOT_ADJECTIVE else prev
+    if (
+        head in QUANTITY
+        or head in {"без", "из", "для", "от", "до", "вместо"}
+        or following in {"нет", "хватит", "мало", "много", "достаточно"}
+        or (
+            following in {"почти", "уже", "пока", "совсем"}
+            and after in {"нет", "мало", "много"}
+        )
+    ):
+        return MASS[word]
+    if word == "места":
+        if (
+            head in COUNT
+            or (left in COUNT and COUNT_SUFFIX.fullmatch(prev))
+            or prev in {"свободного", "рабочего", "своего", "этого", "одного"}
+            or (head == "осталось" and left in {"сколько", "столько", "немного"})
+        ):
+            return MASS[word]
+    elif head in MEASURE or (
+        word == "сахара"
+        and head in {"добавь", "добавить", "положи", "добавим", "насыпь"}
+    ):
+        return MASS[word]
+    return None
+
+
 TOOL = {
     "кирка": "кирк+а",
     "кирку": "кирк+у",
@@ -382,6 +458,9 @@ def lexical(words, i, index, *, contextual=True):
     following = words[i + 1] if i + 1 < len(words) else ""
     after = words[i + 2] if i + 2 < len(words) else ""
     if contextual:
+        everyday_mark = everyday(word, prev, left, following, after)
+        if everyday_mark:
+            return everyday_mark
         if word in {"цвету", "цвета"}:
             mark = colour(word, prev, left, following, words[i - 3] if i >= 3 else "")
             if mark:

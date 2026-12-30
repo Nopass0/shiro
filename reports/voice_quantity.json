@@ -1,0 +1,1655 @@
+{
+  "source": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+  "training_rows_checked": 18316,
+  "prompts": "766aa2507d5d4e2eea8d11a2515909e50070f42a616e2f8aa3b03bb178269e8d",
+  "recognition": "b7e843dee0e656374e778171f9eaf0fbf2cc40c3226da45b903f81d5f17d4c59",
+  "vocoder_features": "97ec976ad1fd67a33ab2682d29c0ac7df85234fae875aefcc5fb215681a91b2a",
+  "stress_table": "4b665e30b5e8336cb10447acb5af66627987933f3efd394c052f73e771fb92e1",
+  "diagnostic": {
+    "а": {
+      "train_vowels": 8962,
+      "valid_vowels": 2055,
+      "spectral": {
+        "accuracy": 0.79075,
+        "balanced_accuracy": 0.78499
+      },
+      "duration_spectral": {
+        "accuracy": 0.86326,
+        "balanced_accuracy": 0.86122
+      }
+    },
+    "о": {
+      "train_vowels": 13428,
+      "valid_vowels": 3315,
+      "spectral": {
+        "accuracy": 0.86456,
+        "balanced_accuracy": 0.78464
+      },
+      "duration_spectral": {
+        "accuracy": 0.88205,
+        "balanced_accuracy": 0.82126
+      }
+    },
+    "е": {
+      "train_vowels": 9557,
+      "valid_vowels": 2213,
+      "spectral": {
+        "accuracy": 0.7709,
+        "balanced_accuracy": 0.68523
+      },
+      "duration_spectral": {
+        "accuracy": 0.83642,
+        "balanced_accuracy": 0.79024
+      }
+    },
+    "и": {
+      "train_vowels": 7736,
+      "valid_vowels": 1730,
+      "spectral": {
+        "accuracy": 0.78382,
+        "balanced_accuracy": 0.74237
+      },
+      "duration_spectral": {
+        "accuracy": 0.86705,
+        "balanced_accuracy": 0.84823
+      }
+    },
+    "ы": {
+      "train_vowels": 1875,
+      "valid_vowels": 422,
+      "spectral": {
+        "accuracy": 0.86019,
+        "balanced_accuracy": 0.74064
+      },
+      "duration_spectral": {
+        "accuracy": 0.9218,
+        "balanced_accuracy": 0.87657
+      }
+    },
+    "у": {
+      "train_vowels": 3692,
+      "valid_vowels": 807,
+      "spectral": {
+        "accuracy": 0.7088,
+        "balanced_accuracy": 0.67204
+      },
+      "duration_spectral": {
+        "accuracy": 0.82528,
+        "balanced_accuracy": 0.81534
+      }
+    },
+    "ю": {
+      "train_vowels": 1139,
+      "valid_vowels": 244,
+      "spectral": {
+        "accuracy": 0.82377,
+        "balanced_accuracy": 0.52222
+      },
+      "duration_spectral": {
+        "accuracy": 0.88934,
+        "balanced_accuracy": 0.74299
+      }
+    },
+    "я": {
+      "train_vowels": 2229,
+      "valid_vowels": 509,
+      "spectral": {
+        "accuracy": 0.85658,
+        "balanced_accuracy": 0.8353
+      },
+      "duration_spectral": {
+        "accuracy": 0.89194,
+        "balanced_accuracy": 0.87729
+      }
+    }
+  },
+  "arms": [
+    "previous",
+    "current"
+  ],
+  "views_ms": [
+    0,
+    220
+  ],
+  "columns": [
+    "previous",
+    "current",
+    "difference",
+    "paired_lower_95",
+    "paired_upper_95"
+  ],
+  "scope": "24 development and 24 new verification sentences, one unmarked target word each. Controls check the accented text only. A vowel detector fitted on other words uses the clock to measure the emitted waveform. Spectral-only features still require that alignment. No perceptual accuracy claim. Timbral and ASR effects also include the normal stress-dependent seed change and are not a stress test.",
+  "unmodified_controls": 28,
+  "development": {
+    "items": 24,
+    "reference_words_per_view": 168,
+    "error_sum": [
+      40.0,
+      28.0,
+      -12.0,
+      -29.0,
+      4.0
+    ],
+    "last_word_errors": [
+      6,
+      4
+    ],
+    "timbre": [
+      0.617087,
+      0.635387,
+      0.0183,
+      0.002875,
+      0.033625
+    ],
+    "within": [
+      0.596255,
+      0.60469,
+      0.008435,
+      -0.022027,
+      0.038879
+    ],
+    "hnr_db": [
+      11.831583,
+      11.947417,
+      0.115833,
+      -0.082093,
+      0.304298
+    ],
+    "marked": [
+      0,
+      24
+    ],
+    "spectral": [
+      1,
+      23
+    ],
+    "duration_spectral": [
+      0,
+      24
+    ],
+    "rows": [
+      {
+        "key": "cups",
+        "expected": "больш+ие",
+        "previous": {
+          "reading": "б+ольшие",
+          "spectral_logits": [
+            1.534,
+            -1.679,
+            -1.309
+          ],
+          "duration_spectral_logits": [
+            1.46,
+            -2.236,
+            -0.49
+          ],
+          "error_sum": 0
+        },
+        "current": {
+          "reading": "больш+ие",
+          "spectral_logits": [
+            -1.404,
+            0.683,
+            -1.351
+          ],
+          "duration_spectral_logits": [
+            -2.563,
+            1.119,
+            -0.401
+          ],
+          "error_sum": 1
+        }
+      },
+      {
+        "key": "box",
+        "expected": "больш+ая",
+        "previous": {
+          "reading": "б+ольшая",
+          "spectral_logits": [
+            0.851,
+            -0.191,
+            -2.168
+          ],
+          "duration_spectral_logits": [
+            1.085,
+            -0.568,
+            -2.959
+          ],
+          "error_sum": 0
+        },
+        "current": {
+          "reading": "больш+ая",
+          "spectral_logits": [
+            -1.183,
+            2.242,
+            -1.632
+          ],
+          "duration_spectral_logits": [
+            -2.24,
+            3.735,
+            -3.091
+          ],
+          "error_sum": 0
+        }
+      },
+      {
+        "key": "cake",
+        "expected": "больш+ую",
+        "previous": {
+          "reading": "б+ольшую",
+          "spectral_logits": [
+            2.04,
+            -0.398,
+            -1.017
+          ],
+          "duration_spectral_logits": [
+            2.376,
+            -1.429,
+            -1.947
+          ],
+          "error_sum": 0
+        },
+        "current": {
+          "reading": "больш+ую",
+          "spectral_logits": [
+            -1.009,
+            0.649,
+            -0.857
+          ],
+          "duration_spectral_logits": [
+            -2.155,
+            1.422,
+            -2.237
+          ],
+          "error_sum": 0
+        }
+      },
+      {
+        "key": "pictures",
+        "expected": "больш+ие",
+        "previous": {
+          "reading": "б+ольшие",
+          "spectral_logits": [
+            1.749,
+            -1.667,
+            -1.464
+          ],
+          "duration_spectral_logits": [
+            1.89,
+            -2.293,
+            -3.43
+          ],
+          "error_sum": 0
+        },
+        "current": {
+          "reading": "больш+ие",
+          "spectral_logits": [
+            -1.099,
+            0.802,
+            -1.138
+          ],
+          "duration_spectral_logits": [
+            -2.211,
+            1.375,
+            -2.45
+          ],
+          "error_sum": 0
+        }
+      },
+      {
+        "key": "bulbs",
+        "expected": "больш+ими",
+        "previous": {
+          "reading": "б+ольшими",
+          "spectral_logits": [
+            1.132,
+            -1.615,
+            -0.661
+          ],
+          "duration_spectral_logits": [
+            1.311,
+            -2.65,
+            -0.043
+          ],
+          "error_sum": 1
+        },
+        "current": {
+          "reading": "больш+ими",
+          "spectral_logits": [
+            -1.846,
+            1.03,
+            -0.544
+          ],
+          "duration_spectral_logits": [
+            -2.821,
+            1.776,
+            -0.323
+          ],
+          "error_sum": 1
+        }
+      },
+      {
+        "key": "pool",
+        "expected": "больш+им",
+        "previous": {
+          "reading": "б+ольшим",
+          "spectral_logits": [
+            1.953,
+            -1.842
+          ],
+          "duration_spectral_logits": [
+            1.694,
+            -2.629
+          ],
+          "error_sum": 5
+        },
+        "current": {
+          "reading": "больш+им",
+          "spectral_logits": [
+            -0.678,
+            -1.115
+          ],
+          "duration_spectral_logits": [
+            -1.78,
+            -0.08
+          ],
+          "error_sum": 3
+        }
+      },
+      {
+        "key": "details",
+        "expected": "больш+их",
+        "previous": {
+          "reading": "б+ольших",
+          "spectral_logits": [
+            1.635,
+            -1.546
+          ],
+          "duration_spectral_logits": [
+            1.811,
+            -3.266
+          ],
+          "error_sum": 4
+        },
+        "current": {
+          "reading": "больш+их",
+          "spectral_logits": [
+            -2.09,
+            -0.188
+          ],
+          "duration_spectral_logits": [
+            -2.629,
+            0.099
+          ],
+          "error_sum": 0
+        }
+      },
+      {
+        "key": "pear",
+        "expected": "больш+ие",
+        "previous": {
+          "reading": "б+ольшие",
+          "spectral_logits": [
+            1.479,
+            -1.482,
+            -1.691
+          ],
+          "duration_spectral_logits": [
+            1.587,
+            -2.58,
+            -1.737
+          ],
+          "error_sum": 5
+        },
+        "current": {
+          "reading": "больш+ие",
+          "spectral_logits": [
+            -1.981,
+            0.146,
+            -1.514
+          ],
+          "duration_spectral_logits": [
+            -3.002,
+            1.002,
+            -2.093
+          ],
+          "error_sum": 5
+        }
+      },
+      {
+        "key": "glue",
+        "expected": "больш+ая",
+        "previous": {
+          "reading": "б+ольшая",
+          "spectral_logits": [
+            1.843,
+            -0.23,
+            -0.76
+          ],
+          "duration_spectral_logits": [
+            2.187,
+            -1.02,
+            -1.432
+          ],
+          "error_sum": 0
+        },
+        "current": {
+          "reading": "больш+ая",
+          "spectral_logits": [
+            -1.512,
+            2.368,
+            -0.742
+          ],
+          "duration_spectral_logits": [
+            -2.07,
+            3.522,
+            -1.426
+          ],
+          "error_sum": 0
+        }
+      },
+      {
+        "key": "wires",
+        "expected": "больш+ую",
+        "previous": {
+          "reading": "б+ольшую",
+          "spectral_logits": [
+            1.204,
+            -0.83,
+            -1.032
+          ],
+          "duration_spectral_logits": [
+            1.473,
+            -1.183,
+            -2.448
+          ],
+          "error_sum": 1
+        },
+        "current": {
+          "reading": "больш+ую",
+          "spectral_logits": [
+            -1.152,
+            1.028,
+            -0.862
+          ],
+          "duration_spectral_logits": [
+            -2.255,
+            1.909,
+            -2.192
+          ],
+          "error_sum": 2
+        }
+      },
+      {
+        "key": "door",
+        "expected": "больш+им",
+        "previous": {
+          "reading": "б+ольшим",
+          "spectral_logits": [
+            1.833,
+            -1.437
+          ],
+          "duration_spectral_logits": [
+            1.606,
+            -3.143
+          ],
+          "error_sum": 1
+        },
+        "current": {
+          "reading": "больш+им",
+          "spectral_logits": [
+            -0.97,
+            -0.137
+          ],
+          "duration_spectral_logits": [
+            -2.123,
+            0.541
+          ],
+          "error_sum": 1
+        }
+      },
+      {
+        "key": "drums",
+        "expected": "больш+их",
+        "previous": {
+          "reading": "б+ольших",
+          "spectral_logits": [
+            1.604,
+            -0.844
+          ],
+          "duration_spectral_logits": [
+            1.759,
+            -2.958
+          ],
+          "error_sum": 1
+        },
+        "current": {
+          "reading": "больш+их",
+          "spectral_logits": [
+            -1.94,
+            0.894
+          ],
+          "duration_spectral_logits": [
+            -2.994,
+            0.999
+          ],
+          "error_sum": 1
+        }
+      },
+      {
+        "key": "snows",
+        "expected": "сн+ега",
+        "previous": {
+          "reading": "снег+а",
+          "spectral_logits": [
+            -1.445,
+            1.679
+          ],
+          "duration_spectral_logits": [
+            -1.211,
+            3.828
+          ],
+          "error_sum": 6
+        },
+        "current": {
+          "reading": "сн+ега",
+          "spectral_logits": [
+            0.753,
+            0.17
+          ],
+          "duration_spectral_logits": [
+            2.593,
+            -0.074
+          ],
+          "error_sum": 10
+        }
+      },
+      {
+        "key": "snow",
+        "expected": "сн+ега",
+        "previous": {
+          "reading": "снег+а",
+          "spectral_logits": [
+            -0.233,
+            1.249
+          ],
+          "duration_spectral_logits": [
+            -1.055,
+            3.2
+          ],
+          "error_sum": 2
+        },
+        "current": {
+          "reading": "сн+ега",
+          "spectral_logits": [
+            0.963,
+            -1.983
+          ],
+          "duration_spectral_logits": [
+            2.54,
+            -1.546
+          ],
+          "error_sum": 0
+        }
+      },
+      {
+        "key": "snowy",
+        "expected": "сн+ега",
+        "previous": {
+          "reading": "снег+а",
+          "spectral_logits": [
+            -0.538,
+            1.289
+          ],
+          "duration_spectral_logits": [
+            -1.169,
+            3.17
+          ],
+          "error_sum": 0
+        },
+        "current": {
+          "reading": "сн+ега",
+          "spectral_logits": [
+            1.053,
+            -2.469
+          ],
+          "duration_spectral_logits": [
+            2.819,
+            -1.971
+          ],
+          "error_sum": 0
+        }
+      },
+      {
+        "key": "salt",
+        "expected": "с+ахара",
+        "previous": {
+          "reading": "сахар+а",
+          "spectral_logits": [
+            -0.336,
+            0.808,
+            1.837
+          ],
+          "duration_spectral_logits": [
+            -1.109,
+            -0.053,
+            3.447
+          ],
+          "error_sum": 0
+        },
+        "current": {
+          "reading": "с+ахара",
+          "spectral_logits": [
+            1.011,
+            -0.721,
+            -0.374
+          ],
+          "duration_spectral_logits": [
+            2.724,
+            -1.009,
+            -1.432
+          ],
+          "error_sum": 1
+        }
+      },
+      {
+        "key": "tea",
+        "expected": "с+ахара",
+        "previous": {
+          "reading": "сахар+а",
+          "spectral_logits": [
+            -0.127,
+            0.421,
+            2.107
+          ],
+          "duration_spectral_logits": [
+            0.201,
+            0.166,
+            3.834
+          ],
+          "error_sum": 0
+        },
+        "current": {
+          "reading": "с+ахара",
+          "spectral_logits": [
+            1.435,
+            -0.553,
+            -0.256
+          ],
+          "duration_spectral_logits": [
+            3.518,
+            -0.356,
+            -0.689
+          ],
+          "error_sum": 0
+        }
+      },
+      {
+        "key": "snack",
+        "expected": "с+ахара",
+        "previous": {
+          "reading": "сахар+а",
+          "spectral_logits": [
+            -0.136,
+            0.583,
+            2.249
+          ],
+          "duration_spectral_logits": [
+            -0.184,
+            -0.127,
+            4.017
+          ],
+          "error_sum": 0
+        },
+        "current": {
+          "reading": "с+ахара",
+          "spectral_logits": [
+            1.798,
+            -1.228,
+            -0.558
+          ],
+          "duration_spectral_logits": [
+            4.104,
+            -0.788,
+            -1.487
+          ],
+          "error_sum": 0
+        }
+      },
+      {
+        "key": "room",
+        "expected": "м+еста",
+        "previous": {
+          "reading": "мест+а",
+          "spectral_logits": [
+            -1.157,
+            0.3
+          ],
+          "duration_spectral_logits": [
+            -2.247,
+            1.69
+          ],
+          "error_sum": 4
+        },
+        "current": {
+          "reading": "м+еста",
+          "spectral_logits": [
+            0.65,
+            -1.907
+          ],
+          "duration_spectral_logits": [
+            1.765,
+            -1.338
+          ],
+          "error_sum": 0
+        }
+      },
+      {
+        "key": "seats",
+        "expected": "м+еста",
+        "previous": {
+          "reading": "мест+а",
+          "spectral_logits": [
+            -0.903,
+            1.706
+          ],
+          "duration_spectral_logits": [
+            -1.65,
+            2.733
+          ],
+          "error_sum": 5
+        },
+        "current": {
+          "reading": "м+еста",
+          "spectral_logits": [
+            0.933,
+            -0.53
+          ],
+          "duration_spectral_logits": [
+            2.041,
+            -1.134
+          ],
+          "error_sum": 1
+        }
+      },
+      {
+        "key": "disk",
+        "expected": "м+еста",
+        "previous": {
+          "reading": "мест+а",
+          "spectral_logits": [
+            -0.35,
+            2.543
+          ],
+          "duration_spectral_logits": [
+            -1.377,
+            4.214
+          ],
+          "error_sum": 0
+        },
+        "current": {
+          "reading": "м+еста",
+          "spectral_logits": [
+            1.231,
+            -1.498
+          ],
+          "duration_spectral_logits": [
+            1.739,
+            -0.963
+          ],
+          "error_sum": 0
+        }
+      },
+      {
+        "key": "summer",
+        "expected": "м+ало",
+        "previous": {
+          "reading": "мал+о",
+          "spectral_logits": [
+            0.505,
+            2.339
+          ],
+          "duration_spectral_logits": [
+            -0.509,
+            3.26
+          ],
+          "error_sum": 3
+        },
+        "current": {
+          "reading": "м+ало",
+          "spectral_logits": [
+            1.994,
+            0.048
+          ],
+          "duration_spectral_logits": [
+            2.931,
+            0.183
+          ],
+          "error_sum": 2
+        }
+      },
+      {
+        "key": "night",
+        "expected": "м+ало",
+        "previous": {
+          "reading": "мал+о",
+          "spectral_logits": [
+            0.151,
+            0.033
+          ],
+          "duration_spectral_logits": [
+            -0.122,
+            2.001
+          ],
+          "error_sum": 2
+        },
+        "current": {
+          "reading": "м+ало",
+          "spectral_logits": [
+            2.23,
+            -1.269
+          ],
+          "duration_spectral_logits": [
+            3.29,
+            0.024
+          ],
+          "error_sum": 0
+        }
+      },
+      {
+        "key": "printer",
+        "expected": "м+ало",
+        "previous": {
+          "reading": "мал+о",
+          "spectral_logits": [
+            1.382,
+            1.843
+          ],
+          "duration_spectral_logits": [
+            0.897,
+            2.715
+          ],
+          "error_sum": 0
+        },
+        "current": {
+          "reading": "м+ало",
+          "spectral_logits": [
+            2.416,
+            -1.331
+          ],
+          "duration_spectral_logits": [
+            3.101,
+            -0.727
+          ],
+          "error_sum": 0
+        }
+      }
+    ]
+  },
+  "transfer": {
+    "items": 24,
+    "reference_words_per_view": 167,
+    "error_sum": [
+      21.0,
+      23.0,
+      2.0,
+      -12.0,
+      15.0
+    ],
+    "last_word_errors": [
+      3,
+      0
+    ],
+    "timbre": [
+      0.618162,
+      0.623871,
+      0.005708,
+      -0.009075,
+      0.02063
+    ],
+    "within": [
+      0.582228,
+      0.587,
+      0.004772,
+      -0.020729,
+      0.027247
+    ],
+    "hnr_db": [
+      11.814583,
+      11.619292,
+      -0.195292,
+      -0.352835,
+      -0.037081
+    ],
+    "marked": [
+      0,
+      24
+    ],
+    "spectral": [
+      1,
+      22
+    ],
+    "duration_spectral": [
+      1,
+      23
+    ],
+    "rows": [
+      {
+        "key": "fruit",
+        "expected": "больш+их",
+        "previous": {
+          "reading": "б+ольших",
+          "spectral_logits": [
+            2.205,
+            -2.204
+          ],
+          "duration_spectral_logits": [
+            2.463,
+            -3.179
+          ],
+          "error_sum": 0
+        },
+        "current": {
+          "reading": "больш+их",
+          "spectral_logits": [
+            -1.462,
+            -0.276
+          ],
+          "duration_spectral_logits": [
+            -2.516,
+            0.549
+          ],
+          "error_sum": 0
+        }
+      },
+      {
+        "key": "puddle",
+        "expected": "больш+ая",
+        "previous": {
+          "reading": "б+ольшая",
+          "spectral_logits": [
+            1.502,
+            -0.648,
+            -0.851
+          ],
+          "duration_spectral_logits": [
+            1.655,
+            -1.522,
+            -2.112
+          ],
+          "error_sum": 1
+        },
+        "current": {
+          "reading": "больш+ая",
+          "spectral_logits": [
+            -1.047,
+            1.895,
+            -1.006
+          ],
+          "duration_spectral_logits": [
+            -1.727,
+            2.329,
+            -2.537
+          ],
+          "error_sum": 3
+        }
+      },
+      {
+        "key": "table",
+        "expected": "больш+им",
+        "previous": {
+          "reading": "б+ольшим",
+          "spectral_logits": [
+            2.083,
+            -2.106
+          ],
+          "duration_spectral_logits": [
+            1.96,
+            -3.66
+          ],
+          "error_sum": 0
+        },
+        "current": {
+          "reading": "больш+им",
+          "spectral_logits": [
+            -1.355,
+            -0.418
+          ],
+          "duration_spectral_logits": [
+            -3.08,
+            0.577
+          ],
+          "error_sum": 2
+        }
+      },
+      {
+        "key": "blanket",
+        "expected": "больш+ую",
+        "previous": {
+          "reading": "б+ольшую",
+          "spectral_logits": [
+            1.726,
+            -0.888,
+            -0.336
+          ],
+          "duration_spectral_logits": [
+            1.859,
+            -1.549,
+            -1.571
+          ],
+          "error_sum": 0
+        },
+        "current": {
+          "reading": "больш+ую",
+          "spectral_logits": [
+            -1.241,
+            0.479,
+            -0.418
+          ],
+          "duration_spectral_logits": [
+            -2.403,
+            1.08,
+            -1.088
+          ],
+          "error_sum": 0
+        }
+      },
+      {
+        "key": "seals",
+        "expected": "больш+ие",
+        "previous": {
+          "reading": "б+ольшие",
+          "spectral_logits": [
+            0.45,
+            -1.087,
+            -1.84
+          ],
+          "duration_spectral_logits": [
+            1.07,
+            -2.497,
+            -0.211
+          ],
+          "error_sum": 4
+        },
+        "current": {
+          "reading": "больш+ие",
+          "spectral_logits": [
+            -1.923,
+            1.187,
+            -1.538
+          ],
+          "duration_spectral_logits": [
+            -2.471,
+            1.98,
+            -0.1
+          ],
+          "error_sum": 4
+        }
+      },
+      {
+        "key": "feet",
+        "expected": "больш+ими",
+        "previous": {
+          "reading": "б+ольшими",
+          "spectral_logits": [
+            1.202,
+            -2.051,
+            -2.34
+          ],
+          "duration_spectral_logits": [
+            1.052,
+            -2.976,
+            -0.249
+          ],
+          "error_sum": 0
+        },
+        "current": {
+          "reading": "больш+ими",
+          "spectral_logits": [
+            -1.012,
+            0.365,
+            -2.25
+          ],
+          "duration_spectral_logits": [
+            -2.149,
+            1.116,
+            -0.283
+          ],
+          "error_sum": 0
+        }
+      },
+      {
+        "key": "worker",
+        "expected": "больш+их",
+        "previous": {
+          "reading": "б+ольших",
+          "spectral_logits": [
+            2.224,
+            -0.499
+          ],
+          "duration_spectral_logits": [
+            2.213,
+            -2.668
+          ],
+          "error_sum": 3
+        },
+        "current": {
+          "reading": "больш+их",
+          "spectral_logits": [
+            1.244,
+            -0.497
+          ],
+          "duration_spectral_logits": [
+            -0.188,
+            -0.327
+          ],
+          "error_sum": 1
+        }
+      },
+      {
+        "key": "sail",
+        "expected": "больш+ая",
+        "previous": {
+          "reading": "б+ольшая",
+          "spectral_logits": [
+            1.577,
+            -0.542,
+            -0.659
+          ],
+          "duration_spectral_logits": [
+            1.793,
+            -0.898,
+            -1.768
+          ],
+          "error_sum": 0
+        },
+        "current": {
+          "reading": "больш+ая",
+          "spectral_logits": [
+            -1.224,
+            1.786,
+            -0.596
+          ],
+          "duration_spectral_logits": [
+            -1.803,
+            3.675,
+            -2.227
+          ],
+          "error_sum": 1
+        }
+      },
+      {
+        "key": "print",
+        "expected": "больш+ими",
+        "previous": {
+          "reading": "б+ольшими",
+          "spectral_logits": [
+            1.07,
+            -1.912,
+            -2.308
+          ],
+          "duration_spectral_logits": [
+            1.358,
+            -2.241,
+            -1.067
+          ],
+          "error_sum": 0
+        },
+        "current": {
+          "reading": "больш+ими",
+          "spectral_logits": [
+            -1.541,
+            0.54,
+            -2.066
+          ],
+          "duration_spectral_logits": [
+            -2.086,
+            1.52,
+            -0.728
+          ],
+          "error_sum": 0
+        }
+      },
+      {
+        "key": "worry",
+        "expected": "больш+ую",
+        "previous": {
+          "reading": "б+ольшую",
+          "spectral_logits": [
+            1.517,
+            -2.343,
+            -1.99
+          ],
+          "duration_spectral_logits": [
+            1.687,
+            -3.373,
+            -3.379
+          ],
+          "error_sum": 0
+        },
+        "current": {
+          "reading": "больш+ую",
+          "spectral_logits": [
+            -0.717,
+            1.015,
+            -2.531
+          ],
+          "duration_spectral_logits": [
+            -2.46,
+            1.748,
+            -3.088
+          ],
+          "error_sum": 1
+        }
+      },
+      {
+        "key": "gloves",
+        "expected": "больш+ие",
+        "previous": {
+          "reading": "б+ольшие",
+          "spectral_logits": [
+            1.641,
+            -1.331,
+            -0.752
+          ],
+          "duration_spectral_logits": [
+            1.681,
+            -1.849,
+            -2.326
+          ],
+          "error_sum": 0
+        },
+        "current": {
+          "reading": "больш+ие",
+          "spectral_logits": [
+            -1.495,
+            0.083,
+            -0.772
+          ],
+          "duration_spectral_logits": [
+            -2.522,
+            1.294,
+            -2.464
+          ],
+          "error_sum": 0
+        }
+      },
+      {
+        "key": "theatre",
+        "expected": "больш+им",
+        "previous": {
+          "reading": "б+ольшим",
+          "spectral_logits": [
+            1.715,
+            -1.847
+          ],
+          "duration_spectral_logits": [
+            1.825,
+            -2.715
+          ],
+          "error_sum": 2
+        },
+        "current": {
+          "reading": "больш+им",
+          "spectral_logits": [
+            -1.202,
+            -0.141
+          ],
+          "duration_spectral_logits": [
+            -2.28,
+            0.605
+          ],
+          "error_sum": 1
+        }
+      },
+      {
+        "key": "boxoffice",
+        "expected": "м+еста",
+        "previous": {
+          "reading": "мест+а",
+          "spectral_logits": [
+            -1.545,
+            1.703
+          ],
+          "duration_spectral_logits": [
+            -3.148,
+            3.11
+          ],
+          "error_sum": 1
+        },
+        "current": {
+          "reading": "м+еста",
+          "spectral_logits": [
+            -0.016,
+            -1.563
+          ],
+          "duration_spectral_logits": [
+            0.725,
+            0.008
+          ],
+          "error_sum": 3
+        }
+      },
+      {
+        "key": "shelf",
+        "expected": "м+еста",
+        "previous": {
+          "reading": "мест+а",
+          "spectral_logits": [
+            -0.323,
+            1.658
+          ],
+          "duration_spectral_logits": [
+            -0.356,
+            3.467
+          ],
+          "error_sum": 2
+        },
+        "current": {
+          "reading": "м+еста",
+          "spectral_logits": [
+            0.77,
+            0.007
+          ],
+          "duration_spectral_logits": [
+            1.777,
+            -0.241
+          ],
+          "error_sum": 0
+        }
+      },
+      {
+        "key": "download",
+        "expected": "м+еста",
+        "previous": {
+          "reading": "мест+а",
+          "spectral_logits": [
+            -1.325,
+            0.673
+          ],
+          "duration_spectral_logits": [
+            -2.144,
+            2.095
+          ],
+          "error_sum": 0
+        },
+        "current": {
+          "reading": "м+еста",
+          "spectral_logits": [
+            0.699,
+            -1.807
+          ],
+          "duration_spectral_logits": [
+            1.37,
+            -0.961
+          ],
+          "error_sum": 2
+        }
+      },
+      {
+        "key": "garage",
+        "expected": "сн+ега",
+        "previous": {
+          "reading": "снег+а",
+          "spectral_logits": [
+            -0.246,
+            1.024
+          ],
+          "duration_spectral_logits": [
+            -1.216,
+            2.897
+          ],
+          "error_sum": 0
+        },
+        "current": {
+          "reading": "сн+ега",
+          "spectral_logits": [
+            1.199,
+            -1.556
+          ],
+          "duration_spectral_logits": [
+            2.575,
+            -0.952
+          ],
+          "error_sum": 1
+        }
+      },
+      {
+        "key": "globe",
+        "expected": "сн+ега",
+        "previous": {
+          "reading": "снег+а",
+          "spectral_logits": [
+            -0.334,
+            0.453
+          ],
+          "duration_spectral_logits": [
+            -0.498,
+            0.718
+          ],
+          "error_sum": 2
+        },
+        "current": {
+          "reading": "сн+ега",
+          "spectral_logits": [
+            -0.557,
+            -1.08
+          ],
+          "duration_spectral_logits": [
+            2.377,
+            -3.034
+          ],
+          "error_sum": 0
+        }
+      },
+      {
+        "key": "roof",
+        "expected": "сн+ега",
+        "previous": {
+          "reading": "снег+а",
+          "spectral_logits": [
+            -1.075,
+            0.305
+          ],
+          "duration_spectral_logits": [
+            -0.972,
+            1.118
+          ],
+          "error_sum": 0
+        },
+        "current": {
+          "reading": "сн+ега",
+          "spectral_logits": [
+            -1.837,
+            -0.877
+          ],
+          "duration_spectral_logits": [
+            0.997,
+            -2.567
+          ],
+          "error_sum": 1
+        }
+      },
+      {
+        "key": "jam",
+        "expected": "с+ахара",
+        "previous": {
+          "reading": "сахар+а",
+          "spectral_logits": [
+            0.425,
+            0.459,
+            0.192
+          ],
+          "duration_spectral_logits": [
+            0.422,
+            0.56,
+            0.936
+          ],
+          "error_sum": 0
+        },
+        "current": {
+          "reading": "с+ахара",
+          "spectral_logits": [
+            0.206,
+            -1.086,
+            -0.608
+          ],
+          "duration_spectral_logits": [
+            2.429,
+            -0.464,
+            -2.439
+          ],
+          "error_sum": 0
+        }
+      },
+      {
+        "key": "recipe",
+        "expected": "с+ахара",
+        "previous": {
+          "reading": "сахар+а",
+          "spectral_logits": [
+            0.369,
+            0.633,
+            -1.42
+          ],
+          "duration_spectral_logits": [
+            0.821,
+            0.734,
+            -0.651
+          ],
+          "error_sum": 0
+        },
+        "current": {
+          "reading": "с+ахара",
+          "spectral_logits": [
+            0.557,
+            -0.951,
+            -1.505
+          ],
+          "duration_spectral_logits": [
+            2.761,
+            -0.716,
+            -2.171
+          ],
+          "error_sum": 0
+        }
+      },
+      {
+        "key": "fruitcake",
+        "expected": "с+ахара",
+        "previous": {
+          "reading": "сахар+а",
+          "spectral_logits": [
+            -0.225,
+            -0.098,
+            1.301
+          ],
+          "duration_spectral_logits": [
+            -0.963,
+            -0.482,
+            3.268
+          ],
+          "error_sum": 0
+        },
+        "current": {
+          "reading": "с+ахара",
+          "spectral_logits": [
+            1.129,
+            -0.873,
+            -0.577
+          ],
+          "duration_spectral_logits": [
+            3.054,
+            -0.886,
+            -0.232
+          ],
+          "error_sum": 0
+        }
+      },
+      {
+        "key": "mail",
+        "expected": "м+ало",
+        "previous": {
+          "reading": "мал+о",
+          "spectral_logits": [
+            0.532,
+            2.327
+          ],
+          "duration_spectral_logits": [
+            -0.505,
+            2.665
+          ],
+          "error_sum": 0
+        },
+        "current": {
+          "reading": "м+ало",
+          "spectral_logits": [
+            2.149,
+            0.684
+          ],
+          "duration_spectral_logits": [
+            2.994,
+            0.225
+          ],
+          "error_sum": 0
+        }
+      },
+      {
+        "key": "power",
+        "expected": "м+ало",
+        "previous": {
+          "reading": "мал+о",
+          "spectral_logits": [
+            1.418,
+            2.894
+          ],
+          "duration_spectral_logits": [
+            0.389,
+            2.705
+          ],
+          "error_sum": 1
+        },
+        "current": {
+          "reading": "м+ало",
+          "spectral_logits": [
+            2.48,
+            0.736
+          ],
+          "duration_spectral_logits": [
+            3.207,
+            0.339
+          ],
+          "error_sum": 2
+        }
+      },
+      {
+        "key": "gifts",
+        "expected": "м+ало",
+        "previous": {
+          "reading": "мал+о",
+          "spectral_logits": [
+            1.277,
+            1.033
+          ],
+          "duration_spectral_logits": [
+            -0.018,
+            2.026
+          ],
+          "error_sum": 5
+        },
+        "current": {
+          "reading": "м+ало",
+          "spectral_logits": [
+            1.9,
+            -1.238
+          ],
+          "duration_spectral_logits": [
+            2.894,
+            -1.043
+          ],
+          "error_sum": 1
+        }
+      }
+    ]
+  }
+}
