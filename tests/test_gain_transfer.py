@@ -1,5 +1,6 @@
 """VPT test-time calibration uses verified previous turns only."""
 
+import hashlib
 import json
 
 import numpy as np
@@ -15,7 +16,7 @@ from bench.gain_flow import (
     predict,
     read,
 )
-from bench.gain_transfer import LOCK, assess, replay, schedule, stamp
+from bench.gain_transfer import LOCK, assess, replay, schedule, stamp, summarize
 
 
 def test_training_and_test_groups_are_distinct():
@@ -105,3 +106,26 @@ def test_one_wrong_measurement_does_not_change_gain():
     for _ in range(9):
         a.update(2.0, 0.9)
     assert abs(a.value() - 2.0) < 0.001
+
+
+@pytest.mark.parametrize("subset", ("test", "dev"))
+def test_published_metrics_match_all_frozen_episodes(subset):
+    report = json.loads(LOCK.with_name(f"gain-flow-{subset}.json").read_bytes())
+    assert report["split"] == subset
+    assert (
+        report["stamp"]
+        == hashlib.sha256(json.dumps(stamp(), sort_keys=True).encode()).hexdigest()
+    )
+    assert report["totals"] == summarize(report["episodes"])
+    episodes = {r["episode"]: r["count"] for r in select()[subset]}
+    assert report["episodes"].keys() == episodes.keys()
+    for ep, n in episodes.items():
+        for period in PERIODS:
+            entry = report["episodes"][ep][f"{20 // period}hz"]
+            assert entry["observations"] == (n - 1) // period
+            assert len(entry["methods"]) == 6
+            for cases in entry["methods"].values():
+                for name, case in cases.items():
+                    assert 0 <= case["within15"] <= case["ticks"] == n
+                    assert case["over50"] + case["within15"] <= n
+                    assert len(case["lock_ms"]) == (3 if name == "switch" else 0)

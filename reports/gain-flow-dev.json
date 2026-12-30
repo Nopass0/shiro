@@ -1,0 +1,1419 @@
+{
+  "split": "dev",
+  "opencv": "5.1.0",
+  "numpy": "2.5.5",
+  "stamp": "4b31ed2ded49732e490c03192278adece0149cd963656fef62bf216a3eafd7f2",
+  "totals": {
+    "20hz": {
+      "unadapted": {
+        "unchanged": {
+          "ticks": 5882,
+          "within15": 5882,
+          "accuracy_pct": 100.0,
+          "over50": 0,
+          "mean_relative_error": 0.0,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "half": {
+          "ticks": 5882,
+          "within15": 0,
+          "accuracy_pct": 0.0,
+          "over50": 5882,
+          "mean_relative_error": 1.0,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "double": {
+          "ticks": 5882,
+          "within15": 0,
+          "accuracy_pct": 0.0,
+          "over50": 0,
+          "mean_relative_error": 0.5,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "switch": {
+          "ticks": 5882,
+          "within15": 2946,
+          "accuracy_pct": 50.085,
+          "over50": 1468,
+          "mean_relative_error": 0.37436,
+          "lock_count": 1,
+          "lock_ms_median": 0
+        }
+      },
+      "slalom": {
+        "unchanged": {
+          "ticks": 5882,
+          "within15": 80,
+          "accuracy_pct": 1.36,
+          "over50": 2797,
+          "mean_relative_error": 0.45593,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "half": {
+          "ticks": 5882,
+          "within15": 5563,
+          "accuracy_pct": 94.577,
+          "over50": 168,
+          "mean_relative_error": 0.15607,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "double": {
+          "ticks": 5882,
+          "within15": 36,
+          "accuracy_pct": 0.612,
+          "over50": 3562,
+          "mean_relative_error": 0.55764,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "switch": {
+          "ticks": 5882,
+          "within15": 1514,
+          "accuracy_pct": 25.74,
+          "over50": 2611,
+          "mean_relative_error": 0.41584,
+          "lock_count": 3,
+          "lock_ms_median": 6950
+        }
+      },
+      "slalom_crop": {
+        "unchanged": {
+          "ticks": 5882,
+          "within15": 1697,
+          "accuracy_pct": 28.851,
+          "over50": 2006,
+          "mean_relative_error": 0.33156,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "half": {
+          "ticks": 5882,
+          "within15": 5595,
+          "accuracy_pct": 95.121,
+          "over50": 140,
+          "mean_relative_error": 0.14133,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "double": {
+          "ticks": 5882,
+          "within15": 1776,
+          "accuracy_pct": 30.194,
+          "over50": 2230,
+          "mean_relative_error": 0.38765,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "switch": {
+          "ticks": 5882,
+          "within15": 2605,
+          "accuracy_pct": 44.288,
+          "over50": 1574,
+          "mean_relative_error": 0.30632,
+          "lock_count": 3,
+          "lock_ms_median": 4950
+        }
+      },
+      "geometry": {
+        "unchanged": {
+          "ticks": 5882,
+          "within15": 5572,
+          "accuracy_pct": 94.73,
+          "over50": 0,
+          "mean_relative_error": 0.06135,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "half": {
+          "ticks": 5882,
+          "within15": 5549,
+          "accuracy_pct": 94.339,
+          "over50": 23,
+          "mean_relative_error": 0.06544,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "double": {
+          "ticks": 5882,
+          "within15": 5719,
+          "accuracy_pct": 97.229,
+          "over50": 0,
+          "mean_relative_error": 0.05537,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "switch": {
+          "ticks": 5882,
+          "within15": 5275,
+          "accuracy_pct": 89.68,
+          "over50": 224,
+          "mean_relative_error": 0.09678,
+          "lock_count": 3,
+          "lock_ms_median": 2000
+        }
+      },
+      "confidence": {
+        "unchanged": {
+          "ticks": 5882,
+          "within15": 5455,
+          "accuracy_pct": 92.741,
+          "over50": 0,
+          "mean_relative_error": 0.0636,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "half": {
+          "ticks": 5882,
+          "within15": 5431,
+          "accuracy_pct": 92.333,
+          "over50": 24,
+          "mean_relative_error": 0.06781,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "double": {
+          "ticks": 5882,
+          "within15": 5431,
+          "accuracy_pct": 92.333,
+          "over50": 0,
+          "mean_relative_error": 0.06588,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "switch": {
+          "ticks": 5882,
+          "within15": 5028,
+          "accuracy_pct": 85.481,
+          "over50": 224,
+          "mean_relative_error": 0.09716,
+          "lock_count": 3,
+          "lock_ms_median": 1450
+        }
+      },
+      "learned": {
+        "unchanged": {
+          "ticks": 5882,
+          "within15": 5784,
+          "accuracy_pct": 98.334,
+          "over50": 0,
+          "mean_relative_error": 0.04987,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "half": {
+          "ticks": 5882,
+          "within15": 5745,
+          "accuracy_pct": 97.671,
+          "over50": 24,
+          "mean_relative_error": 0.05411,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "double": {
+          "ticks": 5882,
+          "within15": 5760,
+          "accuracy_pct": 97.926,
+          "over50": 0,
+          "mean_relative_error": 0.05166,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "switch": {
+          "ticks": 5882,
+          "within15": 5515,
+          "accuracy_pct": 93.761,
+          "over50": 224,
+          "mean_relative_error": 0.08549,
+          "lock_count": 3,
+          "lock_ms_median": 1450
+        }
+      }
+    },
+    "10hz": {
+      "unadapted": {
+        "unchanged": {
+          "ticks": 5882,
+          "within15": 5882,
+          "accuracy_pct": 100.0,
+          "over50": 0,
+          "mean_relative_error": 0.0,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "half": {
+          "ticks": 5882,
+          "within15": 0,
+          "accuracy_pct": 0.0,
+          "over50": 5882,
+          "mean_relative_error": 1.0,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "double": {
+          "ticks": 5882,
+          "within15": 0,
+          "accuracy_pct": 0.0,
+          "over50": 0,
+          "mean_relative_error": 0.5,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "switch": {
+          "ticks": 5882,
+          "within15": 2946,
+          "accuracy_pct": 50.085,
+          "over50": 1468,
+          "mean_relative_error": 0.37436,
+          "lock_count": 1,
+          "lock_ms_median": 0
+        }
+      },
+      "slalom": {
+        "unchanged": {
+          "ticks": 5882,
+          "within15": 76,
+          "accuracy_pct": 1.292,
+          "over50": 3494,
+          "mean_relative_error": 0.47502,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "half": {
+          "ticks": 5882,
+          "within15": 5486,
+          "accuracy_pct": 93.268,
+          "over50": 276,
+          "mean_relative_error": 0.17599,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "double": {
+          "ticks": 5882,
+          "within15": 40,
+          "accuracy_pct": 0.68,
+          "over50": 4008,
+          "mean_relative_error": 0.6002,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "switch": {
+          "ticks": 5882,
+          "within15": 1454,
+          "accuracy_pct": 24.719,
+          "over50": 2866,
+          "mean_relative_error": 0.44812,
+          "lock_count": 3,
+          "lock_ms_median": 7700
+        }
+      },
+      "slalom_crop": {
+        "unchanged": {
+          "ticks": 5882,
+          "within15": 1700,
+          "accuracy_pct": 28.902,
+          "over50": 2316,
+          "mean_relative_error": 0.34486,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "half": {
+          "ticks": 5882,
+          "within15": 5458,
+          "accuracy_pct": 92.792,
+          "over50": 206,
+          "mean_relative_error": 0.16688,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "double": {
+          "ticks": 5882,
+          "within15": 1456,
+          "accuracy_pct": 24.753,
+          "over50": 2904,
+          "mean_relative_error": 0.45679,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "switch": {
+          "ticks": 5882,
+          "within15": 2494,
+          "accuracy_pct": 42.401,
+          "over50": 1894,
+          "mean_relative_error": 0.33626,
+          "lock_count": 3,
+          "lock_ms_median": 5100
+        }
+      },
+      "geometry": {
+        "unchanged": {
+          "ticks": 5882,
+          "within15": 5810,
+          "accuracy_pct": 98.776,
+          "over50": 0,
+          "mean_relative_error": 0.04811,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "half": {
+          "ticks": 5882,
+          "within15": 5520,
+          "accuracy_pct": 93.846,
+          "over50": 286,
+          "mean_relative_error": 0.08661,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "double": {
+          "ticks": 5882,
+          "within15": 5522,
+          "accuracy_pct": 93.88,
+          "over50": 0,
+          "mean_relative_error": 0.05955,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "switch": {
+          "ticks": 5882,
+          "within15": 5058,
+          "accuracy_pct": 85.991,
+          "over50": 670,
+          "mean_relative_error": 0.14487,
+          "lock_count": 3,
+          "lock_ms_median": 10000
+        }
+      },
+      "confidence": {
+        "unchanged": {
+          "ticks": 5882,
+          "within15": 5348,
+          "accuracy_pct": 90.921,
+          "over50": 0,
+          "mean_relative_error": 0.0573,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "half": {
+          "ticks": 5882,
+          "within15": 4974,
+          "accuracy_pct": 84.563,
+          "over50": 36,
+          "mean_relative_error": 0.06869,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "double": {
+          "ticks": 5882,
+          "within15": 5328,
+          "accuracy_pct": 90.581,
+          "over50": 0,
+          "mean_relative_error": 0.05767,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "switch": {
+          "ticks": 5882,
+          "within15": 4730,
+          "accuracy_pct": 80.415,
+          "over50": 362,
+          "mean_relative_error": 0.11476,
+          "lock_count": 3,
+          "lock_ms_median": 5100
+        }
+      },
+      "learned": {
+        "unchanged": {
+          "ticks": 5882,
+          "within15": 5708,
+          "accuracy_pct": 97.042,
+          "over50": 0,
+          "mean_relative_error": 0.04845,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "half": {
+          "ticks": 5882,
+          "within15": 5740,
+          "accuracy_pct": 97.586,
+          "over50": 36,
+          "mean_relative_error": 0.05607,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "double": {
+          "ticks": 5882,
+          "within15": 5810,
+          "accuracy_pct": 98.776,
+          "over50": 0,
+          "mean_relative_error": 0.0534,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "switch": {
+          "ticks": 5882,
+          "within15": 5316,
+          "accuracy_pct": 90.377,
+          "over50": 358,
+          "mean_relative_error": 0.10326,
+          "lock_count": 3,
+          "lock_ms_median": 5000
+        }
+      }
+    },
+    "5hz": {
+      "unadapted": {
+        "unchanged": {
+          "ticks": 5882,
+          "within15": 5882,
+          "accuracy_pct": 100.0,
+          "over50": 0,
+          "mean_relative_error": 0.0,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "half": {
+          "ticks": 5882,
+          "within15": 0,
+          "accuracy_pct": 0.0,
+          "over50": 5882,
+          "mean_relative_error": 1.0,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "double": {
+          "ticks": 5882,
+          "within15": 0,
+          "accuracy_pct": 0.0,
+          "over50": 0,
+          "mean_relative_error": 0.5,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "switch": {
+          "ticks": 5882,
+          "within15": 2946,
+          "accuracy_pct": 50.085,
+          "over50": 1468,
+          "mean_relative_error": 0.37436,
+          "lock_count": 1,
+          "lock_ms_median": 0
+        }
+      },
+      "slalom": {
+        "unchanged": {
+          "ticks": 5882,
+          "within15": 212,
+          "accuracy_pct": 3.604,
+          "over50": 3068,
+          "mean_relative_error": 0.45602,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "half": {
+          "ticks": 5882,
+          "within15": 5120,
+          "accuracy_pct": 87.045,
+          "over50": 434,
+          "mean_relative_error": 0.19109,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "double": {
+          "ticks": 5882,
+          "within15": 104,
+          "accuracy_pct": 1.768,
+          "over50": 4698,
+          "mean_relative_error": 0.6486,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "switch": {
+          "ticks": 5882,
+          "within15": 1372,
+          "accuracy_pct": 23.325,
+          "over50": 2464,
+          "mean_relative_error": 0.41781,
+          "lock_count": 2,
+          "lock_ms_median": 7000
+        }
+      },
+      "slalom_crop": {
+        "unchanged": {
+          "ticks": 5882,
+          "within15": 1064,
+          "accuracy_pct": 18.089,
+          "over50": 2752,
+          "mean_relative_error": 0.40583,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "half": {
+          "ticks": 5882,
+          "within15": 5442,
+          "accuracy_pct": 92.52,
+          "over50": 200,
+          "mean_relative_error": 0.15456,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "double": {
+          "ticks": 5882,
+          "within15": 1040,
+          "accuracy_pct": 17.681,
+          "over50": 3894,
+          "mean_relative_error": 0.5524,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "switch": {
+          "ticks": 5882,
+          "within15": 2028,
+          "accuracy_pct": 34.478,
+          "over50": 2228,
+          "mean_relative_error": 0.38684,
+          "lock_count": 3,
+          "lock_ms_median": 6000
+        }
+      },
+      "geometry": {
+        "unchanged": {
+          "ticks": 5882,
+          "within15": 3964,
+          "accuracy_pct": 67.392,
+          "over50": 0,
+          "mean_relative_error": 0.08656,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "half": {
+          "ticks": 5882,
+          "within15": 3476,
+          "accuracy_pct": 59.096,
+          "over50": 480,
+          "mean_relative_error": 0.17313,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "double": {
+          "ticks": 5882,
+          "within15": 3496,
+          "accuracy_pct": 59.436,
+          "over50": 0,
+          "mean_relative_error": 0.14691,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "switch": {
+          "ticks": 5882,
+          "within15": 3112,
+          "accuracy_pct": 52.907,
+          "over50": 844,
+          "mean_relative_error": 0.24172,
+          "lock_count": 2,
+          "lock_ms_median": 17900
+        }
+      },
+      "confidence": {
+        "unchanged": {
+          "ticks": 5882,
+          "within15": 5158,
+          "accuracy_pct": 87.691,
+          "over50": 0,
+          "mean_relative_error": 0.05485,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "half": {
+          "ticks": 5882,
+          "within15": 5102,
+          "accuracy_pct": 86.739,
+          "over50": 56,
+          "mean_relative_error": 0.06584,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "double": {
+          "ticks": 5882,
+          "within15": 5126,
+          "accuracy_pct": 87.147,
+          "over50": 0,
+          "mean_relative_error": 0.06535,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "switch": {
+          "ticks": 5882,
+          "within15": 4970,
+          "accuracy_pct": 84.495,
+          "over50": 620,
+          "mean_relative_error": 0.148,
+          "lock_count": 3,
+          "lock_ms_median": 18800
+        }
+      },
+      "learned": {
+        "unchanged": {
+          "ticks": 5882,
+          "within15": 5054,
+          "accuracy_pct": 85.923,
+          "over50": 0,
+          "mean_relative_error": 0.06534,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "half": {
+          "ticks": 5882,
+          "within15": 5002,
+          "accuracy_pct": 85.039,
+          "over50": 56,
+          "mean_relative_error": 0.08063,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "double": {
+          "ticks": 5882,
+          "within15": 5018,
+          "accuracy_pct": 85.311,
+          "over50": 0,
+          "mean_relative_error": 0.07618,
+          "lock_count": 0,
+          "lock_ms_median": null
+        },
+        "switch": {
+          "ticks": 5882,
+          "within15": 5126,
+          "accuracy_pct": 87.147,
+          "over50": 668,
+          "mean_relative_error": 0.1419,
+          "lock_count": 3,
+          "lock_ms_median": 10200
+        }
+      }
+    }
+  },
+  "episodes": {
+    "c07/00478": {
+      "20hz": {
+        "flow_ms_p50_p95_p99_max": [
+          0.412983,
+          1.039389,
+          17.260435,
+          419.240501
+        ],
+        "observations": 5881,
+        "methods": {
+          "unadapted": {
+            "unchanged": {
+              "ticks": 5882,
+              "within15": 5882,
+              "mean_relative_error": 0.0,
+              "median_relative_error": 0.0,
+              "over50": 0,
+              "lock_ms": []
+            },
+            "half": {
+              "ticks": 5882,
+              "within15": 0,
+              "mean_relative_error": 1.0,
+              "median_relative_error": 1.0,
+              "over50": 5882,
+              "lock_ms": []
+            },
+            "double": {
+              "ticks": 5882,
+              "within15": 0,
+              "mean_relative_error": 0.5,
+              "median_relative_error": 0.5,
+              "over50": 0,
+              "lock_ms": []
+            },
+            "switch": {
+              "ticks": 5882,
+              "within15": 2946,
+              "mean_relative_error": 0.374362,
+              "median_relative_error": 0.0,
+              "over50": 1468,
+              "lock_ms": [
+                null,
+                null,
+                0
+              ]
+            }
+          },
+          "slalom": {
+            "unchanged": {
+              "ticks": 5882,
+              "within15": 80,
+              "mean_relative_error": 0.455925,
+              "median_relative_error": 0.495525,
+              "over50": 2797,
+              "lock_ms": []
+            },
+            "half": {
+              "ticks": 5882,
+              "within15": 5563,
+              "mean_relative_error": 0.15607,
+              "median_relative_error": 0.14,
+              "over50": 168,
+              "lock_ms": []
+            },
+            "double": {
+              "ticks": 5882,
+              "within15": 36,
+              "mean_relative_error": 0.55764,
+              "median_relative_error": 0.55871,
+              "over50": 3562,
+              "lock_ms": []
+            },
+            "switch": {
+              "ticks": 5882,
+              "within15": 1514,
+              "mean_relative_error": 0.415838,
+              "median_relative_error": 0.454595,
+              "over50": 2611,
+              "lock_ms": [
+                0,
+                35600,
+                6950
+              ]
+            }
+          },
+          "slalom_crop": {
+            "unchanged": {
+              "ticks": 5882,
+              "within15": 1697,
+              "mean_relative_error": 0.331562,
+              "median_relative_error": 0.371903,
+              "over50": 2006,
+              "lock_ms": []
+            },
+            "half": {
+              "ticks": 5882,
+              "within15": 5595,
+              "mean_relative_error": 0.141329,
+              "median_relative_error": 0.139786,
+              "over50": 140,
+              "lock_ms": []
+            },
+            "double": {
+              "ticks": 5882,
+              "within15": 1776,
+              "mean_relative_error": 0.387647,
+              "median_relative_error": 0.359349,
+              "over50": 2230,
+              "lock_ms": []
+            },
+            "switch": {
+              "ticks": 5882,
+              "within15": 2605,
+              "mean_relative_error": 0.306323,
+              "median_relative_error": 0.21516,
+              "over50": 1574,
+              "lock_ms": [
+                450,
+                21400,
+                4950
+              ]
+            }
+          },
+          "geometry": {
+            "unchanged": {
+              "ticks": 5882,
+              "within15": 5572,
+              "mean_relative_error": 0.061351,
+              "median_relative_error": 0.043769,
+              "over50": 0,
+              "lock_ms": []
+            },
+            "half": {
+              "ticks": 5882,
+              "within15": 5549,
+              "mean_relative_error": 0.065443,
+              "median_relative_error": 0.043856,
+              "over50": 23,
+              "lock_ms": []
+            },
+            "double": {
+              "ticks": 5882,
+              "within15": 5719,
+              "mean_relative_error": 0.055372,
+              "median_relative_error": 0.042469,
+              "over50": 0,
+              "lock_ms": []
+            },
+            "switch": {
+              "ticks": 5882,
+              "within15": 5275,
+              "mean_relative_error": 0.096781,
+              "median_relative_error": 0.0457,
+              "over50": 224,
+              "lock_ms": [
+                2000,
+                11350,
+                1600
+              ]
+            }
+          },
+          "confidence": {
+            "unchanged": {
+              "ticks": 5882,
+              "within15": 5455,
+              "mean_relative_error": 0.063601,
+              "median_relative_error": 0.052933,
+              "over50": 0,
+              "lock_ms": []
+            },
+            "half": {
+              "ticks": 5882,
+              "within15": 5431,
+              "mean_relative_error": 0.067809,
+              "median_relative_error": 0.052967,
+              "over50": 24,
+              "lock_ms": []
+            },
+            "double": {
+              "ticks": 5882,
+              "within15": 5431,
+              "mean_relative_error": 0.06588,
+              "median_relative_error": 0.052967,
+              "over50": 0,
+              "lock_ms": []
+            },
+            "switch": {
+              "ticks": 5882,
+              "within15": 5028,
+              "mean_relative_error": 0.097163,
+              "median_relative_error": 0.058152,
+              "over50": 224,
+              "lock_ms": [
+                1450,
+                18950,
+                950
+              ]
+            }
+          },
+          "learned": {
+            "unchanged": {
+              "ticks": 5882,
+              "within15": 5784,
+              "mean_relative_error": 0.049873,
+              "median_relative_error": 0.040087,
+              "over50": 0,
+              "lock_ms": []
+            },
+            "half": {
+              "ticks": 5882,
+              "within15": 5745,
+              "mean_relative_error": 0.054107,
+              "median_relative_error": 0.040087,
+              "over50": 24,
+              "lock_ms": []
+            },
+            "double": {
+              "ticks": 5882,
+              "within15": 5760,
+              "mean_relative_error": 0.051659,
+              "median_relative_error": 0.040295,
+              "over50": 0,
+              "lock_ms": []
+            },
+            "switch": {
+              "ticks": 5882,
+              "within15": 5515,
+              "mean_relative_error": 0.08549,
+              "median_relative_error": 0.046022,
+              "over50": 224,
+              "lock_ms": [
+                1450,
+                11050,
+                950
+              ]
+            }
+          }
+        }
+      },
+      "10hz": {
+        "flow_ms_p50_p95_p99_max": [
+          0.303999,
+          0.852962,
+          17.734029,
+          346.591111
+        ],
+        "observations": 2940,
+        "methods": {
+          "unadapted": {
+            "unchanged": {
+              "ticks": 5882,
+              "within15": 5882,
+              "mean_relative_error": 0.0,
+              "median_relative_error": 0.0,
+              "over50": 0,
+              "lock_ms": []
+            },
+            "half": {
+              "ticks": 5882,
+              "within15": 0,
+              "mean_relative_error": 1.0,
+              "median_relative_error": 1.0,
+              "over50": 5882,
+              "lock_ms": []
+            },
+            "double": {
+              "ticks": 5882,
+              "within15": 0,
+              "mean_relative_error": 0.5,
+              "median_relative_error": 0.5,
+              "over50": 0,
+              "lock_ms": []
+            },
+            "switch": {
+              "ticks": 5882,
+              "within15": 2946,
+              "mean_relative_error": 0.374362,
+              "median_relative_error": 0.0,
+              "over50": 1468,
+              "lock_ms": [
+                null,
+                null,
+                0
+              ]
+            }
+          },
+          "slalom": {
+            "unchanged": {
+              "ticks": 5882,
+              "within15": 76,
+              "mean_relative_error": 0.475024,
+              "median_relative_error": 0.532556,
+              "over50": 3494,
+              "lock_ms": []
+            },
+            "half": {
+              "ticks": 5882,
+              "within15": 5486,
+              "mean_relative_error": 0.175991,
+              "median_relative_error": 0.14,
+              "over50": 276,
+              "lock_ms": []
+            },
+            "double": {
+              "ticks": 5882,
+              "within15": 40,
+              "mean_relative_error": 0.600204,
+              "median_relative_error": 0.655661,
+              "over50": 4008,
+              "lock_ms": []
+            },
+            "switch": {
+              "ticks": 5882,
+              "within15": 1454,
+              "mean_relative_error": 0.44812,
+              "median_relative_error": 0.499416,
+              "over50": 2866,
+              "lock_ms": [
+                0,
+                26300,
+                7700
+              ]
+            }
+          },
+          "slalom_crop": {
+            "unchanged": {
+              "ticks": 5882,
+              "within15": 1700,
+              "mean_relative_error": 0.344858,
+              "median_relative_error": 0.40022,
+              "over50": 2316,
+              "lock_ms": []
+            },
+            "half": {
+              "ticks": 5882,
+              "within15": 5458,
+              "mean_relative_error": 0.166876,
+              "median_relative_error": 0.139904,
+              "over50": 206,
+              "lock_ms": []
+            },
+            "double": {
+              "ticks": 5882,
+              "within15": 1456,
+              "mean_relative_error": 0.456787,
+              "median_relative_error": 0.490657,
+              "over50": 2904,
+              "lock_ms": []
+            },
+            "switch": {
+              "ticks": 5882,
+              "within15": 2494,
+              "mean_relative_error": 0.336255,
+              "median_relative_error": 0.244377,
+              "over50": 1894,
+              "lock_ms": [
+                0,
+                19600,
+                5100
+              ]
+            }
+          },
+          "geometry": {
+            "unchanged": {
+              "ticks": 5882,
+              "within15": 5810,
+              "mean_relative_error": 0.048105,
+              "median_relative_error": 0.04232,
+              "over50": 0,
+              "lock_ms": []
+            },
+            "half": {
+              "ticks": 5882,
+              "within15": 5520,
+              "mean_relative_error": 0.086614,
+              "median_relative_error": 0.034641,
+              "over50": 286,
+              "lock_ms": []
+            },
+            "double": {
+              "ticks": 5882,
+              "within15": 5522,
+              "mean_relative_error": 0.059555,
+              "median_relative_error": 0.032148,
+              "over50": 0,
+              "lock_ms": []
+            },
+            "switch": {
+              "ticks": 5882,
+              "within15": 5058,
+              "mean_relative_error": 0.144869,
+              "median_relative_error": 0.055856,
+              "over50": 670,
+              "lock_ms": [
+                8600,
+                18900,
+                10000
+              ]
+            }
+          },
+          "confidence": {
+            "unchanged": {
+              "ticks": 5882,
+              "within15": 5348,
+              "mean_relative_error": 0.057299,
+              "median_relative_error": 0.031582,
+              "over50": 0,
+              "lock_ms": []
+            },
+            "half": {
+              "ticks": 5882,
+              "within15": 4974,
+              "mean_relative_error": 0.068692,
+              "median_relative_error": 0.034132,
+              "over50": 36,
+              "lock_ms": []
+            },
+            "double": {
+              "ticks": 5882,
+              "within15": 5328,
+              "mean_relative_error": 0.057671,
+              "median_relative_error": 0.027866,
+              "over50": 0,
+              "lock_ms": []
+            },
+            "switch": {
+              "ticks": 5882,
+              "within15": 4730,
+              "mean_relative_error": 0.114755,
+              "median_relative_error": 0.037285,
+              "over50": 362,
+              "lock_ms": [
+                2000,
+                19100,
+                5100
+              ]
+            }
+          },
+          "learned": {
+            "unchanged": {
+              "ticks": 5882,
+              "within15": 5708,
+              "mean_relative_error": 0.048454,
+              "median_relative_error": 0.030913,
+              "over50": 0,
+              "lock_ms": []
+            },
+            "half": {
+              "ticks": 5882,
+              "within15": 5740,
+              "mean_relative_error": 0.056067,
+              "median_relative_error": 0.031137,
+              "over50": 36,
+              "lock_ms": []
+            },
+            "double": {
+              "ticks": 5882,
+              "within15": 5810,
+              "mean_relative_error": 0.053402,
+              "median_relative_error": 0.034491,
+              "over50": 0,
+              "lock_ms": []
+            },
+            "switch": {
+              "ticks": 5882,
+              "within15": 5316,
+              "mean_relative_error": 0.103261,
+              "median_relative_error": 0.034593,
+              "over50": 358,
+              "lock_ms": [
+                1900,
+                11000,
+                5000
+              ]
+            }
+          }
+        }
+      },
+      "5hz": {
+        "flow_ms_p50_p95_p99_max": [
+          0.331931,
+          0.921989,
+          16.204871,
+          54.061427
+        ],
+        "observations": 1470,
+        "methods": {
+          "unadapted": {
+            "unchanged": {
+              "ticks": 5882,
+              "within15": 5882,
+              "mean_relative_error": 0.0,
+              "median_relative_error": 0.0,
+              "over50": 0,
+              "lock_ms": []
+            },
+            "half": {
+              "ticks": 5882,
+              "within15": 0,
+              "mean_relative_error": 1.0,
+              "median_relative_error": 1.0,
+              "over50": 5882,
+              "lock_ms": []
+            },
+            "double": {
+              "ticks": 5882,
+              "within15": 0,
+              "mean_relative_error": 0.5,
+              "median_relative_error": 0.5,
+              "over50": 0,
+              "lock_ms": []
+            },
+            "switch": {
+              "ticks": 5882,
+              "within15": 2946,
+              "mean_relative_error": 0.374362,
+              "median_relative_error": 0.0,
+              "over50": 1468,
+              "lock_ms": [
+                null,
+                null,
+                0
+              ]
+            }
+          },
+          "slalom": {
+            "unchanged": {
+              "ticks": 5882,
+              "within15": 212,
+              "mean_relative_error": 0.456017,
+              "median_relative_error": 0.508472,
+              "over50": 3068,
+              "lock_ms": []
+            },
+            "half": {
+              "ticks": 5882,
+              "within15": 5120,
+              "mean_relative_error": 0.191087,
+              "median_relative_error": 0.14,
+              "over50": 434,
+              "lock_ms": []
+            },
+            "double": {
+              "ticks": 5882,
+              "within15": 104,
+              "mean_relative_error": 0.648595,
+              "median_relative_error": 0.735564,
+              "over50": 4698,
+              "lock_ms": []
+            },
+            "switch": {
+              "ticks": 5882,
+              "within15": 1372,
+              "mean_relative_error": 0.417809,
+              "median_relative_error": 0.431664,
+              "over50": 2464,
+              "lock_ms": [
+                7600,
+                null,
+                6400
+              ]
+            }
+          },
+          "slalom_crop": {
+            "unchanged": {
+              "ticks": 5882,
+              "within15": 1064,
+              "mean_relative_error": 0.405826,
+              "median_relative_error": 0.466353,
+              "over50": 2752,
+              "lock_ms": []
+            },
+            "half": {
+              "ticks": 5882,
+              "within15": 5442,
+              "mean_relative_error": 0.154558,
+              "median_relative_error": 0.139952,
+              "over50": 200,
+              "lock_ms": []
+            },
+            "double": {
+              "ticks": 5882,
+              "within15": 1040,
+              "mean_relative_error": 0.552404,
+              "median_relative_error": 0.712305,
+              "over50": 3894,
+              "lock_ms": []
+            },
+            "switch": {
+              "ticks": 5882,
+              "within15": 2028,
+              "mean_relative_error": 0.386838,
+              "median_relative_error": 0.399041,
+              "over50": 2228,
+              "lock_ms": [
+                6000,
+                25800,
+                5200
+              ]
+            }
+          },
+          "geometry": {
+            "unchanged": {
+              "ticks": 5882,
+              "within15": 3964,
+              "mean_relative_error": 0.086559,
+              "median_relative_error": 0.018824,
+              "over50": 0,
+              "lock_ms": []
+            },
+            "half": {
+              "ticks": 5882,
+              "within15": 3476,
+              "mean_relative_error": 0.173132,
+              "median_relative_error": 0.130048,
+              "over50": 480,
+              "lock_ms": []
+            },
+            "double": {
+              "ticks": 5882,
+              "within15": 3496,
+              "mean_relative_error": 0.146908,
+              "median_relative_error": 0.122939,
+              "over50": 0,
+              "lock_ms": []
+            },
+            "switch": {
+              "ticks": 5882,
+              "within15": 3112,
+              "mean_relative_error": 0.241725,
+              "median_relative_error": 0.133874,
+              "over50": 844,
+              "lock_ms": [
+                15600,
+                20200,
+                null
+              ]
+            }
+          },
+          "confidence": {
+            "unchanged": {
+              "ticks": 5882,
+              "within15": 5158,
+              "mean_relative_error": 0.054854,
+              "median_relative_error": 0.024688,
+              "over50": 0,
+              "lock_ms": []
+            },
+            "half": {
+              "ticks": 5882,
+              "within15": 5102,
+              "mean_relative_error": 0.065844,
+              "median_relative_error": 0.025726,
+              "over50": 56,
+              "lock_ms": []
+            },
+            "double": {
+              "ticks": 5882,
+              "within15": 5126,
+              "mean_relative_error": 0.065354,
+              "median_relative_error": 0.034712,
+              "over50": 0,
+              "lock_ms": []
+            },
+            "switch": {
+              "ticks": 5882,
+              "within15": 4970,
+              "mean_relative_error": 0.148002,
+              "median_relative_error": 0.050958,
+              "over50": 620,
+              "lock_ms": [
+                5000,
+                19200,
+                18800
+              ]
+            }
+          },
+          "learned": {
+            "unchanged": {
+              "ticks": 5882,
+              "within15": 5054,
+              "mean_relative_error": 0.065341,
+              "median_relative_error": 0.059851,
+              "over50": 0,
+              "lock_ms": []
+            },
+            "half": {
+              "ticks": 5882,
+              "within15": 5002,
+              "mean_relative_error": 0.080632,
+              "median_relative_error": 0.060793,
+              "over50": 56,
+              "lock_ms": []
+            },
+            "double": {
+              "ticks": 5882,
+              "within15": 5018,
+              "mean_relative_error": 0.076184,
+              "median_relative_error": 0.0605,
+              "over50": 0,
+              "lock_ms": []
+            },
+            "switch": {
+              "ticks": 5882,
+              "within15": 5126,
+              "mean_relative_error": 0.141904,
+              "median_relative_error": 0.038155,
+              "over50": 668,
+              "lock_ms": [
+                5800,
+                19000,
+                10200
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
