@@ -23,6 +23,7 @@ mod draft;
 mod folder;
 mod lesson;
 mod panel;
+mod spoken;
 mod statement;
 mod vision;
 use draft::Report;
@@ -567,6 +568,7 @@ pub(super) struct Sheet {
     writing: bool,
     drafting: bool,
     reporting: Option<statement::Step>,
+    spoken: spoken::Spoken,
     csv: Csv,
     retry: Option<Candidate>,
     pair: compare::Panel,
@@ -609,6 +611,8 @@ impl Sheet {
     }
     pub(super) fn stop(&mut self) {
         self.stop.stop();
+        self.spoken.enabled = false;
+        self.spoken.next = None;
         self.folder.clear();
         self.pair.clear();
         self.forget_transfer();
@@ -636,6 +640,7 @@ impl Sheet {
             self.stop();
             return;
         }
+        self.spoken.next = None;
         self.folder.step(&action);
         let next = match &action {
             Action::Save(plan) => self.vision.next_step(plan),
@@ -809,6 +814,7 @@ impl Sheet {
                         self.folder.moved = true;
                     }
                     Ok(Ok(Outcome::Drafted(book, message, receipt))) => {
+                        self.spoken.next = Some(spoken::Cue::Draft);
                         self.written = Some((book, message));
                         self.folder.receipt = Some(receipt);
                     }
@@ -836,15 +842,24 @@ impl Sheet {
                         self.status = problem;
                     }
                     Ok(Ok(Outcome::Saved(report))) => {
+                        self.spoken.next = Some(spoken::Cue::Book);
                         self.folder.receipt = report.book.undo();
                         self.saved = Some(report);
                     }
                     Ok(Ok(Outcome::Reviewed(report, result))) => {
+                        self.spoken.next = match self.reporting.as_ref() {
+                            Some(step) if result.is_ok() => report.statement.cue(step),
+                            None if self.writing && result.is_ok() => Some(spoken::Cue::Book),
+                            _ => None,
+                        };
                         self.folder.receipt = report.book.undo();
                         self.status = result.err().unwrap_or_default();
                         self.saved = Some(report);
                     }
-                    Ok(Ok(Outcome::Written(book, message))) => self.written = Some((book, message)),
+                    Ok(Ok(Outcome::Written(book, message))) => {
+                        self.spoken.next = Some(spoken::Cue::Draft);
+                        self.written = Some((book, message));
+                    }
                     Ok(Err(err)) => {
                         self.forget_transfer();
                         self.status = err;
@@ -863,6 +878,8 @@ impl Sheet {
         }
         self.global = halt.clone();
         if self.root != root {
+            self.spoken.enabled = false;
+            self.spoken.next = None;
             self.clear_editors();
             self.folder.clear();
             self.root = root.to_owned();

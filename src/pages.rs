@@ -1053,6 +1053,7 @@ impl App {
         if self.page == Page::Deskwork || self.work.in_progress() {
             self.work.update_practice(&self.root, &self.state.halt, ctx);
         }
+        self.sheet_feedback(!minimized && ctx.input(|i| i.focused));
         if minimized {
             return;
         }

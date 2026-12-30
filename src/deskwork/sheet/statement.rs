@@ -74,6 +74,31 @@ impl Binding {
 }
 
 impl Review {
+    pub(super) fn cue(&self, step: &Step) -> Option<spoken::Cue> {
+        use spoken::Cue;
+        if self.invalid {
+            return None;
+        }
+        match step {
+            Step::Save => Some(Cue::Word),
+            Step::Proof(close) if !close.stopped() => self.check.as_ref().map(|check| {
+                if check.confirmed() {
+                    Cue::Browser
+                } else if check.different != 0 {
+                    Cue::Disagree
+                } else {
+                    Cue::ReadAgain
+                }
+            }),
+            Step::Receipt(action) if !matches!(action, receipt::Action::Devices) => {
+                self.receipt.cue()
+            }
+            _ => None,
+        }
+    }
+    pub(super) fn current(&self, t: Option<&crate::desktop::Target>) -> bool {
+        self.receipt.current(t)
+    }
     pub(super) fn new(columns: &[&Column], selected: &[usize]) -> Self {
         let value = |s: &str| {
             if s.is_empty() {

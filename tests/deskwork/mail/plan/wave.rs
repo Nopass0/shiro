@@ -180,7 +180,12 @@ pub(super) fn run(lab: &mut Lab, index: usize) -> String {
     text
 }
 
-fn listen(lab: &mut Lab, index: usize, ready: Option<Worker>, filename: &str) -> (String, Worker) {
+pub(super) fn listen(
+    lab: &mut Lab,
+    index: usize,
+    ready: Option<Worker>,
+    filename: &str,
+) -> (String, Worker) {
     assert_eq!(std::env::var("SHIRO_LAB_PLAYBACK").as_deref(), Ok("1"));
     assert!(lab.app.engine.is_none() && lab.app.worker.is_some());
     let (samples, target) = sample(index);

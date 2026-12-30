@@ -2,9 +2,13 @@
 //! приложение получает обычный локальный файл или кадр окна через F8.
 use super::*;
 
+#[path = "bundle.rs"]
+mod bundle;
 #[cfg(windows)]
 #[path = "receipt_window.rs"]
 mod live;
+#[path = "spoken.rs"]
+mod spoken_test;
 
 const LABEL: &str = "Сверить со снимком";
 const MENU: &str = "К книге и письму";
@@ -59,6 +63,7 @@ fn office_receipt_runtime() {
     );
     let mut lab = Lab::new(scene);
     lab.size = [892, 832];
+    let mut voice = spoken_test::Feedback::new(&mut lab);
     let folder = lab.scene.join("Проверка");
     let source = folder.join("Склад.xlsx");
     let dest = folder.join("Сверка Shiro 01");
@@ -71,6 +76,7 @@ fn office_receipt_runtime() {
     lab.log("drop", json!("synthetic"));
     lab.tick(vec![], Some(folder), None);
     lab.settle("listing");
+    voice.enable(&mut lab);
     lab.click("Склад.xlsx");
     lab.view("picked");
     lab.click("Например, «Сверь выручку и возвраты»");
@@ -90,6 +96,7 @@ fn office_receipt_runtime() {
     lab.lower("Сохранить новый XLSX");
     lab.click("Сохранить новый XLSX");
     lab.settle("book");
+    voice.collect(&mut lab, "book");
     let saved = fs::read(&book).unwrap();
     assert!(!draft.exists());
     lab.click(LABEL);
@@ -98,17 +105,20 @@ fn office_receipt_runtime() {
     lab.view("photo_mode");
     provide(&mut lab, "monitor.jpg");
     check(&mut lab, "photo", Some(75050), true);
+    voice.collect(&mut lab, "photo");
     lab.click("Прямой снимок");
     lab.view("reset");
     same(&lab, None, false);
     provide(&mut lab, "duplicate.png");
     check(&mut lab, "ambiguous", None, false);
+    voice.collect(&mut lab, "ambiguous");
     lab.click("Кассовый чек");
     lab.view("paper_mode");
     provide(&mut lab, "till.png");
     // У кассового оттиска нет знака валюты. Даже если число верно,
     // согласие на черновик автоматически не даётся.
     check(&mut lab, "paper", Some(75050), false);
+    voice.collect(&mut lab, "paper");
     text_rect(
         &lab.out,
         "Предварительное чтение. Сверь каждую цифру с чеком.",
@@ -126,6 +136,7 @@ fn office_receipt_runtime() {
         ] {
             provide(&mut lab, sample);
             check(&mut lab, stage, amount, false);
+            voice.collect(&mut lab, stage);
             assert!(!draft.exists());
             if stage == "code_shift" {
                 text_rect(
@@ -147,6 +158,7 @@ fn office_receipt_runtime() {
     same(&lab, None, false);
     provide(&mut lab, "changed.png");
     check(&mut lab, "difference", Some(75051), false);
+    voice.collect(&mut lab, "difference");
     lab.click(MENU);
     lab.view("refused");
     lab.lower("Подготовить письмо");
@@ -166,12 +178,14 @@ fn office_receipt_runtime() {
     }
     lab.click(MENU);
     lab.view("back");
+    voice.collect(&mut lab, "matched");
     lab.lower("Подготовить письмо");
     lab.click("Подготовить письмо");
     lab.view("letter");
     lab.lower("Сохранить черновик EML");
     lab.click("Сохранить черновик EML");
     lab.settle("saved");
+    voice.collect(&mut lab, "saved");
     text_rect(&lab.out, "Книга и черновик проверены");
     assert_eq!(fs::read(&source).unwrap(), original);
     assert_eq!(fs::read(&book).unwrap(), saved);

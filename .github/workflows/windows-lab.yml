@@ -245,7 +245,7 @@ jobs:
     if: inputs.suite == 'office_receipt'
     name: Reconcile a private PNG, monitor photo and independent Win32 window
     runs-on: windows-2025
-    timeout-minutes: 18
+    timeout-minutes: 28
     env:
       CARGO_PROFILE_TEST_DEBUG: '0'
       CARGO_INCREMENTAL: '0'
@@ -299,6 +299,46 @@ jobs:
         if: success() || failure()
         run: |
           & .\.venv\Scripts\python.exe -B -u -m bench.office_receipt.fiscal staging/office-receipt/fiscal.json --cases 4 --seed 51803734
+      - name: Prepare cl15 and the existing synthetic spoken request
+        if: success() || failure()
+        id: bundle_setup
+        run: |
+          & .\.venv\Scripts\python.exe -m pip install --only-binary=:all: onnx==1.24.0 safetensors==0.8.0
+          if ($LASTEXITCODE -ne 0) { throw 'Missing graph export dependencies' }
+          & .\.venv\Scripts\python.exe -m pip install --only-binary=:all: --no-deps tokenizers==0.22.2
+          if ($LASTEXITCODE -ne 0) { throw 'No tokenizer' }
+          & .\.venv\Scripts\python.exe -m pip install --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu torch==2.8.0
+          if ($LASTEXITCODE -ne 0) { throw 'CPU vocoder conversion unavailable' }
+          & .\.venv\Scripts\python.exe -B -u -m bench.voice_setup --base runs/cl15-bundle
+          if ($LASTEXITCODE -ne 0) { throw 'Acoustic assets failed verification' }
+          Copy-Item -Path runs/cl15-bundle/* -Destination .local/models -Recurse -ErrorAction Stop
+          & .\.venv\Scripts\python.exe -B -m scripts.get_audio
+          if ($LASTEXITCODE -ne 0) { throw 'Missing pinned audio input models' }
+          & .\.venv\Scripts\python.exe -B -m pytest -q tests/test_office_bundle.py
+          if ($LASTEXITCODE -ne 0) { throw 'Bundle acceptance failed negative tests' }
+          & .\.venv\Scripts\python.exe -B -m bench.office_receipt.bundle staging/office-bundle --prepare --seed 7413826
+      - name: Reconcile EML, workbook, Word, Edge and separate Win32 screen before writing and restoring an unsent draft
+        if: always() && !cancelled() && steps.bundle_setup.outcome == 'success'
+        env:
+          SHIRO_OFFICE_RECEIPT: '1'
+          SHIRO_RECEIPT_SEED: '7413826'
+          SHIRO_OFFICE_SPEECH: '1'
+          SHIRO_OFFICE_BUNDLE: '1'
+          SHIRO_OFFICE_REPORT: '1'
+          SHIRO_LAB_PLAYBACK: '1'
+          SHIRO_OFFICE_VOICE: '1'
+        run: |
+          cargo test --quiet --locked --bin shiro office_bundle_runtime -- --ignored --nocapture --test-threads=1
+          if ($LASTEXITCODE -ne 0) { throw 'Incomplete or unverified desktop session' }
+          & .\.venv\Scripts\python.exe -B -m bench.office_receipt.bundle staging/office-bundle --verify --seed 7413826
+      - name: Export only the fictional bundle, captured controls and rendered mono samples
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: office-bundle
+          path: staging/office-bundle/**
+          if-no-files-found: warn
+          retention-days: 5
       - name: Export controlled screenshots and aggregate results only
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f

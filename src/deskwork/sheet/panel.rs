@@ -181,7 +181,12 @@ impl Sheet {
         ui.horizontal_wrapped(|ui| {
             back |= key(ui, "Назад", false);
             ui.label(title("Сверка таблицы", 19., INK));
-            badge(ui, "Локально", MINT, TURQ);
+            if self.training_only {
+                badge(ui, "Локально", MINT, TURQ);
+            } else {
+                ui.checkbox(&mut self.spoken.enabled,text("Голос",13.,INK))
+                    .on_hover_text("Коротко сообщать о сверке и сохранении. Нужен включённый голос Ши́ро. Без чтения имён и сумм.");
+            }
             pick = ui
                 .add_enabled_ui(free && !active, |ui| {
                     key(ui, "Выбрать файл    Ctrl+O", false)

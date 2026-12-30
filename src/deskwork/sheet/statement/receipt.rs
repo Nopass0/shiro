@@ -106,15 +106,36 @@ impl crate::deskwork::Deskwork {
 }
 
 impl Review {
+    pub(super) fn current(&self, t: Option<&Target>) -> bool {
+        self.result
+            .as_ref()
+            .and_then(|r| r.window.as_ref())
+            .is_none_or(|old| Some(old) == t)
+    }
+    pub(super) fn cue(&self) -> Option<spoken::Cue> {
+        use spoken::Cue;
+        if !self.visible || !self.attempted {
+            return None;
+        }
+        let field = self.fields.get(self.selected)?;
+        let Some(out) = self.result.as_ref() else {
+            return (!self.reason.is_empty() && self.reason != "Снимок не выбран.")
+                .then_some(Cue::ReadAgain);
+        };
+        Some(if out.located {
+            Cue::ReadAgain
+        } else if out.unit.is_empty() || out.unit != field.unit {
+            Cue::Currency
+        } else if out.observed != field.total {
+            Cue::Disagree
+        } else {
+            Cue::Amount
+        })
+    }
     fn ensure_current_window(&mut self, target: Option<&Target>) {
         // Смена F8 отменяет прежнюю сверку, даже если открыта страница
         // черновика или уже закрыта панель исходного снимка.
-        if self
-            .result
-            .as_ref()
-            .and_then(|v| v.window.as_ref())
-            .is_some_and(|old| Some(old) != target)
-        {
+        if !self.current(target) {
             self.reset();
             self.reason = "Выбрано другое окно. Сделай новый кадр.".into();
         }
@@ -528,11 +549,21 @@ impl Review {
         } else {
             &observed.unit
         };
-        ui.label(title(
+        let shown = ui.label(title(
             format!("На снимке   {} {}", proof::number(observed.observed), unit),
             15.,
             INK,
         ));
+        let color = if observed.unit == field.unit && observed.observed == field.total {
+            MINT
+        } else {
+            AMBER
+        };
+        let area = shown.rect.translate(egui::vec2(0., 1.5));
+        ui.painter().line_segment(
+            [area.left_bottom(), area.right_bottom()],
+            egui::Stroke::new(1.8_f32, color),
+        );
         if !observed.unit.is_empty() && observed.unit != field.unit {
             ui.label(text(
                 "Валюта отличается. Сравнение остановлено.",
@@ -815,6 +846,29 @@ mod tests {
             attempted: true,
             ..Review::default()
         }
+    }
+
+    #[test]
+    fn receipt_voice_preserves_uncertainty_and_never_reads_document_text() {
+        use spoken::Cue;
+        let mut r = fixture();
+        assert!(r.cue().is_none());
+        r.enter();
+        r.result = Some(amount(-70050, "₽"));
+        assert_eq!(r.cue(), Some(Cue::Amount));
+        r.result = Some(amount(-70051, "₽"));
+        assert_eq!(r.cue(), Some(Cue::Disagree));
+        r.result = Some(amount(-70050, ""));
+        assert_eq!(r.cue(), Some(Cue::Currency));
+        r.result.as_mut().unwrap().located = true;
+        assert_eq!(r.cue(), Some(Cue::ReadAgain));
+        r.reset();
+        r.reason = "Снимок не выбран.".into();
+        assert!(r.cue().is_none());
+        r.reason = "Вижу две строки с подписью Итого.".into();
+        assert_eq!(r.cue(), Some(Cue::ReadAgain));
+        r.leave();
+        assert!(r.cue().is_none());
     }
 
     #[test]

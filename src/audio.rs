@@ -220,6 +220,16 @@ impl Sound {
         let s = self.clone();
         Arc::new(move |v| s.accept(v))
     }
+    /// Обычный выходной callback без звукового устройства, моно 24 кГц.
+    #[cfg(test)]
+    pub(crate) fn lab_player(&self) -> impl FnMut(&mut [i16]) -> usize + '_ {
+        let mut player = Player::open();
+        move |out| {
+            let before = self.pcm.span().first;
+            player.render(self, out, 1, 24_000, self.held(), |x| (x * 32768.) as i16);
+            self.pcm.span().first.saturating_sub(before) as usize
+        }
+    }
     pub fn set_input(&self, generation: u64) {
         self.generation.store(0, Release);
         self.captured.store(0, Release);
