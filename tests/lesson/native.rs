@@ -66,6 +66,10 @@ const FIXTURE: &str = "Participant.exe";
 const LABELS: [&str; 3] = ["Имя", "Город", "Подпись"];
 
 fn attach(folder: &Path, test: usize) -> (AutoClose, Target) {
+    let prior = folder.join(format!("judge-{test}.txt"));
+    if prior.exists() {
+        fs::remove_file(prior).unwrap();
+    }
     let mut child = AutoClose(
         Command::new(folder.join(FIXTURE).canonicalize().unwrap())
             .arg(test.to_string())
@@ -229,6 +233,28 @@ fn real_controls_with_swapped_focus_and_truncated_text() {
         ["Никита", "Омск"],
         ["Лидия", "Пенза"],
     ];
+    // Counterbalance startup effects. Same hardware/process, same six
+    // layouts and same approval gates. Each row starts a fresh child.
+    let mut pairs = Vec::new();
+    for mode in [0, 1, 2, 3, 3, 2, 1, 0] {
+        desktop::compare_property_calls(mode & 2 == 0);
+        let _client = if mode & 1 == 1 {
+            Some(desktop::keep_automation().unwrap())
+        } else {
+            None
+        };
+        for test in 0..3 {
+            let values = names[test];
+            let summary = exercise(folder, &mut brain, test, values);
+            pairs.push(json!({"client":mode&1==1, "batch":mode&2!=0, "case":summary}));
+        }
+        fs::write(
+            folder.join("paired.json"),
+            serde_json::to_string_pretty(&pairs).unwrap(),
+        )
+        .unwrap();
+    }
+    desktop::compare_property_calls(false);
     let _client = desktop::keep_automation().unwrap();
     let mut reports = vec![];
     for (test, values) in names.into_iter().enumerate() {

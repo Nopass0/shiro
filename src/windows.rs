@@ -175,6 +175,16 @@ thread_local! {
     static OBSERVER: std::cell::RefCell<Option<IUIAutomation>> = const { std::cell::RefCell::new(None) };
 }
 
+#[cfg(test)]
+thread_local! {
+    // Only varies the property transport. All validations stay enabled.
+    static SEPARATE_READS: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+#[cfg(test)]
+pub(crate) fn compare_property_calls(separate: bool) {
+    SEPARATE_READS.with(|v| v.set(separate));
+}
+
 pub(crate) struct Observer {
     _com: Apartment,
     _local: std::marker::PhantomData<std::rc::Rc<()>>,
@@ -781,6 +791,7 @@ fn click(s: &Snapshot, a: &Action, halt: &Halt) -> Result<(), String> {
         }
         let fresh = inspect(win.clone(), false, halt.clone())?;
         if fresh.protected
+            || (a.target_box.is_some() && !verified_field::target(&fresh, a))
             || !fresh.nodes.iter().any(|n| {
                 n.enabled
                     && !n.sensitive

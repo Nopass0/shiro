@@ -7,7 +7,7 @@ const AFTER: &str =
     "Точный результат в поле не подтверждён. Проверь его вручную, повторять ввод не буду.";
 
 // f64 JSON coordinates pass through Python unchanged, then round back to f32.
-fn target(s: &Snapshot, a: &Action) -> bool {
+pub(super) fn target(s: &Snapshot, a: &Action) -> bool {
     !s.protected
         && s.via == "UI Automation"
         && !a.label.is_empty()
@@ -70,6 +70,7 @@ struct Binding {
     automation: IUIAutomation,
     element: IUIAutomationElement,
     control: HWND,
+    request: IUIAutomationCacheRequest,
 }
 
 impl Binding {
@@ -77,11 +78,28 @@ impl Binding {
         let control = native_focus(w)?;
         unsafe {
             let automation = automation().ok()?;
+            let request = automation.CreateCacheRequest().ok()?;
+            // Only metadata is requested here. Never retrieve a Value before
+            // proving ownership, editability and password status independently.
+            for id in [
+                UIA_NativeWindowHandlePropertyId,
+                UIA_ProcessIdPropertyId,
+                UIA_ControlTypePropertyId,
+                UIA_HasKeyboardFocusPropertyId,
+                UIA_IsEnabledPropertyId,
+                UIA_IsOffscreenPropertyId,
+                UIA_IsPasswordPropertyId,
+                UIA_NamePropertyId,
+                UIA_BoundingRectanglePropertyId,
+            ] {
+                request.AddProperty(id).ok()?;
+            }
             let element = automation.GetFocusedElement().ok()?;
             Some(Self {
                 automation,
                 element,
                 control,
+                request,
             })
         }
     }
@@ -94,31 +112,54 @@ impl Binding {
             return None;
         }
         unsafe {
-            let e = self.automation.GetFocusedElement().ok()?;
+            #[cfg(test)]
+            let separate = SEPARATE_READS.with(|v| v.get());
+            #[cfg(not(test))]
+            let separate = false;
+            let e = if separate {
+                self.automation.GetFocusedElement().ok()?
+            } else {
+                self.automation
+                    .GetFocusedElementBuildCache(&self.request)
+                    .ok()?
+            };
+            macro_rules! property {
+                ($fresh:ident, $cached:ident) => {
+                    if separate {
+                        e.$fresh().ok()?
+                    } else {
+                        e.$cached().ok()?
+                    }
+                };
+            }
             if !self
                 .automation
                 .CompareElements(&self.element, &e)
                 .ok()?
                 .as_bool()
-                || e.CurrentNativeWindowHandle().ok()? != h
-                || e.CurrentProcessId().ok()? as u32 != w.pid
+                || (property!(CurrentNativeWindowHandle, CachedNativeWindowHandle)) != h
+                || (property!(CurrentProcessId, CachedProcessId)) as u32 != w.pid
                 || GetAncestor(h, GA_ROOT) != hwnd(w)
-                || e.CurrentControlType().ok()? != UIA_EditControlTypeId
-                || !e.CurrentHasKeyboardFocus().ok()?.as_bool()
-                || !e.CurrentIsEnabled().ok()?.as_bool()
-                || e.CurrentIsOffscreen().ok()?.as_bool()
-                || e.CurrentIsPassword().ok()?.as_bool()
-                || e.CurrentName().ok()?.to_string() != a.label
+                || (property!(CurrentControlType, CachedControlType)) != UIA_EditControlTypeId
+                || !(property!(CurrentHasKeyboardFocus, CachedHasKeyboardFocus)).as_bool()
+                || !(property!(CurrentIsEnabled, CachedIsEnabled)).as_bool()
+                || (property!(CurrentIsOffscreen, CachedIsOffscreen)).as_bool()
+                || (property!(CurrentIsPassword, CachedIsPassword)).as_bool()
+                || (property!(CurrentName, CachedName)).to_string() != a.label
             {
                 return None;
             }
-            let r = e.CurrentBoundingRectangle().ok()?;
+            let r = property!(CurrentBoundingRectangle, CachedBoundingRectangle);
             if normalized(w, [r.left, r.top, r.right, r.bottom])? != a.target_box? {
                 return None;
             }
             let pattern: IUIAutomationValuePattern =
                 e.GetCurrentPatternAs(UIA_ValuePatternId).ok()?;
-            if pattern.CurrentIsReadOnly().ok()?.as_bool() {
+            if pattern.CurrentIsReadOnly().ok()?.as_bool()
+                || native_focus(w)? != h
+                || password(h)
+                || e.CurrentIsPassword().ok()?.as_bool()
+            {
                 return None;
             }
             pattern.CurrentValue().ok()
