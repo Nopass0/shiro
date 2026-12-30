@@ -142,3 +142,32 @@ def test_jvm_cannot_see_skipped_frames(tmp_path):
         if key != "ns":
             assert np.array_equal(a[key][:, 2], b[key][:, 2])
     assert not np.array_equal(a["input"][:, 0], b["input"][:, 0])
+
+
+def test_control_result_and_failed_five_hertz_gate_are_preserved():
+    import hashlib
+
+    from bench.motion_cadence import FINAL
+
+    data = json.loads(FINAL.read_bytes())
+    assert (
+        data["protocol_sha256"]
+        == hashlib.sha256(LOCK.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    )
+    assert data["ticks"] == 25440 and data["windows"] == 159
+    assert not data["guarded_pass"]
+    assert all(ep["maximum_head_error"] < 1e-5 for ep in data["episodes"].values())
+    rates = data["rates"]
+    assert rates["10"]["guarded_pass"] and rates["mixed"]["guarded_pass"]
+    assert not rates["5"]["guarded_pass"]
+    assert rates["5"]["metrics"]["guarded"]["idle"] == [1318, 13551]
+    assert rates["5"]["metrics"]["repeat"]["idle"] == [1163, 13551]
+    for block in rates.values():
+        methods = block["metrics"]
+        assert (
+            methods["guarded"]["triple"]
+            == methods["neutral"]["triple"]
+            == methods["straight"]["triple"]
+        )
+        assert all(row["ticks"] == 25440 for row in methods.values())
+        assert all(row["triple"][3] == 255 for row in methods.values())
