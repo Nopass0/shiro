@@ -322,7 +322,7 @@ impl Sheet {
                 return;
             }
             if let Some(report)=self.saved.as_mut(){
-                draft=report.ui(ui,&mut self.status,self.training_only,&mut document);
+                draft=report.ui(ui,&mut self.status,self.training_only,&mut document,&mut self.spoken);
                 self.editor_ctx=(report.preview || report.statement.visible()).then(||ctx.clone());
                 return;
             }

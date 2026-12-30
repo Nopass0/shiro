@@ -72,6 +72,7 @@ class Reading:
     unit: str = ""
     label: tuple[int, int, int, int] | None = None
     number: tuple[int, int, int, int] | None = None
+    key: tuple[int, int, int, int] | None = None
 
 
 def components(gray, *, grid=False):
@@ -384,6 +385,12 @@ class Reader:
     def panel(self):
         return WindowPanel(self.root)
 
+    @cached_property
+    def grid(self):
+        from .receipt_grid import Intersections
+
+        return Intersections(self.root / "receipt_grid.npz")
+
     def paddle(self):
         if self.extra is None:
             self.extra = OCR(self.base, threads=1)
@@ -496,11 +503,11 @@ class Reader:
             return Reading("number")
         return Reading("read", *answer, label, box)
 
-    def scan(self, frame, query, *, photo=False):
-        result, screen, _ = self.observation(frame, query, photo=photo)
+    def scan(self, frame, query, *, photo=False, code=None):
+        result, screen, _ = self.observation(frame, query, photo=photo, code=code)
         return result, screen
 
-    def observation(self, frame, query, *, photo=False):
+    def observation(self, frame, query, *, photo=False, code=None):
         scratch = within(frame)
         inv = None
         if photo:
@@ -508,7 +515,14 @@ class Reader:
             if q is None:
                 return Reading("geometry"), scratch, None
             scratch, inv = rectify(scratch, q, 1440)
-        result = self.analyse(scratch, query)
+        if code is None:
+            result = self.analyse(scratch, query)
+        else:
+            from .receipt_grid import locate
+
+            result = locate(
+                self, cv2.cvtColor(scratch, cv2.COLOR_BGR2GRAY), query, code
+            )
         box = None
         if result.number:
             scale = list(scratch.shape[1::-1]) * 2

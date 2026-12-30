@@ -77,6 +77,7 @@ pub(super) struct Review {
     fields: Vec<ColumnRef>,
     selected: usize,
     label: String,
+    code: String,
     mode: Mode,
     visible: bool,
     camera: bool,
@@ -192,9 +193,20 @@ impl Review {
             self.label.trim()
         }
     }
+    fn row_code(&self) -> Option<&str> {
+        (!self.mode.cashier() && !self.code.is_empty()).then_some(self.code.as_str())
+    }
+    fn selection(&self) -> String {
+        match self.row_code() {
+            None => self.query().to_owned(),
+            Some(code) => format!("{}#{code}", self.query()),
+        }
+    }
     fn ready(&self) -> bool {
         let query = self.query();
-        (2..=48).contains(&query.chars().count())
+        self.row_code()
+            .is_none_or(|s| (4..=9).contains(&s.len()) && s.bytes().all(|b| b.is_ascii_digit()))
+            && (2..=48).contains(&query.chars().count())
             && query.split([' ', '-']).all(|s| {
                 !s.is_empty()
                     && s.chars()
@@ -209,6 +221,14 @@ impl Review {
         self.result = None;
         self.checked_by_user = false;
         self.reason.clear();
+    }
+    fn edited(&mut self, feedback: &mut spoken::Spoken) {
+        // Номер меняется во время реплики. Даже подтверждённая пользователем
+        // старая строка больше не подтверждает новую.
+        if self.attempted {
+            feedback.invalidate();
+        }
+        self.reset();
     }
     fn exact(&self) -> bool {
         self.result.as_ref().is_some_and(|r| {
@@ -363,6 +383,9 @@ fn parse(raw: &[u8], source: &str, mode: Mode, query: &str) -> Result<ResultView
             "absent" => "Не нашла подпись. Проверь формулировку или выбери снимок крупнее.",
             "label" => "Не получилось уверенно прочитать подпись. Попробуй другой кадр.",
             "duplicate" => "Вижу несколько похожих подписей. Оставь в кадре одну нужную строку.",
+            "key" => "Не нашла этот номер целиком. Проверь цифры, включая нули в начале.",
+            "key_twice" => "Номер встречается несколько раз. Оставь в кадре одну таблицу.",
+            "layout" => "Не вижу однозначного пересечения. Покажи заголовок и три полные строки.",
             "several_numbers" => "Справа от подписи нужна одна сумма. Приблизь нужную строку.",
             "conflict" => "В чеке повторяется другая сумма. Проверь итог вручную.",
             "number" => "Не уверена в цифрах или знаке. Нужны две цифры после запятой или точки.",
@@ -376,6 +399,9 @@ fn parse(raw: &[u8], source: &str, mode: Mode, query: &str) -> Result<ResultView
         .filter(|v| v.unsigned_abs() <= 999_999_999_999_999)
         .ok_or(BAD_READ)?;
     if !matches!(reply.unit.as_str(), "" | "₽" | "$" | "€") {
+        return Err(BAD_READ.into());
+    }
+    if query.contains('#') && (mode.cashier() || reply.unit.is_empty()) {
         return Err(BAD_READ.into());
     }
     if mode.cashier() && (!reply.unit.is_empty() || !(0..=99_999_999_999).contains(&observed)) {
@@ -402,6 +428,9 @@ fn capture(
 ) -> Result<ResultView, String> {
     stop.check()?;
     global.check()?;
+    if !r.ready() {
+        return Err(BAD_READ.into());
+    }
     let mut attached = None;
     let frame = match action {
         Action::File => {
@@ -428,14 +457,16 @@ fn capture(
     stop.check()?;
     global.check()?;
     let source = digest(&frame);
-    let query = r.query();
-    let data = serde_json::to_vec(
-        &json!({"image":STANDARD.encode(&frame),"mode":r.mode.code(),"query":query}),
-    )
-    .map_err(|_| BAD_IMAGE)?;
+    let mut packet =
+        json!({"image":STANDARD.encode(&frame),"mode":r.mode.code(),"query":r.query()});
+    if let Some(code) = r.row_code() {
+        packet["code"] = json!(code);
+    }
     drop(frame);
+    let data = serde_json::to_vec(&packet).map_err(|_| BAD_IMAGE)?;
+    drop(packet);
     let output = compute(Engine::Receipt, root, data, stop, global).map_err(|_| BAD_READ)?;
-    let mut result = parse(&output, &source, r.mode, query)?;
+    let mut result = parse(&output, &source, r.mode, &r.selection())?;
     result.window = attached;
     Ok(result)
 }
@@ -534,6 +565,8 @@ impl Review {
                 14.,
                 AMBER,
             ));
+        } else if !self.code.is_empty() {
+            ui.label(text("Номер  ·  Столбец  ·  Значение на снимке", 13., MUTE));
         } else {
             ui.label(text("Фрагменты одного кадра на момент проверки", 13., MUTE));
         }
@@ -617,7 +650,11 @@ impl Review {
     }
 }
 
-pub(super) fn panel(report: &mut Report, ui: &mut Ui) -> Option<Step> {
+pub(super) fn panel(
+    report: &mut Report,
+    ui: &mut Ui,
+    feedback: &mut spoken::Spoken,
+) -> Option<Step> {
     let r = &mut report.statement.receipt;
     let mut request = None;
     let mut close = false;
@@ -681,25 +718,55 @@ pub(super) fn panel(report: &mut Report, ui: &mut Ui) -> Option<Step> {
                 ui.label(text("Покажи все четыре угла монитора 16:9.", 13., MUTE));
             }
             ui.horizontal_wrapped(|ui| {
-                ui.label(text("Подпись слева", 14., INK));
+                ui.label(text(
+                    if r.code.is_empty() {
+                        "Подпись слева"
+                    } else {
+                        "Столбец"
+                    },
+                    14.,
+                    INK,
+                ));
                 changed = ui
                     .add(
                         egui::TextEdit::singleline(&mut r.label)
                             .id(egui::Id::new("external-amount-title"))
-                            .desired_width(185.)
-                            .char_limit(48)
+                            .desired_width(155.)
+                            .char_limit(49)
                             .hint_text("Итого к оплате"),
                     )
                     .changed();
+                ui.label(text("№ строки", 14., INK));
+                changed |= ui
+                    .add(
+                        egui::TextEdit::singleline(&mut r.code)
+                            .id(egui::Id::new("external-amount-code"))
+                            .char_limit(10)
+                            .desired_width(120.)
+                            .hint_text("необязательно"),
+                    )
+                    .on_hover_text(
+                        "Код из таблицы, например 01425. Введи заголовок столбца в соседнем поле.",
+                    )
+                    .changed();
             });
+            if !r.code.is_empty() && r.ready() {
+                ui.label(text(
+                    "Покажи заголовок и хотя бы три полные строки. Рядом с суммой нужна валюта.",
+                    13.,
+                    MUTE,
+                ));
+            }
         }
         if changed || old != (r.selected, r.mode) {
-            r.reset();
+            r.edited(feedback);
         }
         if !r.ready() {
             ui.label(text(
                 if r.mode.cashier() {
                     "Для чека нужен показатель в рублях."
+                } else if !r.code.is_empty() {
+                    "Нужны название столбца словами и номер из 4–9 цифр без пробелов."
                 } else {
                     "Введи подпись словами, без суммы и двоеточия."
                 },
@@ -772,7 +839,7 @@ pub(super) fn panel(report: &mut Report, ui: &mut Ui) -> Option<Step> {
                         }
                     });
                 if r.device != previous {
-                    r.reset();
+                    r.edited(feedback);
                 }
                 if let Some(id) = r.device {
                     if ui
@@ -921,6 +988,58 @@ mod tests {
     }
 
     #[test]
+    fn changed_number_rejects_old_reading_and_clears_manual_and_spoken_acceptance() {
+        let mut r = fixture();
+        r.code = "0418".into();
+        r.enter();
+        r.result = Some(amount(-70050, "₽"));
+        assert!(r.exact() && !r.blocked());
+        r.checked_by_user = true;
+        let mut feedback = spoken::Spoken::default();
+        feedback.next = r.cue();
+        assert_eq!(feedback.next, Some(spoken::Cue::Amount));
+        r.code = "0419".into();
+        r.edited(&mut feedback);
+        assert!(!r.checked_by_user && r.blocked() && r.result.is_none());
+        assert!(feedback.next.is_none());
+        r.code = "0418".into();
+        r.edited(&mut feedback);
+        assert!(r.blocked());
+    }
+
+    #[test]
+    fn key_is_exact_and_bound_to_column_and_source_kind() {
+        let mut r = fixture();
+        assert_eq!(r.selection(), "Итого к оплате");
+        for code in [
+            "12",
+            "750.50",
+            "08 45",
+            "ABC012",
+            "0111111111",
+            "12\n3",
+            "５６７８",
+            " 1026",
+        ] {
+            r.code = code.into();
+            assert!(!r.ready());
+        }
+        r.code = "000184".into();
+        assert!(r.ready());
+        assert_eq!(r.selection(), "Итого к оплате#000184");
+        r.mode = Mode::Monitor;
+        assert_eq!(r.row_code(), Some("000184"));
+        r.mode = Mode::Fiscal;
+        assert!(r.ready() && r.row_code().is_none());
+        assert_eq!(r.selection(), PAPER);
+        r.mode = Mode::Paper;
+        assert_eq!(r.selection(), PAPER);
+        r.mode = Mode::Document;
+        r.label = "Сумма#0815".into();
+        assert!(!r.ready());
+    }
+
+    #[test]
     fn receipt_reply_is_bound_to_image_label_and_mode() {
         let png = encode(image::RgbImage::from_pixel(320, 76, image::Rgb([255; 3]))).unwrap();
         let query = "Итого";
@@ -939,6 +1058,15 @@ mod tests {
         assert!(check(&reply, "stale", Mode::Document, query).is_err());
         assert!(check(&reply, &source, Mode::Monitor, query).is_err());
         assert!(check(&reply, &source, Mode::Document, "Итог").is_err());
+        let mut row = reply.clone();
+        let key = "Сумма#003291";
+        row["query"] = json!(digest(key.as_bytes()));
+        assert!(check(&row, &source, Mode::Document, key).is_ok());
+        for stale in ["Сумма#3291", "Сумма#003292", "Сумма", "Итого#003291"] {
+            assert!(check(&row, &source, Mode::Document, stale).is_err());
+        }
+        row["unit"] = json!("");
+        assert!(check(&row, &source, Mode::Document, key).is_err());
         let mut paper = reply.clone();
         paper["mode"] = json!("receipt");
         paper["query"] = json!(digest(PAPER.as_bytes()));

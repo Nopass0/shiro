@@ -60,6 +60,11 @@ unsafe fn paint(h: HWND, dc: HDC) {
         return;
     }
     block(dc, rect, 0xfffbf4);
+    if env::var("SHIRO_OFFICE_GRID").as_deref() == Ok("1") {
+        let seed = GetWindowLongPtrW(h, GWLP_USERDATA) as usize;
+        paint_grid(dc, rect, seed);
+        return;
+    }
     let margin = 44;
     let band = |top, bottom| RECT {
         left: margin,
@@ -116,6 +121,47 @@ unsafe fn paint(h: HWND, dc: HDC) {
         19,
         false,
     );
+}
+
+unsafe fn paint_grid(dc: HDC, rect: RECT, seed: usize) {
+    let row = |top, bottom| RECT {
+        left: 25,
+        right: rect.right - 25,
+        top,
+        bottom,
+    };
+    print(dc, "Журнал выдачи", row(20, 78), false, 31, true);
+    print(dc, "Учебные данные", row(20, 78), true, 21, false);
+    block(dc, row(88, 140), 0xe3f3e1);
+    let mut cells = [
+        ["Заявка", "Итого", "Аванс", "Отдел"],
+        ["803291", "750,51 ₽", "750,50 ₽", "Первый"],
+        ["003297", "750,49 ₽", "70,50 ₽", "Второй"],
+        ["003291", "750,50 ₽", "750,51 ₽", "Первый"],
+        ["003921", "750,50 ₽", "750,50 ₽", "Запад"],
+        ["303291", "751,50 ₽", "750,50 ₽", "Восток"],
+        ["003299", "750,51 ₽", "720,51 ₽", "Второй"],
+        ["803298", "700,56 ₽", "710,52 ₽", "Первый"],
+    ];
+    cells[1..].rotate_left(seed % 7);
+    let mut columns = [0, 1, 2, 3];
+    columns.rotate_left(seed % 4);
+    let span = (rect.right - 46) / 4;
+    for (i, values) in cells.iter().enumerate() {
+        let y = 88 + i as i32 * 58;
+        for (j, &index) in columns.iter().enumerate() {
+            let x = 23 + span * j as i32;
+            let amount = index == 1 || index == 2;
+            let dest = RECT {
+                left: x + 17,
+                top: y,
+                right: x + span - 19,
+                bottom: y + 52,
+            };
+            print(dc, values[index], dest, amount, 25, false);
+        }
+        block(dc, row(y + 55, y + 56), 0xe1d4bd);
+    }
 }
 
 unsafe extern "system" fn procedure(h: HWND, id: u32, w: WPARAM, l: LPARAM) -> LRESULT {

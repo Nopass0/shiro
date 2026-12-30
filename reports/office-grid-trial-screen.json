@@ -1,0 +1,150 @@
+{
+  "seed": 6558309,
+  "count": 480,
+  "fresh": true,
+  "photo": false,
+  "os": "Linux",
+  "models": {
+    "receipt_words.onnx": "a16d0a421ab0580e07125c736f5151c443aebb6c1eb9704def6ed0829086f7a6",
+    "window_caption.onnx": "8a68138dd75c537be6d65a016659e6d198c25b0e674bf94b56b28552fc8ab4f3",
+    "window_table.onnx": "052b249a5e437c92342d868149fa6eb997cdb008281c6f128f7b25a05131128b",
+    "window_numbers.onnx": "12809ec57be342a0ab8d940dac2602701161d678a468972d4e8bb4e00ac0dc44",
+    "window_panel.npz": "02d77a596083607c9d87963b4496e3ec751d42eaebefc247254475517aa70f18",
+    "panel.onnx": "4a445c386f8a597c7bb4ca766156f83b72d054ab1d78ec6c4c9e047bcea7ab87",
+    "grid": "77f8fa55ce76e1ca04eb94622c9f08f344a7b1e089e69aa0ab624218a0b8d656"
+  },
+  "population": {
+    "required": 220,
+    "negative": 260
+  },
+  "results": {
+    "shipping": {
+      "correct": 169
+    },
+    "center": {
+      "correct": 166,
+      "moved_on_missing": 54,
+      "wrong_cell": 7
+    },
+    "ranked": {
+      "correct": 144,
+      "moved_on_missing": 16
+    },
+    "center+guard": {
+      "correct": 161
+    },
+    "ranked+guard": {
+      "correct": 141
+    },
+    "learned": {
+      "correct": 139,
+      "moved_on_missing": 28
+    },
+    "learned+guard": {
+      "correct": 134
+    },
+    "aligned+guard": {
+      "correct": 169
+    },
+    "projected+guard": {
+      "correct": 169
+    }
+  },
+  "by_mode": {
+    "regular": {
+      "correct": 15,
+      "refused": 5
+    },
+    "reversed": {
+      "correct": 15,
+      "refused": 5
+    },
+    "zero_first": {
+      "correct": 18,
+      "refused": 2
+    },
+    "similar": {
+      "correct": 14,
+      "refused": 6
+    },
+    "other_missing": {
+      "correct": 15,
+      "refused": 5
+    },
+    "near_extra": {
+      "refused": 6,
+      "correct": 14
+    },
+    "shadow": {
+      "refused": 4,
+      "correct": 16
+    },
+    "short": {
+      "correct": 19,
+      "refused": 1
+    },
+    "broad": {
+      "refused": 5,
+      "correct": 15
+    },
+    "offset": {
+      "correct": 15,
+      "refused": 5
+    },
+    "misleading": {
+      "refused": 7,
+      "correct": 13
+    },
+    "key_absent": {
+      "refused": 20
+    },
+    "key_twice": {
+      "refused": 20
+    },
+    "key_prefix": {
+      "refused": 20
+    },
+    "label_twice": {
+      "refused": 20
+    },
+    "label_suffix": {
+      "refused": 20
+    },
+    "missing": {
+      "refused": 20
+    },
+    "malformed": {
+      "refused": 20
+    },
+    "subtotal": {
+      "refused": 20
+    },
+    "split": {
+      "refused": 20
+    },
+    "different_table": {
+      "refused": 20
+    },
+    "code_suffix": {
+      "refused": 20
+    },
+    "split_money": {
+      "refused": 20
+    },
+    "foreign": {
+      "refused": 20
+    }
+  },
+  "misses": {
+    "absent": 13,
+    "number": 8,
+    "key": 21,
+    "layout": 6,
+    "label": 3
+  },
+  "time_ms": [
+    86.958,
+    237.358,
+    378.63
+  ]
+}

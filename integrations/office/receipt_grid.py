@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import itertools
 import math
+import re
 from dataclasses import dataclass
 
 import numpy as np
@@ -226,6 +227,28 @@ def ticket(code):
     return code.isascii() and code.isdecimal() and 4 <= len(code) <= 9
 
 
+def caption_matches(value, query):
+    """Не отбросить %, знак валюты или другую приписку к заголовку."""
+    from .receipt_scan import lexical
+
+    def terms(s):
+        return tuple(lexical(w) if w.isalpha() else w for w in re.split("([ -])", s))
+
+    return re.fullmatch(
+        "[А-Яа-яЁёA-Za-z]+(?:[ -][А-Яа-яЁёA-Za-z]+)*", value
+    ) is not None and terms(value) == terms(query)
+
+
+def isolated_key(gray, box, code, reader):
+    """Только для подтверждения точной строки, уже прочитанной тремя сетями."""
+    return all(
+        text == code and score >= 0.99
+        for model in (reader.caption, reader.table)
+        for h in (18, 24)
+        for text, score in model._read(gray, [box], lambda: False, height=h)
+    )
+
+
 def match_key(gray, box, code, reader, first):
     from .receipt_scan import shapes
 
@@ -242,7 +265,9 @@ def match_key(gray, box, code, reader, first):
         return False
     checks = reader.numbers.read(gray, [box], heights=(18, 20, 22, 24))[0]
     other = reader.table._read(gray, [box], lambda: False, height=22)[0]
-    if any(text != code and score > 0.69 for text, score in checks + [first, other]):
+    if not all(text == code and conf >= 0.88 for text, conf in (first, other)):
+        return False
+    if any(text != code and score > 0.69 for text, score in checks):
         return False
     agreed = sum(text == code and score >= 0.91 for text, score in checks)
     return (
@@ -250,7 +275,13 @@ def match_key(gray, box, code, reader, first):
         or (
             agreed >= 2
             and all(text == code for text, _ in checks)
-            and min(first[1], other[1]) >= 0.95
+            and (
+                min(first[1], other[1]) >= 0.95
+                or (
+                    max(first[1], other[1]) >= 0.99
+                    and isolated_key(gray, box, code, reader)
+                )
+            )
         )
         or (
             agreed >= 1
@@ -258,7 +289,7 @@ def match_key(gray, box, code, reader, first):
             and sum(score >= 0.81 for _, score in checks) >= 2
             and min(first[1], other[1]) >= 0.995
         )
-    ) and all(text == code and conf >= 0.88 for text, conf in (first, other))
+    )
 
 
 @dataclass(frozen=True)
@@ -274,6 +305,36 @@ class Proposal:
             and box is not None
             and confirm(self.rows, self.region, box, self.texts)
         )
+
+    def aligned(self):
+        # Опорные прямоугольники берём из других строк, без целевой.
+        # Прогнозируем сразу левый и правый края каждого столбца.
+        s = self.region
+        if s is None:
+            return None
+        aligned = []
+        for row in self.rows:
+            if s.key in row or s.header in row:
+                continue
+            if min(cy(a) for a in row) < cy(s.header):
+                continue
+            if not any(ticket(self.texts[a][0]) for a in row):
+                if min(cy(a) for a in row) > cy(s.key):
+                    break
+                return None
+            if len(row) == len(s.columns):
+                aligned.append(row)
+        if len(aligned) < 2:
+            return None
+        cols = []
+        for head, fields in zip(s.columns, zip(*aligned, strict=True), strict=True):
+            left = round(median(r[0] for r in fields))
+            right = round(median(r[2] for r in fields))
+            if cols and left <= cols[-1][2]:
+                return None
+            cols.append((left, head[1], right, head[3]))
+        i = s.columns.index(s.header)
+        return Site.make([*cols, *s.row], cols[i], s.key)
 
 
 def anchors(reader, gray, query, code):
@@ -299,6 +360,8 @@ def anchors(reader, gray, query, code):
     if len(labels) != 1:
         return denied("duplicate" if labels else "absent")
     header = labels[0]
+    if not caption_matches(texts[header][0], query):
+        return denied("label")
     if cy(header) >= cy(key):
         return denied("layout")
     # Даже когда первой сети кажется, что она прочла номер, дополнительная
@@ -322,7 +385,12 @@ def anchors(reader, gray, query, code):
     extra = reader.table._read(gray, others, lambda: False, height=22)
     for box, (caption, score) in zip(others, extra, strict=True):
         same = lexical(caption) == label
-        if box == header and not (same and score >= 0.88 and texts[box][1] >= 0.88):
+        if box == header and not (
+            same
+            and caption_matches(caption, query)
+            and score >= 0.88
+            and texts[box][1] >= 0.88
+        ):
             return denied("label")
         if box != header and same:
             return denied("duplicate")
@@ -383,3 +451,28 @@ def checked_amount(reader, gray, box):
         if parse(plain[0]) != (-n, "") or plain[1] < 0.89:
             return None
     return n, unit
+
+
+def locate(reader, gray, query, code):
+    from .receipt_scan import Reading
+
+    item = anchors(reader, gray, query, code)
+    if item.region is None:
+        return Reading(item.reason)
+    # Берём пересечение двух независимых решений. На неполной строке
+    # отказываемся также при конфликте модели исходного заголовка.
+    aligned = item.aligned()
+    if aligned is None:
+        return Reading("layout")
+    candidate = reader.grid.choose(aligned)
+    if (
+        candidate is None
+        or candidate != aligned.centered()
+        or not item.validated(candidate)
+        or reader.grid.choose(item.region) not in (candidate, None)
+    ):
+        return Reading("layout")
+    amount = checked_amount(reader, gray, candidate)
+    if amount is None:
+        return Reading("number")
+    return Reading("read", *amount, item.region.header, candidate, item.region.key)

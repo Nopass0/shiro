@@ -89,7 +89,8 @@ def preview(frame, result):
     """Только вырезки с числами и, если есть, подписью. Никаких кадров и QR."""
     parts = []
     height = 0
-    for l, t, r, b in ([result.label] if result.label else []) + [result.number]:
+    boxes = [a for a in (result.key, result.label, result.number) if a is not None]
+    for l, t, r, b in boxes:
         need(0 <= l < r <= frame.shape[1] and 0 <= t < b <= frame.shape[0])
         parts.append(frame[t:b, l:r])
         height = max(height, b - t)
@@ -109,23 +110,27 @@ def preview(frame, result):
         h, w = part.shape[:2]
         y = (image.shape[0] - h) // 2
         image[y : y + h, x : x + w] = part
-        if i or len(parts) == 1:
+        if i == len(parts) - 1:
             cv2.rectangle(
                 image, (x - 4, y - 4), (x + w + 3, y + h + 3), (202, 204, 75), 2
             )
-        x += w + 30
+        x += w + (16 if len(parts) == 3 else 30)
     done, data = cv2.imencode(".png", image)
     need(done and data.size <= 400_000)
     return base64.b64encode(data).decode("ascii")
 
 
-def verify(raw, mode, query, *, reader=None):
+def verify(raw, mode, query, *, reader=None, code=None):
     need(
         mode in MODES
         and isinstance(query, str)
         and 2 <= len(query) <= 48
         and LABEL.fullmatch(query)
     )
+    if code is not None:
+        from .receipt_grid import ticket
+
+        need(mode in ("image", "monitor") and isinstance(code, str) and ticket(code))
     frame = decode(raw)
     reader = reader or Reader()
     if mode == "receipt":
@@ -139,7 +144,18 @@ def verify(raw, mode, query, *, reader=None):
 
         result, image = inspect(reader, frame)
     else:
-        result, image = reader.scan(frame, query, photo=mode == "monitor")
+        result, image = reader.scan(frame, query, photo=mode == "monitor", code=code)
+    if code is not None:
+        need(
+            result.amount is None
+            or (
+                result.key
+                and result.label
+                and result.number
+                and result.unit in ("₽", "$", "€")
+            )
+        )
+        query += "#" + code
     need(
         result.amount is None
         or result.reason == "read"
@@ -166,9 +182,16 @@ def process(packet):
     try:
         need(16 < len(packet) <= LIMIT)
         op = json.loads(packet.decode("utf8"), object_pairs_hook=unique)
-        need(isinstance(op, dict) and op.keys() == {"image", "mode", "query"})
+        names = {"image", "mode", "query"}
+        need(
+            isinstance(op, dict)
+            and (
+                op.keys() == names
+                or (op.keys() == names | {"code"} and isinstance(op["code"], str))
+            )
+        )
         raw = base64.b64decode(op["image"], validate=True)
-        return verify(raw, op["mode"], op["query"])
+        return verify(raw, op["mode"], op["query"], code=op.get("code"))
     except (
         ValueError,
         TypeError,

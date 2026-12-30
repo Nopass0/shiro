@@ -466,9 +466,13 @@ fn display(
     run
 }
 
-pub(super) fn panel(report: &mut Report, ui: &mut Ui) -> Option<Step> {
+pub(super) fn panel(
+    report: &mut Report,
+    ui: &mut Ui,
+    feedback: &mut spoken::Spoken,
+) -> Option<Step> {
     if report.statement.receipt.visible() {
-        return receipt::panel(report, ui);
+        return receipt::panel(report, ui, feedback);
     }
     let mut request = None;
     let word = report.statement.ready.as_ref()?;

@@ -70,8 +70,12 @@ def key(label):
 
 
 class Vision:
-    def __init__(self):
-        self.reader = CaptionReader("models/window_caption.onnx")
+    def __init__(self, reader=None):
+        self.reader = (
+            reader
+            if reader is not None
+            else CaptionReader("models/window_caption.onnx")
+        )
 
     def scan(self, bgr, recheck=False):
         gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)

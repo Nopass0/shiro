@@ -1,0 +1,117 @@
+{
+  "seed": 4017587,
+  "browser": {
+    "browser": [
+      "Chrome/156.0.8078.79"
+    ],
+    "series": 24,
+    "outcomes": {
+      "complete": 9,
+      "blocked": 15
+    },
+    "observed": {
+      "open": 26,
+      "back": 9,
+      "export": 9
+    },
+    "stops": {
+      "persistent": 3,
+      "key_twice": 1,
+      "unknown_card": 2,
+      "layout": 1,
+      "key": 1,
+      "unsafe_button": 2,
+      "cancel": 1,
+      "number": 1,
+      "label": 2,
+      "changed_sheet": 1
+    },
+    "frames_replayed": 59,
+    "sha256": "fa7b1690b2634108fe5653bcb72094dd0b9034686e6b0b4eb5379ab2f0827af7",
+    "elapsed_ms": [
+      5327.029,
+      11209.053
+    ],
+    "vision_ms": [
+      269.547,
+      1300.886
+    ],
+    "capture_ms": [
+      233.345,
+      1244.693
+    ]
+  },
+  "files": {
+    "source": "db3989be08a9443658a3ffe5ad1b526492049be04fc32b92e30bb2064072b712",
+    "book": "3959320ba9ee09b7f61537e88d4e02f75fab5f0deec9b07b0b792bfa722c7978",
+    "letter": "2532a3fe19b764763321ded648219c9ef55bec93480b619363aea436f98f2521",
+    "summary": "805bdf7ec82d3ebc0fbb222bf64b7f45c54acf64895c43d856ab651f10b2a1e3",
+    "recipients": 0
+  },
+  "screen": {
+    "duplicate.png": null,
+    "changed.png": 75051,
+    "matched.png": 75050
+  },
+  "session": {
+    "screen": "egui CPU",
+    "ms": 18246,
+    "frames": 22,
+    "driver_clicks": 14,
+    "sha256": "603b0940947d283ebc9fe287e029267686127d11060a6a168e75ba374f9aaa6b",
+    "win32": false,
+    "sent": false
+  },
+  "voice": [
+    {
+      "stage": "book",
+      "first_packet_ms": 431.88,
+      "first_callback_ms": 434.12,
+      "samples": 23552,
+      "callback_late_max_ms": 40.57,
+      "extra_ms_upper": 48.67,
+      "empty_callbacks": 3,
+      "hash": "311923988f378d459604652ca5381fc49d0aab61e1c5f2264fdc293f0684fa19"
+    },
+    {
+      "stage": "duplicate",
+      "first_packet_ms": 281.33,
+      "first_callback_ms": 281.37,
+      "samples": 46336,
+      "callback_late_max_ms": 22.39,
+      "extra_ms_upper": 9.33,
+      "empty_callbacks": 0,
+      "hash": "689fe8686b63de240a379cb8f4b68f2aa19447c163020f9bd82abc58ce28985a"
+    },
+    {
+      "stage": "difference",
+      "first_packet_ms": 160.16,
+      "first_callback_ms": 160.2,
+      "samples": 24320,
+      "callback_late_max_ms": 3.28,
+      "extra_ms_upper": 6.67,
+      "empty_callbacks": 0,
+      "hash": "e7a4d05528579d25b1201fb155e1d143e52939209fe04c9e51f675be3b387595"
+    },
+    {
+      "stage": "matched",
+      "first_packet_ms": 201.14,
+      "first_callback_ms": 210.55,
+      "samples": 27904,
+      "callback_late_max_ms": 21.41,
+      "extra_ms_upper": 7.33,
+      "empty_callbacks": 0,
+      "hash": "4a99b277fff55bcf0f7592986fc6da0c22db04aaad98bf3b68a1120278159edf"
+    },
+    {
+      "stage": "saved",
+      "first_packet_ms": 418.77,
+      "first_callback_ms": 418.81,
+      "samples": 33024,
+      "callback_late_max_ms": 18.33,
+      "extra_ms_upper": 4.0,
+      "empty_callbacks": 0,
+      "hash": "51af02e1c706939f9158813f95ecfe3317db3019765bff32258f856199e6e374"
+    }
+  ]
+}

@@ -4,6 +4,8 @@ use super::*;
 
 #[path = "bundle.rs"]
 mod bundle;
+#[path = "receipt_grid.rs"]
+mod grid;
 #[cfg(windows)]
 #[path = "receipt_window.rs"]
 mod live;

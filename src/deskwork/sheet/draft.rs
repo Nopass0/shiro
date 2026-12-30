@@ -11,10 +11,10 @@ pub(super) fn editor_ids() -> [Id; 2] {
 pub(super) fn clear_editors(ctx: &Context) {
     // История Ctrl+Z у TextEdit привязана к виджету и без очистки
     // переживает замену строк в приложении.
-    for id in editor_ids()
-        .into_iter()
-        .chain([Id::new("external-amount-title")])
-    {
+    for id in editor_ids().into_iter().chain([
+        Id::new("external-amount-title"),
+        Id::new("external-amount-code"),
+    ]) {
         ctx.memory_mut(|m| m.surrender_focus(id));
         ctx.data_mut(|data| data.remove::<egui::text_edit::TextEditState>(id));
     }
@@ -164,9 +164,10 @@ impl Report {
         status: &mut String,
         training: bool,
         request: &mut Option<statement::Step>,
+        feedback: &mut spoken::Spoken,
     ) -> bool {
         if self.statement.visible() && !training {
-            *request = statement::panel(self, ui);
+            *request = statement::panel(self, ui, feedback);
             return false;
         }
         let mut create = false;

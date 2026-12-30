@@ -22,21 +22,43 @@ from .grid import NEGATIVE, POSITIVE, page
 
 def check(table, reader, policy):
     times = time.perf_counter_ns()
+    actual, _, pos = reader.observation(
+        table.pixels, table.label, code=table.key, photo=table.photo
+    )
+    elapsed = (time.perf_counter_ns() - times) * 1e-6
+    result = {}
+    detail = {"failure": actual.reason}
+    if actual.amount is not None:
+        result["shipping"] = (
+            "moved_on_missing"
+            if table.amount is None
+            else "wrong_cell"
+            if not localized(pos, table.box)
+            else "wrong_value"
+            if actual.amount != table.amount or actual.unit != table.unit
+            else "correct"
+        )
+        detail.update(
+            {"failure": None, "value": actual.amount, "unit": actual.unit, "box": pos}
+        )
     image = within(table.pixels)
     inv = None
     if table.photo:
         q = reader.panel.find(image)
         if q is None:
-            return {}, {"failure": "geometry"}, (time.perf_counter_ns() - times) * 1e-6
+            return result, detail, elapsed
         image, inv = rectify(image, q, 1440)
     g = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
     item = anchors(reader, g, table.label, table.key)
     site = item.region
     if not site:
-        return {}, {"failure": item.reason}, (time.perf_counter_ns() - times) * 1e-6
+        return result, detail, elapsed
     center = site.centered()
     ordered = site.ordered()
     learned = policy.choose(site)
+    aligned = item.aligned()
+    predicted = policy.choose(aligned) if aligned else None
+    projected = aligned.centered() if aligned else None
     picks = {
         "center": center,
         "ranked": ordered,
@@ -44,14 +66,8 @@ def check(table, reader, policy):
         "ranked+guard": ordered if item.validated(ordered) else None,
         "learned": learned,
         "learned+guard": learned if item.validated(learned) else None,
-    }
-    result = {}
-    detail = {
-        "failure": "policy"
-        if learned is None
-        else "layout"
-        if not item.validated(learned)
-        else "number"
+        "aligned+guard": predicted if item.validated(predicted) else None,
+        "projected+guard": projected if item.validated(projected) else None,
     }
     seen = {}
     for key, box in picks.items():
@@ -78,11 +94,7 @@ def check(table, reader, policy):
             if value != table.amount or unit != table.unit
             else "correct"
         )
-        if key == "learned+guard":
-            detail.update(
-                {"failure": None, "value": value, "unit": unit, "box": actual}
-            )
-    return result, detail, (time.perf_counter_ns() - times) * 1e-6
+    return result, detail, elapsed
 
 
 def series(seed, count, fresh=False, photo=False, *, debug=None):
@@ -103,7 +115,7 @@ def series(seed, count, fresh=False, photo=False, *, debug=None):
         times.append(elapsed)
         for k, v in outcomes.items():
             method.setdefault(k, Counter())[v] += 1
-        v = outcomes.get("learned+guard")
+        v = outcomes.get("shipping")
         by_mode.setdefault(mode, Counter())[v or "refused"] += 1
         if v and v != "correct":
             print("WRONG", seed + i, mode, v, detail, flush=True)
@@ -125,7 +137,7 @@ def series(seed, count, fresh=False, photo=False, *, debug=None):
                 }
             )
         if i % 100 == 99:
-            print(i + 1, method.get("learned+guard", {}), fail, flush=True)
+            print(i + 1, method.get("shipping", {}), fail, flush=True)
     if debug:
         Path(debug).write_text(json.dumps(details, ensure_ascii=False, default=float))
     return {
@@ -151,7 +163,17 @@ if __name__ == "__main__":
     p.add_argument("--fresh", action="store_true")
     p.add_argument("--photo", action="store_true")
     p.add_argument("--debug", type=Path)
+    p.add_argument("--require-safe", action="store_true")
     a = p.parse_args()
     data = series(a.seed, a.count, a.fresh, a.photo, debug=a.debug)
     a.output.write_text(json.dumps(data, indent=2) + "\n", encoding="utf8")
     print(data["results"], data["time_ms"], data["misses"])
+    if a.require_safe:
+        answer = data["results"].get("shipping", {})
+        if (
+            set(answer) != {"correct"}
+            or answer["correct"] * 5 < data["population"]["required"]
+        ):
+            raise SystemExit(
+                "Ошибочное значение, не та ячейка или слишком мало прочитано"
+            )

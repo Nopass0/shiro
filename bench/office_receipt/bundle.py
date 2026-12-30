@@ -215,12 +215,16 @@ PHRASES = {
 
 
 def speech(folder, route, identity, *, marker=MARK):
-    import numpy as np
-
     require(marker in (MARK, PREVIOUS_MARK), "Неизвестная версия набора")
     phrases = PHRASES
     if marker == PREVIOUS_MARK:
         phrases = {**PHRASES, "checked": "Суммы в отчёте совпали."}
+    return check_pcm(folder, route, identity, phrases)
+
+
+def check_pcm(folder, route, identity, phrases):
+    import numpy as np
+
     events = route["events"]
     (engine,) = [e["detail"] for e in events if e["kind"] == "voice"]
     require(
@@ -232,10 +236,10 @@ def speech(folder, route, identity, *, marker=MARK):
     cues = [e for e in events if e["kind"] == "spoken"]
     root = folder / "voice"
     require(
-        [e["detail"]["stage"] for e in cues] == list(PHRASES)
+        [e["detail"]["stage"] for e in cues] == list(phrases)
         and root.is_dir()
         and not root.is_symlink()
-        and {p.name for p in root.iterdir()} == {f"{s}.pcm" for s in PHRASES},
+        and {p.name for p in root.iterdir()} == {f"{s}.pcm" for s in phrases},
         "Неполный набор уведомлений",
     )
     result = []

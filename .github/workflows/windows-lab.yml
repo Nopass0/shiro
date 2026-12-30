@@ -347,6 +347,41 @@ jobs:
           path: staging/office-receipt/**
           if-no-files-found: warn
           retention-days: 5
+      - name: Select the register row and validate the card in private offline Edge windows
+        if: always() && !cancelled() && steps.bundle_setup.outcome == 'success'
+        id: grid
+        run: |
+          & .\.venv\Scripts\python.exe -B -m pytest -q tests/test_office_grid.py
+          if ($LASTEXITCODE -ne 0) { throw 'Row recognition regression' }
+          New-Item -Type Directory -Path staging/office-grid -ErrorAction Stop
+          & .\.venv\Scripts\python.exe -B -u -m bench.office_receipt.grid_browser staging/office-grid/browser --seed 9016703 --count 24 --visible --require-client
+          if ($LASTEXITCODE -ne 0) { throw 'No verified export from Edge' }
+          & .\.venv\Scripts\python.exe -B -m bench.office_receipt.grid_client staging/office-grid --prepare --seed 9016703
+      - name: Recalculate the actual CSV download, check the separate Win32 register and verify the unsent draft
+        if: always() && !cancelled() && steps.grid.outcome == 'success'
+        env:
+          SHIRO_OFFICE_RECEIPT: '1'
+          SHIRO_RECEIPT_SEED: '9016703'
+          SHIRO_OFFICE_SPEECH: '1'
+          SHIRO_OFFICE_GRID: '1'
+        run: |
+          cargo test --quiet --locked --bin shiro office_grid_runtime -- --ignored --nocapture --test-threads=1
+          if ($LASTEXITCODE -ne 0) { throw 'Unverified content or action' }
+          & .\.venv\Scripts\python.exe -B -u -m bench.office_receipt.grid_client staging/office-grid --verify --seed 9016703 --count 24
+      - name: Compare intersections on independently shuffled sheets and angled monitor renderings
+        if: always() && !cancelled() && steps.grid.outcome == 'success'
+        run: |
+          & .\.venv\Scripts\python.exe -B -u -m bench.office_receipt.grid_check staging/office-grid/screen.json --seed 5148173 --count 144 --fresh --require-safe
+          if ($LASTEXITCODE -ne 0) { throw 'Incorrect direct reference' }
+          & .\.venv\Scripts\python.exe -B -u -m bench.office_receipt.grid_check staging/office-grid/angled.json --seed 6017413 --count 96 --photo --fresh --require-safe
+      - name: Export synthetic register and client evidence only
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: office-grid
+          path: staging/office-grid/**
+          if-no-files-found: warn
+          retention-days: 5
   office_proof:
     if: inputs.suite == 'office_proof'
     name: Check saved report values in an isolated Edge window
