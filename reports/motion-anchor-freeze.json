@@ -1,0 +1,78 @@
+{
+  "train": "Only the original generated scene, 880 maps",
+  "fabric_sha256": "9b1600da9048d3ee207a88785adcffc54e9b89e5192553770120c0dab5fef0b6",
+  "lab_sha256": "03e1e17ca25a98d3017145595f209bff31f3b66eb0acbe1414cffd9eb6a7154b",
+  "dev": "c06/19002",
+  "studio": {
+    "seed": 6734200,
+    "maps": 84,
+    "shift": true,
+    "first_windows": 28,
+    "criteria": "motion_anchor_studio.criteria on all maps, including stopped runs"
+  },
+  "vpt": {
+    "revision": "692256058b478411a09adba112d8d2ada1dc6227",
+    "split_sha": "a5197a16f3c2b602d40e07a5fa82b9dd1c4a7d63d804028d14c77a16012c97d7",
+    "rows": [
+      {
+        "episode": "c06/53954",
+        "group": "c06",
+        "shard": 119,
+        "offset": 117720576,
+        "start": 117898752,
+        "bytes": 23069668,
+        "fold": "test"
+      },
+      {
+        "episode": "c06/43252",
+        "group": "c06",
+        "shard": 113,
+        "offset": 125585920,
+        "start": 125729280,
+        "bytes": 23614931,
+        "fold": "test"
+      },
+      {
+        "episode": "c09/05344",
+        "group": "c09",
+        "shard": 105,
+        "offset": 918687744,
+        "start": 919518720,
+        "bytes": 86387733,
+        "fold": "test"
+      },
+      {
+        "episode": "c07/05189",
+        "group": "c07",
+        "shard": 88,
+        "offset": 0,
+        "start": 824320,
+        "bytes": 92130409,
+        "fold": "test"
+      }
+    ],
+    "source": "https://huggingface.co/datasets/jxiong60/vpt-contractor",
+    "allocation": "Unseen episodes in the official test split. Shards also contain earlier test videos. No identities claimed.",
+    "warning": "Warp labels are exact simulated offsets. Natural motion uses only a filtered high-resolution proxy and separate human annotations. No live game control.",
+    "plan": "All complete 2 s starts for stateful coverage. Every 10 frames for paired predictions. Lags 1,4,8 ticks. Acceptance fixed at 0.94.",
+    "criteria": "video_checks after all four files. Report fails openly. Only the synthetic lab ever moves a camera."
+  },
+  "hashes": {
+    "bench/motion_anchor_report.py": "4e67bd355301bea90d1f1379318caba8505d1041547132cf0b9d9152e02ba24f",
+    "bench/motion_anchor_video.py": "445fa4b7d245efbc1ad2c0eadd6b0fe256ef647e4b7be4e05e0aa5db650dc12c",
+    "bench/motion_anchor_studio.py": "bf75712e7424e6f91f4812145ffd0fce93b858f61c46e507dafac210b5226c15",
+    "scripts/motion_anchor.py": "d8eb9a1c99e9f6e9e38ea8e9b52ec0366ceaec7189c74d5e317b60eece659614",
+    "integrations/motion/src/dev/shiro/motion/GamePixels.java": "2268d7a5ef1cdfa61a05ab77c468143bc131cd8367e3cecdbca77505d57dd5cb",
+    "models/motion/anchor.bin": "80f2790577fde22ad794148063abf6c88c767416c39093eec79607aad8c758da",
+    "reports/motion-anchor-fit.json": "857f96a4aa0c77fd4a52e566ed346126e2f7eb3a14335af4136afcce04362e9b",
+    "bench/AnchorPairs.java": "8e1b24546c4a87da445b59cd32821c9bc16da4bcc95dfca50f5cc6e06ab7f0e9",
+    "bench/AnchorDemo.java": "d66ee8247f22e69ca13d51d760f0f02e57b9db521600fd8af79eccad959d49c1",
+    "bench/AnchorSurvey.java": "6684ea950629f380a0f07b7ed0a53d8a1f0cb914d3999faff9fb38483e6f79b8",
+    "integrations/motion/anchor/Anchor.java": "da7c8355aeca18b4aeeca26e4cf86e1d113bbeeb7619ea6c3bc39ff522848895",
+    "integrations/motion/anchor/Studio.java": "6dc6e2709a0d177222fb15266c4abeb7d97a9bc135ec90922ed11870afe8d049",
+    "integrations/motion/anchor/Survey.java": "56a742e5c9ac18ffe799c77b33f8fb11f816865751fdf0c59fd847c5ce05a0e1",
+    "integrations/motion/anchor/Lab.java": "b4f4bdd972193892aca95df863765a42a373c5fdce2ebbcd4e6d4ad0585f8605",
+    "integrations/motion/anchor/Bookmark.java": "ba7e63584386c3f00abe81d4d816b0d2e7920b41722ab95f879cdfd7c23a90a3",
+    "integrations/motion/anchor/BookmarkMod.java": "ea67529203b911e0e79ce2361e415dbeb04cd7a1cc7a0ff320a115a04bf40f47"
+  }
+}

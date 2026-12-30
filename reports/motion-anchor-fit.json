@@ -1,0 +1,91 @@
+{
+  "training": [
+    1185000,
+    880,
+    40
+  ],
+  "validation": [
+    1475000,
+    180,
+    40
+  ],
+  "train": {
+    "optimizer": "ShiraStep",
+    "state_bytes": 1746,
+    "trace": [
+      [
+        1,
+        0.6573557
+      ],
+      [
+        100,
+        0.0711437
+      ],
+      [
+        500,
+        0.0602282
+      ],
+      [
+        1100,
+        0.0524742
+      ]
+    ],
+    "train_count": 35200,
+    "positive_count": 22817,
+    "steps": 1100,
+    "seed": 293449,
+    "batch": 256,
+    "parameters": 681,
+    "inference_bytes": 2984,
+    "sha256": "80f2790577fde22ad794148063abf6c88c767416c39093eec79607aad8c758da"
+  },
+  "dev": {
+    "count": 7200,
+    "reachable": 4668,
+    "all": {
+      "accepted": 7200,
+      "correct": 4658,
+      "precision": 0.6469444444444444,
+      "success": 0.9978577549271637,
+      "wrong": 2542,
+      "outside": 372,
+      "changed": 720,
+      "duplicate": 720,
+      "covered": 720
+    },
+    "distinctive": {
+      "accepted": 5697,
+      "correct": 4624,
+      "precision": 0.8116552571528874,
+      "success": 0.9905741216795202,
+      "wrong": 1073,
+      "outside": 128,
+      "changed": 424,
+      "duplicate": 0,
+      "covered": 512
+    },
+    "low_error": {
+      "accepted": 189,
+      "correct": 189,
+      "precision": 1.0,
+      "success": 0.04048843187660668,
+      "wrong": 0,
+      "outside": 0,
+      "changed": 0,
+      "duplicate": 0,
+      "covered": 0
+    },
+    "learned": {
+      "accepted": 4440,
+      "correct": 4440,
+      "precision": 1.0,
+      "success": 0.9511568123393316,
+      "wrong": 0,
+      "outside": 0,
+      "changed": 0,
+      "duplicate": 0,
+      "covered": 0
+    }
+  },
+  "description": "Synthetic pairs at 128x72. Correct if visible within 1.75 px. No real-world labels."
+}

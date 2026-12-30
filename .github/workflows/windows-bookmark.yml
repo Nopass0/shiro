@@ -1,0 +1,46 @@
+name: Shiro RGB bookmark on Windows
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A real closed loop in the original rendered lab. No game, profile, external
+# camera, keyboard emulation or desktop capture. Render just the lab panel.
+jobs:
+  studio:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Exercise the packaged lab and compare closed-loop camera traces
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $jdk = Join-Path $env:JAVA_HOME_21_X64 'bin'
+          if (-not (Test-Path (Join-Path $jdk 'java.exe'))) { throw 'JDK 21 required' }
+          $env:PATH = "$jdk;$env:PATH"
+          $env:SHIRO_ANCHOR_CPU = ((Get-CimInstance Win32_Processor | Select-Object -First 1).Name).Trim()
+          Get-CimInstance Win32_OperatingSystem | Format-List Caption,Version,OSArchitecture
+          Get-CimInstance Win32_Processor | Format-List Name,NumberOfLogicalProcessors
+          java -version
+          if ($LASTEXITCODE -ne 0) { throw 'Java 21 missing' }
+          python -B -m bench.motion_anchor_studio --windows --window --output studio.json
+          if ($LASTEXITCODE -ne 0) { throw 'RGB exercise failed' }
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: shiro-bookmark
+          path: |
+            studio.json
+            window.png
+          retention-days: 3
+          if-no-files-found: error
