@@ -22,6 +22,7 @@ def identity():
         p: hashlib.sha256((Path("models") / p).read_bytes()).hexdigest()
         for p in (
             "receipt_words.onnx",
+            "receipt_invoice.onnx",
             "window_caption.onnx",
             "window_table.onnx",
             "window_numbers.onnx",

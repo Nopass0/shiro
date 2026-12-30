@@ -661,6 +661,9 @@ def process(line):
 
 
 if __name__ == "__main__":
+    from integrations.office.envelope import local_only
+
+    sys.addaudithook(local_only)
     result = process(sys.stdin.buffer.readline(1_500_001))
     sys.stdout.buffer.write(
         (json.dumps(result, ensure_ascii=False, separators=(",", ":")) + "\n").encode(

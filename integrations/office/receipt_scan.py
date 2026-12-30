@@ -40,6 +40,9 @@ CURRENCIES = {
 SYMBOLS = re.compile(
     r"(.*?)(?:\s*(руб[.,]?|рублей|rub|usd|eur|[₽$€]))?$", re.IGNORECASE
 )
+ISO_AMOUNT = re.compile(
+    r"(.+?)[ \u00a0\u202f]+([a-z]{3})[.,]?", re.IGNORECASE | re.ASCII
+)
 LABEL_KEYS = {Word.parse(s).look: i for i, s in enumerate(LABELS) if i}
 MAX_SIDE = 1920
 MAX_COUNT = 176
@@ -53,6 +56,30 @@ def parse(raw):
     if value is None:
         return None
     return value, CURRENCIES.get((m[2] or "").casefold(), "")
+
+
+def spelled_amount(secondary):
+    """Три буквы отделены пробелом. Два чтения целой строки должны совпасть."""
+    matches = Counter()
+    seen = set()
+    for text, confidence in secondary:
+        if confidence < 0.61:
+            continue
+        m = ISO_AMOUNT.fullmatch(text)
+        if not m:
+            continue
+        value = cents(m[1])
+        unit = CURRENCIES.get(m[2].casefold())
+        if value is None or unit is None:
+            return None
+        seen.add((value, unit))
+        if confidence >= 0.86:
+            matches[value, unit] += 1
+    if len(seen) == 1:
+        found = next(iter(seen))
+        if matches[found] >= 2:
+            return found
+    return None
 
 
 def within(image):
@@ -209,6 +236,7 @@ def lexical(s):
 def colon(gray, box):
     """Оставить подпись без двух видимых точек, не укорачивая слово."""
     l, t, _r, b = box
+    cuts = []
     for segments in shapes(gray, box):
         if len(segments) < 4:
             continue
@@ -221,7 +249,9 @@ def colon(gray, box):
         right = max(s + width for s, _, width, _ in segments[:-2])
         cut = (right + min(a, c)) // 2
         if min(a, c) - right >= 2 and cut - l > 16:
-            return l, t, cut, b
+            cuts.append(cut)
+    if len(cuts) >= 2 and max(cuts) - min(cuts) <= 2:
+        return l, t, min(cuts), b
     return None
 
 
@@ -253,6 +283,67 @@ def shapes(gray, box):
                 for u, v, c, d in parts
             )
         ]
+
+
+def in_line(gray, box):
+    """Возможная граница внутри одной строки «подпись: значение».
+
+    Требуется одна пара точек, видимая минимум при двух бинаризациях.
+    Число целиком остаётся справа вместе со знаком, валютой и помехами.
+    """
+    left, top, right, bottom = box
+    height = bottom - top
+    if height < 13 or right - left < 4 * height:
+        return None
+    cuts = []
+    for parts in shapes(gray, box):
+        found = []
+        for i in range(2, len(parts) - 4):
+            a, y, w, h = parts[i]
+            b, z, v, g = parts[i + 1]
+            if (
+                abs(a - b) > 2
+                or abs(y - z) < 0.18 * height
+                or max(w, h, v, g) > 0.23 * height
+                or abs(h - g) > 1
+                or abs(v - w) > 1
+            ):
+                continue
+            if min(y, z) < top + 0.10 * height or max(y, z) < top + 0.48 * height:
+                continue
+            end = max(p + u for p, _, u, _ in parts[:i])
+            start = parts[i + 2][0]
+            if min(a, b) - end < 2 or start - max(a + w, b + v) < 3:
+                continue
+            if end - left < 0.82 * height or right - start < 1.35 * height:
+                continue
+            found.append(((min(a, b) + end) // 2, (max(a + w, b + v) + start) // 2))
+        if len(found) > 1:
+            return None
+        cuts.extend(found)
+    if len(cuts) < 2:
+        return None
+    l, r = zip(*cuts, strict=True)
+    if max(l) - min(l) > 2 or max(r) - min(r) > 2:
+        return None
+    return (left, top, min(l), bottom), (min(r), top, right, bottom)
+
+
+def divide(gray, boxes):
+    """Отдельные вырезки участвуют в общей проверке дубликатов."""
+    segments = []
+    attached = {}
+    for box in boxes:
+        cut = in_line(gray, box)
+        if not cut:
+            segments.append(box)
+            continue
+        title, value = cut
+        attached[title] = value
+        segments.extend((title, value))
+        if len(segments) > MAX_COUNT:
+            return [], {}
+    return (segments, attached) if len(segments) <= MAX_COUNT else ([], {})
 
 
 def contains_number(gray, box, cents_value):
@@ -344,6 +435,48 @@ def decide_title(scores, readings, query):
     return "maybe" if positives else "no"
 
 
+def repeated_ink(gray, title, boxes):
+    """Видимая копия подписи запрещает выбор, даже если OCR ошибся в букве.
+
+    Сравнение выполняется только между близкими по размеру вырезками.
+    Высокое сходство имеет право лишь отменить решение.
+    """
+
+    def ink(box):
+        l, t, r, b = box
+        raw = gray[t:b, l:r]
+        bg = int(np.median(np.r_[raw[0], raw[-1]]))
+        delta = cv2.absdiff(raw, bg)
+        if int(delta.max()) < 50:
+            return None
+        x, y, w, h = cv2.boundingRect(np.uint8(delta > delta.max() * 0.35))
+        if w < 11 or h < 5:
+            return None
+        return cv2.resize(
+            delta[y : y + h, x : x + w], (144, 28), interpolation=cv2.INTER_AREA
+        )
+
+    x, y, r, b = title
+    ref = ink(title)
+    if ref is None:
+        return False
+    canvas = cv2.copyMakeBorder(ref, 2, 2, 3, 3, cv2.BORDER_CONSTANT)
+    for other in boxes:
+        if other == title:
+            continue
+        l, t, end, d = other
+        if abs((end - l) - (r - x)) > max(4, 0.08 * (r - x)):
+            continue
+        if abs((d - t) - (b - y)) > max(3, 0.14 * (b - y)):
+            continue
+        image = ink(other)
+        if image is not None:
+            score = cv2.matchTemplate(canvas, image, cv2.TM_CCOEFF_NORMED)
+            if score.max() >= 0.91:
+                return True
+    return False
+
+
 class Reader:
     def __init__(
         self,
@@ -353,10 +486,12 @@ class Reader:
         words=None,
         learned=True,
         selective=True,
+        invoices=True,
     ):
         cv2.setNumThreads(1)
         self.labels = Words(words or root) if learned else None
         self.selective = selective
+        self.invoices = invoices
         self.root = Path(root)
         self.base = (
             base
@@ -380,6 +515,10 @@ class Reader:
     @cached_property
     def table(self):
         return CaptionReader(self.root / "window_table.onnx")
+
+    @cached_property
+    def invoice(self):
+        return CaptionReader(self.root / "receipt_invoice.onnx")
 
     @cached_property
     def panel(self):
@@ -426,6 +565,27 @@ class Reader:
         for i, other in zip(ids, second, strict=True):
             box = candidates[i]
             verdict = decide_title(scores[i], (first[i], other), query)
+            if (
+                verdict == "no"
+                and len(title) >= 4
+                and any(
+                    len(spelling := lexical(s)) in (len(title), len(title) + 1)
+                    and spelling.startswith(title)
+                    for s, p in (first[i], other)
+                    if p >= 0.7
+                )
+            ):
+                # В некоторых шрифтах двоеточие слипается в хвостовую
+                # букву. Только повторное полное чтение без пары точек
+                # может стать положительным, никогда один префикс.
+                trimmed = colon(gray, box)
+                if trimmed:
+                    again = (
+                        net._read(gray, [trimmed], lambda: False, height=h)[0]
+                        for net, h in ((self.caption, 22), (self.table, 19))
+                    )
+                    if all(p >= 0.90 and lexical(s) == title for s, p in again):
+                        verdict = "yes"
             if verdict == "yes":
                 found.append(box)
             elif verdict == "maybe":
@@ -472,10 +632,13 @@ class Reader:
             for t, p in secondary
             if p >= 0.86 and re.search("руб[.,]?$", t.lower()) and parse(t) is not None
         )
+        full = spelled_amount(secondary)
         if rubles:
-            full, count = rubles.most_common(1)[0]
-            if count < 2:
+            best, count = rubles.most_common(1)[0]
+            if count < 2 or (full and full != best):
                 return None
+            full = best
+        if full is not None:
             core = number_part(gray, box)
             if not core or not contains_number(gray, core, full[0]):
                 return None
@@ -488,20 +651,43 @@ class Reader:
                 return full
         return None
 
-    def analyse(self, screen, query):
-        gray = cv2.cvtColor(screen, cv2.COLOR_BGR2GRAY)
-        boxes = components(gray)
+    def first_read(self, gray, boxes, attached, query):
         label, reason = self.target(gray, boxes, query)
         if not label:
             return Reading(reason)
+        if repeated_ink(gray, label, boxes):
+            return Reading("duplicate")
         right = neighbors(label, boxes)
         if len(right) != 1:
             return Reading("several_numbers")
         box = right[0]
+        if label in attached:
+            if box != attached[label]:
+                return Reading("several_numbers")
+            pair = [
+                net._read(gray, [label], lambda: False, height=h)[0]
+                for net, h in ((self.caption, 22), (self.table, 23))
+            ]
+            if not all(p >= 0.88 and lexical(s) == lexical(query) for s, p in pair):
+                return Reading("label")
         answer = self.number(gray, box)
         if answer is None:
             return Reading("number")
         return Reading("read", *answer, label, box)
+
+    def analyse(self, screen, query, *, photo=False):
+        gray = cv2.cvtColor(screen, cv2.COLOR_BGR2GRAY)
+        boxes, attached = divide(gray, components(gray))
+        result = self.first_read(gray, boxes, attached, query)
+        if (
+            self.invoices
+            and not photo
+            and result.reason in ("absent", "label", "number")
+        ):
+            from .receipt_invoice import locate
+
+            return locate(self, None, gray, boxes, query, result)
+        return result
 
     def scan(self, frame, query, *, photo=False, code=None):
         result, screen, _ = self.observation(frame, query, photo=photo, code=code)
@@ -516,7 +702,7 @@ class Reader:
                 return Reading("geometry"), scratch, None
             scratch, inv = rectify(scratch, q, 1440)
         if code is None:
-            result = self.analyse(scratch, query)
+            result = self.analyse(scratch, query, photo=photo)
         else:
             from .receipt_grid import locate
 

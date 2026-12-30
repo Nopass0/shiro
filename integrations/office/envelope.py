@@ -5,6 +5,7 @@
 """
 
 import base64
+import os
 import re
 from urllib.parse import unquote_to_bytes
 
@@ -30,6 +31,33 @@ UNSUPPORTED = (
 class Unsupported(ValueError):
     def __init__(self):
         super().__init__(UNSUPPORTED)
+
+
+def local_only(event, args):
+    """Дополнительная проверка внутри одноразового процесса, читающего данные.
+
+    Ограничиваем Python-вызовы после импорта библиотек. Это не системная
+    песочница и не перехватчик вызовов нативного кода.
+    """
+    if event.startswith(
+        ("socket.", "smtplib.", "http.client.", "subprocess.")
+    ) or event in {
+        "os.startfile",
+        "os.system",
+        "os.exec",
+        "os.spawn",
+        "os.posix_spawn",
+        "os.rename",
+        "os.remove",
+        "os.truncate",
+        "os.mkdir",
+        "os.link",
+    }:
+        raise PermissionError("Допустим только локальный расчёт.")
+    if event == "open":
+        _, _, flags = args
+        if flags & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND):
+            raise PermissionError("Временные файлы не требуются.")
 
 
 def require(ok):
@@ -303,6 +331,7 @@ def training_report(data, headers, body, last):
 if __name__ == "__main__":
     import sys
 
+    sys.addaudithook(local_only)
     # Процесс использует только стандартную библиотеку. Буфер включает
     # последний перевод строки, добавленный клиентом в двоичный канал.
     try:

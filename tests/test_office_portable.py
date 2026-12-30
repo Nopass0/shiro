@@ -129,6 +129,9 @@ def test_model_pack_has_no_teacher_or_recordings(tmp_path):
     assert (tmp_path / "models/office_decide.npz").is_file()
     assert (tmp_path / "integrations/office/receipt_grid.py").is_file()
     assert (tmp_path / "models/receipt_grid.npz").is_file()
+    assert (tmp_path / "integrations/office/receipt_invoice.py").is_file()
+    assert (tmp_path / "models/receipt_invoice.onnx").stat().st_size < 820_000
+    assert not (tmp_path / "bench/office_receipt/train_invoice.py").exists()
     assert not (tmp_path / "bench/office_receipt/grid_client.py").exists()
     assert not (tmp_path / "bench/office_web/__init__.py").read_bytes()
     command = (tmp_path / "RunOffice.cmd").read_bytes()

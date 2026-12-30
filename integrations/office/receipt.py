@@ -1,7 +1,9 @@
 """Однократная проверка снимка. Вход не содержит пути, эталонной суммы или книги.
 
 Оба конца канала принадлежат процессам клиента. Результат успешного чтения
-включает только полосу с найденной строкой. Кадры и подписи не записываются.
+включает только полосу с найденной строкой. Для отдельного запроса по
+прикреплённому PNG допустимы до шести таких вырезок без передачи цифр
+текстом. Кадры и подписи не записываются.
 """
 
 from __future__ import annotations
@@ -182,6 +184,20 @@ def process(packet):
     try:
         need(16 < len(packet) <= LIMIT)
         op = json.loads(packet.decode("utf8"), object_pairs_hook=unique)
+        if (
+            isinstance(op, dict)
+            and op.keys() == {"image", "mode"}
+            and op["mode"] == "amount-rows"
+        ):
+            from .receipt_invoice import rows
+
+            raw = base64.b64decode(op["image"], validate=True)
+            need(48 <= len(raw) <= 1 << 20 and raw.startswith(b"\x89PNG\r\n\x1a\n"))
+            frame = decode(raw)
+            return {
+                "source": hashlib.sha256(raw).hexdigest(),
+                "rows": rows(Reader(), frame, LABEL, preview),
+            }
         names = {"image", "mode", "query"}
         need(
             isinstance(op, dict)
@@ -205,5 +221,8 @@ def process(packet):
 
 
 if __name__ == "__main__":
+    from integrations.office.envelope import local_only
+
+    sys.addaudithook(local_only)
     response = process(sys.stdin.buffer.read(LIMIT + 1))
     sys.stdout.buffer.write(json.dumps(response, separators=(",", ":")).encode("ascii"))

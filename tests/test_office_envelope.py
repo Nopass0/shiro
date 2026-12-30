@@ -435,3 +435,50 @@ def test_multiple_pictures_wrong_mime_and_external_name_are_rejected():
             picture(raw)
     with pytest.raises(Unsupported):
         picture(email(CSV.encode()).as_bytes())
+
+
+@pytest.mark.parametrize(
+    "event",
+    [
+        "socket.connect",
+        "socket.sendto",
+        "socket.getaddrinfo",
+        "socket.__new__",
+        "subprocess.Popen",
+        "http.client.send",
+        "smtplib.send",
+        "os.system",
+        "os.startfile",
+        "os.rename",
+        "os.mkdir",
+        "os.remove",
+    ],
+)
+def test_local_invoice_process_does_not_open_connections_or_apps(event):
+    from integrations.office.envelope import local_only
+
+    with pytest.raises(PermissionError):
+        local_only(event, ())
+
+
+def test_stdin_guard_blocks_even_an_unconnected_socket_and_scratch_output(tmp_path):
+    # Без сетевых запросов, внешних процессов и данных вне фикстуры.
+    stream = """
+import sys,socket
+from integrations.office.envelope import local_only
+sys.addaudithook(local_only)
+for fn in (socket.socket,lambda:open(sys.argv[1],'wb')):
+    try:
+        fn()
+    except PermissionError:
+        continue
+    raise AssertionError
+"""
+    dest = tmp_path / "temp"
+    result = subprocess.run(
+        [sys.executable, "-B", "-c", stream, str(dest)],
+        capture_output=True,
+        timeout=20,
+        check=True,
+    )
+    assert result.stdout == result.stderr == b"" and not dest.exists()
