@@ -157,6 +157,10 @@ def extract(
     raw = quote[hit.begin : hit.end]
     if not raw.strip() or len(raw) > 230 or any(c in raw for c in "\n\r"):
         return done(TINY_REFUSE, True)
+    if hit.path == "memo":
+        # A span from an unstructured note is an on-screen suggestion.
+        # Playback is available only after the explicit Listen button.
+        details["needs_review"] = True
     app.doc_used = time.monotonic()
     return done(raw, start=hit.begin, **details)
 

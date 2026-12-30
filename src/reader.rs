@@ -78,6 +78,7 @@ pub struct Reader {
     hands_free: bool,
     ask_aloud: bool,
     say_reply: bool,
+    review_literal: bool,
     file_scores: Option<String>,
     selected: Option<(String, bool)>,
     choices: Vec<String>,
@@ -232,6 +233,7 @@ impl Reader {
         self.disarm();
         self.query.clear();
         self.selected = None;
+        self.review_literal = false;
         self.found = None;
         self.explained = None;
         self.literal = None;
@@ -376,6 +378,13 @@ impl Reader {
         self.say_reply = true;
         true
     }
+    pub(crate) fn require_review(&mut self, on: bool) {
+        self.review_literal = on && self.literal.is_some();
+        if on {
+            self.drop_choices();
+            self.disarm();
+        }
+    }
     pub(crate) fn reply_once(&mut self) -> Option<String> {
         if !std::mem::take(&mut self.say_reply) || !self.hands_free || !self.open {
             return None;
@@ -393,6 +402,9 @@ impl Reader {
                 }
                 .to_string(),
             );
+        }
+        if self.review_literal {
+            return None;
         }
         let (n, a, b) = self.literal?;
         let text = self.found.as_ref()?.quotes.get(n)?.text.get(a..b)?;

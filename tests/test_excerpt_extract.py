@@ -121,3 +121,32 @@ def test_real_worker_file_mode_never_falls_back_to_general_chat(tmp_path):
         assert app.doc_reader is None
     finally:
         app.close()
+
+
+@pytest.mark.parametrize("spoken", [True, False])
+def test_notes_need_review_even_for_a_literal_result_with_speech_permission(spoken):
+    class Note:
+        def predict(self, q, c, cancel):
+            p = c.index("в зале")
+            return Finding(p, p + len("в зале"), "memo")
+
+    s = "Сбор команды в зале в конце коридора."
+    events = []
+    app = SimpleNamespace(
+        send=lambda name, **v: events.append((name, v)), doc_reader=Note()
+    )
+    excerpt.explain(
+        app,
+        {
+            "id": 75,
+            "query": "Где сбор команды?",
+            "excerpt": s,
+            "extract": True,
+            "from_mic": spoken,
+        },
+        lambda: False,
+    )
+    assert len(events) == 1
+    event, data = events[0]
+    assert event == "excerpt" and data["needs_review"]
+    assert data["text"] == "в зале" and data["start"] == s.index("в зале")

@@ -528,3 +528,30 @@ fn selecting_a_different_file_discards_the_queued_utterance() {
     assert!(r.query.is_empty() && r.found.is_none());
     assert!(r.reply_once().is_none());
 }
+
+#[test]
+fn uncertain_narrative_remains_visible_and_does_not_play() {
+    let ctx = egui::Context::default();
+    let halt = Halt::default();
+    let d = Fixture::new("Сбор перенесли в соседний зал после обеда.");
+    let mut r = Reader::default();
+    r.audio_fixture(d.0.clone(), &ctx, &halt);
+    r.hands_free = true;
+    r.search("Где сбор?", &ctx, &halt);
+    wait(&ctx, &mut r);
+    r.ask_aloud = true;
+    assert!(r.auto_check());
+    r.pending = Some((0, true));
+    r.receive_at(
+        "в соседний зал",
+        false,
+        Some("Сбор перенесли ".chars().count() as u64),
+    );
+    assert!(r.literal.is_some());
+    r.require_review(true);
+    assert!(r.review_literal && r.literal.is_some());
+    assert!(r.reply_once().is_none());
+    assert!(r.hands_free);
+    r.reset();
+    assert!(!r.review_literal);
+}

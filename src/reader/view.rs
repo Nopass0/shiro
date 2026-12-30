@@ -195,7 +195,11 @@ impl Reader {
                         if let Some((a,b))=literal.or(p.value.filter(|_|p.strong && show_hint)) {
                             let v=&p.text[a..b];
                             ui.horizontal_wrapped(|ui|{
-                                ui.label(text(if literal.is_some(){"Цитата · сверь с вопросом"}else{"Возможный ответ"},13.,MUTE));
+                                if literal.is_some() && self.review_literal{
+                                    ui.label(text("Возможная цитата · проверь по тексту",13.,AMBER));
+                                }else{
+                                    ui.label(text(if literal.is_some(){"Цитата · сверь с вопросом"}else{"Возможный ответ"},13.,MUTE));
+                                }
                                 ui.add(Label::new(title(v,17.,MINT)).wrap().selectable(true));
                                 if literal.is_some() && ui.small_button("Копировать ответ").clicked() {
                                     ui.ctx().copy_text(v.to_owned());
@@ -529,6 +533,7 @@ impl App {
                 if extract {
                     r.requested = Some(n);
                     r.literal = None;
+                    r.review_literal = false;
                     // An explicit check supersedes all preliminary value guesses.
                     if let Some(found) = &mut r.found {
                         for quote in &mut found.quotes {

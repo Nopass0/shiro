@@ -1265,6 +1265,9 @@ impl App {
                 if self.state.reader.active() && v["id"].as_u64() == Some(self.state.id) {
                     self.state.busy = false;
                     self.state.reader.receive_at(body, v["error"] == true, v["start"].as_u64());
+                    if v["needs_review"] == true {
+                        self.state.reader.require_review(true);
+                    }
                     self.state.reader.receive_name(v["selected"].as_str(), v["adjusted"] == true);
                     self.state.reader.offer_choices(v["choices"].as_array());
                     if let Some(answer) = self.state.reader.reply_once() {
