@@ -1,0 +1,62 @@
+{
+  "sha256": {
+    "integrations/chase/check.rs": "2ce9821265da86a89f1454fb2ce7cddf5889fff944152e7930ff751450388c7d",
+    "integrations/chase/runner.rs": "ed5c563fde5fe9c9cd0ae5fae180c84204989d999fb473b5d7bc0d76372c8ad3",
+    "integrations/chase/coach.rs": "fcf862b33a8e9a87932bcd768352f66b91111f1fe5f2ae1145347ea7c3de1c41",
+    "integrations/chase/optical_test.rs": "4f5cd9d6c7d7626a5a162814c493fac4e7170a2da97b096e4ea989f091a682fa",
+    "integrations/chase/src/scene.rs": "7432d07896c5c0dc3e5dcf353ff3c7e0253f82a9a597bac01e2269be16e5180c",
+    "integrations/chase/src/draw.rs": "438ab5401bca065c97edfbb143bd9aae22d9aece22aa77e9c97e4a67dc2233bc",
+    "integrations/chase/src/policy.rs": "ec832f2424577ebf3b97bea8582e03176911793eab1fe24711ac132fe2f521fd",
+    "integrations/chase/src/trial.rs": "176f9f70558a1ed0f0140380d6f335d34e2be165f2fbf2851f71e14a26e25a82",
+    "integrations/chase/src/calibrate.rs": "f3b16ad0b94afd6da101149111c57ef4f19e2a86e0f9981f6be75f3bce55f5b9",
+    "integrations/chase/src/sight.rs": "70e183911a04afa095b80c6bae300d58c0edd5c6187db63ebcacca0fd3ed348c",
+    "integrations/chase/src/tests.rs": "f92c15e51e0b2c95c63b0f1f8f9e2ae2f10d00200202db9d83d1d7e9750732fb",
+    "models/motion/chase_motor.bin": "83b5de24af4df61406d8664b99b7c4914a2e9f0e14e12f8dd513d0ba3830450d",
+    "models/motion/chase_watch.bin": "56ae7a2dfce9a28d8969c61cace6db3ac05a53f880f689cb58710ea745a231ab",
+    "models/motion/chase_sight.bin": "ed873f170a0cfd21e021e1d5bdeecd6d84a71652a92711aad6f01e64bb26257b",
+    "bench/motion_chase_report.py": "d94ffeaba3fa0ec0988fe48d7b9a1f2345c7748c6ca3a0a818577b526b335095",
+    "integrations/chase/tempo_check.rs": "51310ef654b92bbdffcfa381bbe167bb9b277948075e2d9b79638ea64e667933",
+    "integrations/chase/src/tempo.rs": "be18f768d11ea5f2d36f019aa298795c159ede7f020eee28a7f710797f6bb3ad",
+    "bench/motion_tempo_arena.py": "bc0bcb5a8c7692290b86d461cf9dbf00b33914b334694fcbc6087b2eb234a343",
+    "reports/motion-tempo-freeze.json": "ffaa08c8f933377b0377fed68be39135ed593e9dbc46c784538f1456b4ff1abe",
+    "reports/motion-tempo-held.json": "417a072051ff2f898589369db5087373cdb362c10a01f477dac3b11610b2563b",
+    "reports/motion-tempo-arena-dev.json": "691f95b06201504b6d27c7522ed5552b8550c61a8e19a6aa5e100ef641e43eef"
+  },
+  "criteria": [
+    "Previously evaluated demonstrations, new maps. Main user option is observed fraction of forward sprint, only after at least 20 W ticks in a 160-tick demonstration.",
+    "One distinct previously unused map per eligible demonstration with nonzero W in continuation. One replay per profile, same seed, rate and instructions.",
+    "Average absolute error between emitted sprint share and later human share, weighted by forward ticks in the recorded continuation, lower than off, last-state, crossed and training prior.",
+    "Paired 95% recording bootstrap for gains on this error vs off and last-state strictly positive. No claim of superiority to learned adjustment without its own interval.",
+    "At 20/10/mixed overall at least 95 percent of personalized attempts finish and at most 3 percentage points below unmodified completion.",
+    "No wrong marks, stale actions, stale targets or added sprint. A hidden goal must not be tagged. Black/paused input must stop within four steps.",
+    "5 Hz simulated with forced personalization for a separate stress estimate. For release disable personalization at 5 Hz to preserve the standard policy."
+  ],
+  "groups": [
+    "off",
+    "training_prior",
+    "last_state",
+    "crossed",
+    "network",
+    "fraction"
+  ],
+  "rates": [
+    "20",
+    "10",
+    "mixed"
+  ],
+  "first": 811301,
+  "force_low": [
+    822301,
+    48
+  ],
+  "guards": [
+    838701,
+    12
+  ],
+  "burst": 1.0,
+  "mixed_burst": 0.5,
+  "bootstrap": {
+    "draws": 4096,
+    "seed": 8871
+  }
+}

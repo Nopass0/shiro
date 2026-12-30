@@ -6,6 +6,13 @@
 #![allow(dead_code)]
 mod calibrate;
 mod draw;
+#[cfg(feature = "tempo")]
+#[path = "policy.rs"]
+mod driver;
+#[cfg(not(feature = "tempo"))]
+mod policy;
+#[cfg(feature = "tempo")]
+#[path = "tempo.rs"]
 mod policy;
 mod scene;
 mod sight;
