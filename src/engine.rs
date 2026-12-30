@@ -11,6 +11,17 @@ fn read_aloud_mode(reply: &Value) -> Option<&str> {
     None
 }
 
+fn spoken_guide<'a>(reply: &'a Value, visible: &'a str) -> &'a str {
+    if reply["route"] == "chat" && reply["source"] == "guide" {
+        if let Some(text) = reply["voice_text"].as_str() {
+            if !text.trim().is_empty() && text.chars().count() <= 350 {
+                return text;
+            }
+        }
+    }
+    visible
+}
+
 fn voice_expression(mood: &Value, breaths: bool) -> Value {
     // Only the listener may enable breath sounds. Keep the rest of the
     // expression intact and never let this setting leak into motor timing.
@@ -1326,7 +1337,7 @@ impl App {
                                 } else if v["voice_only"] == true {
                                     self.play(body, cue, true);
                                 } else {
-                                    self.play(body, cue, false);
+                                    self.play(spoken_guide(&v, body), cue, false);
                                 }
                             }
                         }
@@ -1454,6 +1465,24 @@ fn board_transition(
     Ok(result)
 }
 
+#[test]
+fn guide_only_reads_variants_for_verified_help() {
+    let mut reply = json!({"route":"chat", "source":"guide", "voice_text":"Поиск по дате"});
+    let text = "before:2025/01/01";
+    assert_eq!(spoken_guide(&reply, text), "Поиск по дате");
+    reply["route"] = json!("action");
+    assert_eq!(spoken_guide(&reply, text), text);
+    reply["route"] = json!("chat");
+    reply["source"] = json!("taught");
+    assert_eq!(spoken_guide(&reply, text), text);
+    reply["source"] = json!("guide");
+    for value in [json!(false), json!(" "), json!("э".repeat(351))] {
+        reply["voice_text"] = value;
+        assert_eq!(spoken_guide(&reply, text), text);
+    }
+}
+
+#[cfg(test)]
 #[test]
 fn explicit_read_aloud_is_one_turn_only() {
     for mode in ["angry", "elated"] {
