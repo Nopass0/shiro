@@ -1,0 +1,256 @@
+{
+  "parameters": 1442,
+  "bytes": 5772,
+  "sha256": "0362c3a84dbb01cc435840a7fcfb2c95deb8dd8d1f1379327e3816928925971d",
+  "first": 1814487,
+  "count": 1408,
+  "torch": "2.8.0+cpu",
+  "optimizer": "ShiraStep",
+  "seed": 780,
+  "updates": 240,
+  "loss_before_update": [
+    [
+      0,
+      1.793037
+    ],
+    [
+      24,
+      0.893481
+    ],
+    [
+      49,
+      0.590518
+    ],
+    [
+      99,
+      0.444741
+    ],
+    [
+      149,
+      0.400555
+    ],
+    [
+      239,
+      0.362961
+    ]
+  ],
+  "calibration_pct_rescued_harm_delayed": [
+    [
+      0,
+      209,
+      0,
+      579
+    ],
+    [
+      5,
+      201,
+      0,
+      268
+    ],
+    [
+      10,
+      195,
+      0,
+      236
+    ],
+    [
+      15,
+      191,
+      0,
+      220
+    ],
+    [
+      20,
+      185,
+      0,
+      207
+    ],
+    [
+      25,
+      178,
+      0,
+      195
+    ],
+    [
+      30,
+      178,
+      0,
+      192
+    ],
+    [
+      35,
+      173,
+      0,
+      185
+    ],
+    [
+      40,
+      171,
+      0,
+      180
+    ],
+    [
+      45,
+      168,
+      0,
+      176
+    ],
+    [
+      50,
+      160,
+      0,
+      167
+    ],
+    [
+      55,
+      157,
+      0,
+      164
+    ],
+    [
+      60,
+      153,
+      0,
+      159
+    ],
+    [
+      65,
+      148,
+      0,
+      154
+    ],
+    [
+      70,
+      141,
+      0,
+      146
+    ],
+    [
+      75,
+      137,
+      0,
+      141
+    ],
+    [
+      80,
+      122,
+      0,
+      125
+    ],
+    [
+      85,
+      106,
+      0,
+      109
+    ],
+    [
+      90,
+      92,
+      0,
+      95
+    ],
+    [
+      95,
+      66,
+      0,
+      68
+    ],
+    [
+      100,
+      0,
+      0,
+      0
+    ]
+  ],
+  "cutoff_pct": 5,
+  "splits": {
+    "train": {
+      "first": 1814487,
+      "count": 1024,
+      "covered_routes": 1022,
+      "mae_ticks": 0.59327,
+      "p90_ticks": 1.28508,
+      "within_one_tick": 2899,
+      "unmodified": {
+        "requests": 3440,
+        "delayed": 0,
+        "cleared": 2367,
+        "rescued": 0,
+        "harm": 0
+      },
+      "time_only": {
+        "requests": 3440,
+        "delayed": 3123,
+        "cleared": 3391,
+        "rescued": 1033,
+        "harm": 9
+      },
+      "calibrated": {
+        "requests": 3440,
+        "delayed": 1462,
+        "cleared": 3361,
+        "rescued": 1002,
+        "harm": 8
+      }
+    },
+    "calibration": {
+      "first": 1815511,
+      "count": 192,
+      "covered_routes": 192,
+      "mae_ticks": 0.63951,
+      "p90_ticks": 1.40078,
+      "within_one_tick": 531,
+      "unmodified": {
+        "requests": 650,
+        "delayed": 0,
+        "cleared": 435,
+        "rescued": 0,
+        "harm": 0
+      },
+      "time_only": {
+        "requests": 650,
+        "delayed": 579,
+        "cleared": 644,
+        "rescued": 209,
+        "harm": 0
+      },
+      "calibrated": {
+        "requests": 650,
+        "delayed": 268,
+        "cleared": 636,
+        "rescued": 201,
+        "harm": 0
+      }
+    },
+    "validation": {
+      "first": 1815703,
+      "count": 192,
+      "covered_routes": 192,
+      "mae_ticks": 0.62487,
+      "p90_ticks": 1.3662,
+      "within_one_tick": 526,
+      "unmodified": {
+        "requests": 639,
+        "delayed": 0,
+        "cleared": 450,
+        "rescued": 0,
+        "harm": 0
+      },
+      "time_only": {
+        "requests": 639,
+        "delayed": 573,
+        "cleared": 628,
+        "rescued": 180,
+        "harm": 2
+      },
+      "calibrated": {
+        "requests": 639,
+        "delayed": 265,
+        "cleared": 624,
+        "rescued": 176,
+        "harm": 2
+      }
+    }
+  },
+  "data_sha256": "216ac824466c89b291f922084a6224d74d539242583ac795a7a8164322780f9d"
+}
