@@ -1065,16 +1065,21 @@ impl App {
                     if self.state.busy || self.state.emitting || self.sound.queued() > 0 {
                         let race = self.isolated_run();
                         if self.page == Page::Chat
-                            && self.state.episode_mic
                             && self.state.target.is_none()
-                            && self.state.result["source"] == "episode"
+                            && ((self.state.episode_mic && self.state.result["source"] == "episode")
+                                || (self.state.result["source"] == "dialogue"
+                                    && self.state.result["route"] == "chat"
+                                    && !self.state.reader.active()
+                                    && !self.state.demo
+                                    && self.state.series.is_none()
+                                    && self.state.search.is_none()))
                             && self.state.result["status"] == "done"
                             && !self.state.busy
                             && !self.state.pending
                             && race == 0
                         {
                             // The reply is already committed. Let a new spoken turn
-                            // silence it before interpreting a possible correction.
+                            // silence it before interpreting a correction or follow-up.
                             // F9 and an explicit stop still cancel all context.
                             self.silence();
                         } else if self.state.reader.choosing() && !self.state.busy && !self.state.pending {

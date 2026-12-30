@@ -31,6 +31,9 @@ CASES = [
     "recalltime",
     "recallmove",
     "recallpet",
+    "voiceart",
+    "voicepitch",
+    "voicework",
 ]
 
 

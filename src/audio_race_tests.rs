@@ -372,7 +372,8 @@ fn conversation_live() {
             | "folderhelp"
     );
     let facts = matches!(case.as_str(), "recalltime" | "recallmove" | "recallpet");
-    assert!(guide || facts || matches!(case.as_str(), "caption" | "interrupt"));
+    let conversation = matches!(case.as_str(), "voiceart" | "voicepitch" | "voicework");
+    assert!(guide || facts || conversation || matches!(case.as_str(), "caption" | "interrupt"));
     let dest = std::env::var_os("SHIRO_CHAT_OUTPUT")
         .map(PathBuf::from)
         .unwrap_or_else(|| Path::new("runs/race-audio").join(&case));
@@ -381,7 +382,7 @@ fn conversation_live() {
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from("runs/race-audio"));
     let mut near = microphone(&mic, &case);
-    let followup = if case == "interrupt" || facts {
+    let followup = if case == "interrupt" || facts || conversation {
         let metadata: Value =
             serde_json::from_slice(&fs::read(mic.join(format!("{case}.json"))).unwrap()).unwrap();
         let time = metadata["items"][1]["t_ms"].as_u64().unwrap() as usize;
@@ -474,6 +475,8 @@ fn conversation_live() {
                 "status":st.result["status"],"source":st.result["source"],"evidence":st.result["evidence"],
                 "voice_text":st.result["voice_text"],"op":st.result["episode_op"],"from":st.result["episode_id"],
                 "detail":st.result["episode_detail"],"text":st.result["text"],"model_ms":st.result["ms"],
+                "topic":st.result["dialogue_topic"],"transition":st.result["dialogue_move"],
+                "plan":st.result["dialogue_tokens"],
                 "style":st.mood["style"],"rate":st.mood["rate"],"expression":st.mood["expression"]}));
         }
         assert_ne!(st.result["status"], "confirm");
@@ -546,6 +549,24 @@ fn conversation_live() {
             .unwrap()
             .iter()
             .any(|v| v[1] == true));
+    }
+    if conversation {
+        let (topic, transitions) = match case.as_str() {
+            "voiceart" => ("drawing", ["open", "easier", "other"]),
+            "voicepitch" => ("speech", ["open", "doubt", "why"]),
+            _ => ("work", ["open", "listen", "thanks"]),
+        };
+        assert_eq!(requests, 3);
+        assert_eq!(results.len(), 3);
+        for (entry, goal) in results.iter().zip(transitions) {
+            assert_eq!(entry["route"], "chat");
+            assert_eq!(entry["status"], "done");
+            assert_eq!(entry["source"], "dialogue");
+            assert_eq!(entry["topic"], topic);
+            assert_eq!(entry["transition"], goal);
+            assert_eq!(entry["plan"].as_array().unwrap().len(), 5);
+        }
+        assert!(callbacks["held"].as_array().unwrap().iter().any(|v| v[1] == true));
     }
     assert!(requests >= if case == "interrupt" { 2 } else { 1 });
     assert!(answered >= 1);

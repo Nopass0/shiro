@@ -14,6 +14,21 @@ from bench.race_speech import speaker, synth
 from bench.room import onset
 
 CHAT = {
+    "voiceart": [
+        (544, "Не могу придумать, что нарисовать."),
+        (5632, "А можно что-то проще?"),
+        (13312, "Предложи другой вариант."),
+    ],
+    "voicepitch": [
+        (544, "Я волнуюсь перед выступлением."),
+        (5632, "А если я всё забуду?"),
+        (14080, "Почему именно так?"),
+    ],
+    "voicework": [
+        (544, "Не могу заставить себя начать работу."),
+        (5632, "Давай без советов."),
+        (12288, "Спасибо, что выслушала."),
+    ],
     # A second question follows an interruption. Only the PCM enters the client.
     "recalltime": [
         (544, "Встреча с Анной в пять."),
@@ -83,7 +98,7 @@ def run(folder, models, online=False, name="denis", rate=1.0, chat=False):
     net = speaker(models, name, online)
     folder.mkdir(exist_ok=True, parents=True)
     for key, items in (CHAT if chat else CASES).items():
-        t_ms = 17664 if key.startswith("recall") else 14336 if key != "stop" else 9152
+        t_ms = 17664 if key.startswith(("recall", "voice")) else 14336 if key != "stop" else 9152
         mic = np.zeros(16 * t_ms, "<i2")
         marks = []
         for ms, text in items:

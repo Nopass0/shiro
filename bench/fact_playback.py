@@ -17,10 +17,13 @@ def summarize(folder: Path, source=None):
     result = json.loads(log.read_bytes())
     details = json.loads((source or folder / "input.json").read_bytes())
     case = result["case"]
-    assert (
-        case in ("recalltime", "recallmove", "recallpet")
-        and details["scenario"] == case
-    )
+    scenarios = {
+        "voiceart": ("drawing", ("open", "easier", "other")),
+        "voicepitch": ("speech", ("open", "doubt", "why")),
+        "voicework": ("work", ("open", "listen", "thanks")),
+    }
+    assert case in (*scenarios, "recalltime", "recallmove", "recallpet")
+    assert details["scenario"] == case
     with wave.open(str(session)) as w:
         assert (
             w.getsampwidth() == 2
@@ -80,6 +83,14 @@ def summarize(folder: Path, source=None):
                 else None,
             }
         )
+        if case in scenarios:
+            turns[-1].update(
+                topic=event.get("topic"),
+                move=event.get("transition"),
+                tokens=event.get("plan"),
+                style=event.get("style"),
+                delivery=(event.get("expression") or {}).get("delivery"),
+            )
     holds = [(t, m) for t, m in cb["held"] if start <= t < final]
     mute = next((t for t, m in holds if m), None)
     free = next((t for t, m in holds if not m and mute and t > mute), None)
@@ -91,9 +102,10 @@ def summarize(folder: Path, source=None):
         "recalltime": ("восемь", 2),
         "recallmove": ("шесть", 2),
         "recallpet": ("барсик", 1),
-    }[case]
+    }.get(case)
     correct = bool(
-        len(result["answers"]) == 3
+        target is not None
+        and len(result["answers"]) == 3
         and len(refs) == len(replies) == 3
         and all(
             x.get("source") == "episode"
@@ -106,6 +118,24 @@ def summarize(folder: Path, source=None):
         and target[0] in turns[-1]["response"].lower()
         and all(t["reply_start"] is not None for t in turns)
     )
+    if case in scenarios:
+        topic, moves = scenarios[case]
+        correct = (
+            len(result["answers"]) == 3
+            and len(refs) == len(replies) == 3
+            and all(
+                entry.get("source") == "dialogue"
+                and entry.get("route") == "chat"
+                and entry.get("status") == "done"
+                and entry.get("topic") == topic
+                and entry.get("transition") == move
+                and len(entry.get("plan") or []) == 5
+                and turn["reply_start"] is not None
+                for entry, turn, move in zip(
+                    result["answers"], turns, moves, strict=True
+                )
+            )
+        )
     process = folder / "processes.json"
     memory = {}
     if process.is_file():
