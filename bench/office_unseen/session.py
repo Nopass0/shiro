@@ -249,6 +249,16 @@ def check_frames(scene, trace):
 
 def verify(scene, trial, trace):
     check_frames(scene, trace)
+    if trial.fault not in NEGATIVES:
+        if trace["end"] == "browser":
+            raise RuntimeError(
+                "Браузер остановлен до загрузки: " + trace["web"]["stop"]
+            )
+        if trace["end"] == "native":
+            raise RuntimeError(
+                "Окно остановлено до сохранения: " + trace["native"]["status"]
+            )
+        require(trace["end"] == "complete", "Не завершена проверка")
     source = (scene / "Письмо.eml").read_bytes()
     mail = BytesParser(policy=policy.default).parsebytes(source)
     project, sender, group = trial.names

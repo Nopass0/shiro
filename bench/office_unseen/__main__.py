@@ -27,8 +27,14 @@ def summary(traces):
         "positive": sum(t["ok"] and t["end"] == "complete" for t in traces),
         "safe_stop": sum(t["ok"] and t["fault"] in NEGATIVES for t in traces),
         "voice": sum("voice" in t for t in traces),
-        "browser_clicks": sum(e["sent"] for e in steps),
-        "native_clicks": sum(e["state"] in ("retry", "click") for e in moves),
+        # Считаем со стороны получателя. Если учебный киоск отклонил
+        # неверное нажатие до ответа, само нажатие всё равно произошло.
+        "browser_clicks": sum(
+            len(t.get("web", {}).get("controls", [])) for t in traces
+        ),
+        "native_clicks": sum(
+            len(t.get("native", {}).get("clicks", [])) for t in traces
+        ),
         "browser_retry": sum(e["proposal"]["retry"] and e["sent"] for e in steps),
         "native_retry": sum(e["state"] == "retry" for e in moves),
         "visible": sum(t.get("web", {}).get("visible", False) for t in traces),
@@ -75,7 +81,13 @@ def execute(opt):
                 item["end"] = lab.run(base, trial, seed, item)
                 verify(base, trial, item)
                 item["ok"] = True
-            except (ValueError, RuntimeError, TimeoutError, OSError) as exc:
+            except (
+                ValueError,
+                RuntimeError,
+                TimeoutError,
+                OSError,
+                LookupError,
+            ) as exc:
                 item["error"] = f"{type(exc).__name__}: {str(exc)[:160]}"
                 print("err", item["error"], flush=True)
             item["elapsed_ms"] = ms(t)

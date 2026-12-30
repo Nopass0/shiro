@@ -3,11 +3,13 @@
 from dataclasses import replace
 from types import SimpleNamespace
 
+import numpy as np
 import pytest
 
+from bench.office_unseen.__main__ import summary
 from bench.office_unseen.actor import Actor, Item
 from bench.office_unseen.fixtures import BREAKS, PROJECTS, SENDERS, Kiosk
-from bench.office_unseen.native import Gate, labels, wants
+from bench.office_unseen.native import Gate, equivalent, initial, labels, wants
 from bench.office_unseen.products import (
     MAIL,
     put,
@@ -16,11 +18,63 @@ from bench.office_unseen.products import (
     write_outputs,
 )
 from bench.office_unseen.readings import vote
+from bench.office_unseen.session import verify
 from bench.office_unseen.tasks import SPEECH, TYPED
 from bench.office_unseen.transport import ORIGIN, Closed, Desk, FrameChanged, digest
 from integrations.office.counts import Item as Field
 from integrations.office.envelope import attachment
 from integrations.office.review import Step
+
+
+def test_count_even_if_receiver_refused_to_continue():
+    data = {
+        "ok": False,
+        "web": {"controls": [["sender", "Отклонить"]]},
+        "native": {"clicks": ["Заказы", None]},
+    }
+    result = summary([data])
+    assert result["browser_clicks"] == 1 and result["native_clicks"] == 2
+    assert result["positive"] == result["safe_stop"] == 0
+
+
+def test_no_download_is_recorded_as_a_failed_trial(tmp_path):
+    data = {"end": "browser", "web": {"stop": "missing"}}
+    with pytest.raises(RuntimeError, match="missing"):
+        verify(tmp_path, SPEECH[0], data)
+
+
+def test_settle_and_abort_if_change_persists(monkeypatch):
+    monkeypatch.setattr("bench.office_unseen.native.time.sleep", lambda *_: None)
+    before = np.array([0, 0])
+    after = np.array([0, 1])
+    status = {}
+    assert initial(before, lambda _: after, status) is after
+    assert status["initial_redraws"] == 1
+    it = iter(np.array([0, i]) for i in range(1, 6))
+    with pytest.raises(RuntimeError):
+        initial(before, lambda _: next(it), {})
+
+
+def test_no_resumption_after_changed_digit_or_mark_when_window_moves():
+    rows = [
+        Field(name, 5, True, False, 20, i * 30, 0.95)
+        for i, name in enumerate(("Запас", "Сумма", "Доход", "Налог", "Чеки", "Срок"))
+    ]
+    before = np.array([1])
+    after = np.array([2])
+    for delta, accepted in [
+        ({}, True),
+        ({"number": 6}, False),
+        ({"checked": True}, False),
+        ({"label": "Телефон"}, False),
+        ({"confidence": 0.7}, False),
+        ({"x": 36}, False),
+    ]:
+        new = [replace(rows[0], **delta), *rows[1:]]
+        detector = SimpleNamespace(
+            inspect=lambda p, _, new=new: rows if p is before else new
+        )
+        assert equivalent(SimpleNamespace(chars=detector), before, after) == accepted
 
 
 def propose(actor, label):

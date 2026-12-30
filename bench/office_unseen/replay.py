@@ -13,9 +13,9 @@ from shira.office_request import load, plan
 from shira.window_paper import WindowPaper, amount
 
 from .actor import Actor, Vision, key
-from .native import Form, Gate, labels
+from .native import Form, Gate, equivalent, labels
 from .products import request
-from .transport import require
+from .transport import digest, require
 
 
 def read(scene, filename):
@@ -86,7 +86,8 @@ class Replay:
         presses = []
         for i, record in enumerate(data["native"]["steps"]):
             require(record["frame"] == f"form-{i:02}.png", "Порядок окон")
-            proposal, counts = self.form.see(read(scene, record["frame"]))
+            picture = read(scene, record["frame"])
+            proposal, counts = self.form.see(picture)
             status = guard.decide(proposal, counts)
             require(
                 status == record["state"]
@@ -95,6 +96,15 @@ class Replay:
                 "Изменение при воспроизведении флажков",
             )
             last = record["ms"]
+            if "changed" in record:
+                replacement = record["changed"]
+                name = replacement["frame"]
+                require(
+                    name == f"updated-{i:02}.png"
+                    and digest((scene / name).read_bytes()) == replacement["sha256"]
+                    and equivalent(self.form, picture, read(scene, name)),
+                    "Не подтверждён новый снимок",
+                )
             if status in ("click", "retry"):
                 presses.append(key(proposal.label))
         require(

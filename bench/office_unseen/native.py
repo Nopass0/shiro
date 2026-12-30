@@ -115,6 +115,23 @@ def labels(table):
     return mapping
 
 
+def initial(frame, send, status):
+    """До первой оценки формы ждём две совпадающие отрисовки.
+
+    На новом сеансе Windows в первые кадры попадает запуск отрисовки
+    дочерних элементов. Здесь ещё нет предложенной или отправленной точки.
+    Любая смена кадра после решения по-прежнему запрещает ввод.
+    """
+    for index in range(5):
+        time.sleep(0.042)
+        other = send("refresh")
+        if np.array_equal(frame, other):
+            status["initial_redraws"] = index
+            return other
+        frame = other
+    raise RuntimeError("Не удалось дождаться устойчивого снимка окна")
+
+
 def perform(form, send, trace, scene, mask, table, seed, fault, elapsed_ms=None):
     mapping = labels(table)
     numbers = {k: v["present"] for k, v in mapping.items()}
@@ -139,6 +156,7 @@ def perform(form, send, trace, scene, mask, table, seed, fault, elapsed_ms=None)
         seed=seed,
         ledger=True,
     )
+    frame = initial(frame, send, trace["native"])
     result = "timeout"
     for i in range(7):
         checkpoint = time.perf_counter()
@@ -164,8 +182,22 @@ def perform(form, send, trace, scene, mask, table, seed, fault, elapsed_ms=None)
             break
         again = send("refresh")
         if not np.array_equal(frame, again):
-            result = "changed"
-            break
+            # Клик по изменённому снимку запрещён. Иногда схема
+            # сглаживания текста меняется при инициализации рабочего стола.
+            # Ждём две совпадающие отрисовки, затем проверяем заново
+            # и подписи, и числа, и состояние каждого чекбокса.
+            following = initial(again, send, {})
+            pixels = cv2.imencode(".png", following)[1].tobytes()
+            newer = scene / f"updated-{i:02}.png"
+            with newer.open("xb") as f:
+                f.write(pixels)
+            steps[-1]["changed"] = {"frame": newer.name, "sha256": digest(pixels)}
+            if not equivalent(form, frame, following):
+                result = "changed"
+                break
+            if not np.array_equal(following, send("refresh")):
+                result = "unstable"
+                break
         frame = send("click", x=step.x, y=step.y)
     actual = send("finish")
     seen = [names[i] for i in actual["selected"]]
@@ -176,3 +208,18 @@ def perform(form, send, trace, scene, mask, table, seed, fault, elapsed_ms=None)
         return None
     require(set(seen) == set(wants(mask)), "Окно не подтвердило выбор")
     return sorted(mapping[k]["index"] for k in seen)
+
+
+def equivalent(form, before, after):
+    def describe(frame):
+        visual = form.chars.inspect(frame, "Итоги шт больше 0")
+        return [
+            (name(v.label), v.number, v.x, v.y, v.checked)
+            for v in visual
+            if v.confidence >= 0.82
+        ]
+
+    if before.shape != after.shape:
+        return False
+    old = describe(before)
+    return len(old) == 6 and old == describe(after)

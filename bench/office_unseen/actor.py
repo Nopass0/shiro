@@ -16,6 +16,8 @@ from shira.office_request import PROJECTS, SENDERS
 from shira.read_target import Word, bits, lcs
 from shira.window_units import CaptionReader
 
+from .readings import RasterReader
+
 
 @dataclass(frozen=True)
 class Item:
@@ -71,7 +73,7 @@ class Vision:
     def __init__(self):
         self.reader = CaptionReader("models/window_caption.onnx")
 
-    def scan(self, bgr):
+    def scan(self, bgr, recheck=False):
         gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
         slots = buttons(gray)
         patches = []
@@ -90,7 +92,8 @@ class Vision:
             patches.append(
                 (left + a - 3, top + b - 3, left + a + c + 3, top + b + d + 3)
             )
-        values = self.reader.labels(gray, patches, lambda: False)
+        reader = RasterReader(self.reader) if recheck else self.reader
+        values = reader.labels(gray, patches, lambda: False)
         return [
             Item(text, round(score, 4), x + w // 2, y + h // 2)
             for (text, score), (x, y, w, h) in zip(values, slots, strict=True)
@@ -177,4 +180,13 @@ class Actor:
         if frame is None:
             raise ValueError("Нет изображения")
         items = self.vision.scan(frame)
-        return self.pick(items), items
+        proposal = self.pick(items)
+        if proposal.reason == "missing" and any(
+            len(m.text) >= 4 and m.score >= 0.82 for m in items
+        ):
+            # Одинаковые соседние цели и низкую уверенность не исправляем.
+            # Если точной цели не видно, повторно читаем все слова на
+            # разных проекциях и вновь требуем единственного совпадения.
+            items = self.vision.scan(frame, recheck=True)
+            proposal = self.pick(items)
+        return proposal, items
