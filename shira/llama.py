@@ -143,6 +143,17 @@ def api(path):
         return ll
 
 
+def windows_amx_loaded():
+    """Old extracted b13702 bundles may still contain the AMX provider."""
+    if sys.platform != "win32":
+        return False
+    kernel = ct.WinDLL("kernel32", use_last_error=True)
+    handle = kernel.GetModuleHandleW
+    handle.argtypes = (ct.c_wchar_p,)
+    handle.restype = PTR
+    return bool(handle("ggml-cpu-sapphirerapids.dll"))
+
+
 class Controller:
     def __init__(
         self, path, threads=3, context=1536, backend="auto", snapshots=4, model=None
@@ -160,6 +171,10 @@ class Controller:
         if not self.bundle.is_file():
             raise FileNotFoundError(self.bundle)
         mp = ll.llama_model_default_params()
+        if windows_amx_loaded():
+            # Prevent AMX buffers even if a previously extracted DLL was selected.
+            # On b13702 Windows, its aligned malloc is paired with plain free.
+            mp.use_extra_bufts = False
         # Explicit mmap, no mlock. Retain the compute buffers in a bounded context.
         mp.load_mode = 1
         mp.n_gpu_layers = 0

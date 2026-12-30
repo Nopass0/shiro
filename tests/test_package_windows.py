@@ -102,6 +102,8 @@ def project(tmp_path, monkeypatch):
         gg / pack.ENGINE,
         {
             "ggml-cpu-x64.dll": b"dll",
+            "ggml-cpu-sapphirerapids.dll": b"excluded",
+            "ggml-cpu-haswell.dll": b"dll",
             "ggml-rpc.dll": b"excluded",
             "llama.dll": b"dll",
             "llama-server.exe": b"excluded",
@@ -135,6 +137,8 @@ def test_private_files_excluded_and_speech_source_selected(project):
     assert (root / "base/say.onnx").read_bytes() == b"best"
     assert (root / "shira/late.py").is_file()
     assert (root / "gguf/llama/ggml-cpu-x64.dll").is_file()
+    assert (root / "gguf/llama/ggml-cpu-haswell.dll").is_file()
+    assert not (root / "gguf/llama/ggml-cpu-sapphirerapids.dll").exists()
     assert (root / "runtime/numpy/LICENSE.md").is_file()
     assert (root / "runtime/onnxruntime/ThirdPartyNotices.txt").is_file()
     assert (root / "gguf" / pack.GGUF).is_file()

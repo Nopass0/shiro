@@ -318,7 +318,11 @@ def engine(pkg, lite):
         r"(ggml(-cpu-[a-z0-9]+|-base|-vulkan)?|llama|libomp)\.dll|LICENSE-LLVM-OpenMP"
     )
     pkg.archive(
-        gguf / ENGINE, "gguf/" + ENGINE, ENGINE_SHA, "gguf/llama/", pattern.fullmatch
+        gguf / ENGINE,
+        "gguf/" + ENGINE,
+        ENGINE_SHA,
+        "gguf/llama/",
+        lambda name: name != "ggml-cpu-sapphirerapids.dll" and pattern.fullmatch(name),
     )
     pkg.copy(gguf / "llama/LICENSE", "gguf/llama/LICENSE", expected=MIT_SHA)
     if not lite:

@@ -65,6 +65,9 @@ def download(out, linux=False, small=False):
     engine.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(fetch(out, 1)) as bundle:
         for name in bundle.namelist():
+            # b13702 AMX has incompatible Windows allocation/free calls.
+            if name == "ggml-cpu-sapphirerapids.dll":
+                continue
             if re.fullmatch(
                 r"((ggml(-cpu-[a-z0-9]+|-base|-vulkan)?|llama|libomp)\.dll|LICENSE-LLVM-OpenMP)",
                 name,

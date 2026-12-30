@@ -83,43 +83,44 @@ def probe(root, mode):
     tmp = os.environ["TEMP"]
     if sys.platform != "win32":
         raise OSError("Windows CPU trial only")
-    if tmp:
-        engine = Path(tempfile.mkdtemp(dir=tmp)) / "llama"
-        isolated(mode, root, engine)
-        proxy = Parameters(llama.api(engine), mode)
-        with patch.object(llama, "api", lambda _: proxy):
-            if mode == "load":
-                bot = llama.Controller(root, threads=3, backend="cpu", snapshots=0)
-                print("loaded", flush=True)
-            else:
-                bot = Dialogue(
-                    root,
-                    threads=1 if mode == "one-thread" else 3,
-                    backend="cpu",
-                    verify=None,
+    if not tmp:
+        raise ValueError("TEMP directory required")
+    engine = Path(tempfile.mkdtemp(dir=tmp)) / "llama"
+    isolated(mode, root, engine)
+    proxy = Parameters(llama.api(engine), mode)
+    with patch.object(llama, "api", lambda _: proxy):
+        if mode == "load":
+            bot = llama.Controller(root, threads=3, backend="cpu", snapshots=0)
+            print("loaded", flush=True)
+        else:
+            bot = Dialogue(
+                root,
+                threads=1 if mode == "one-thread" else 3,
+                backend="cpu",
+                verify=None,
+            )
+            for q in (
+                "почему небо голубое",
+                "как лучше проходить повороты",
+                "как понять что я иду слишком быстро",
+            ):
+                line = bot.generate(
+                    q, length=32 if mode != "x64" else 4, cancel=lambda: False
                 )
-                for q in (
-                    "почему небо голубое",
-                    "как лучше проходить повороты",
-                    "как понять что я иду слишком быстро",
-                ):
-                    line = bot.generate(
-                        q, length=32 if mode != "x64" else 4, cancel=lambda: False
-                    )
-                    assert line and np.isfinite(bot.trace["total_ms"])
-                    print(
-                        "decoded",
-                        bot.trace["cached"],
-                        bot.trace["tokens"],
-                        bot.trace["total_ms"],
-                        flush=True,
-                    )
-                    if mode in {"first", "x64"}:
-                        break
-            bot.close()
-            print("released", flush=True)
-        # Windows keeps loaded DLLs locked; this diagnostic runs in a child.
-        # Cleanup is performed in the parent after the child process ends.
+                assert line and np.isfinite(bot.trace["total_ms"])
+                print(
+                    "decoded",
+                    bot.trace["cached"],
+                    bot.trace["tokens"],
+                    bot.trace["total_ms"],
+                    flush=True,
+                )
+                if mode in {"first", "x64"}:
+                    break
+        bot.close()
+        print("released", flush=True)
+    # Windows keeps loaded DLLs locked; this diagnostic runs in a child.
+    # Cleanup is performed in the parent after the child process ends.
 
 
 def run(dest, modes):
@@ -177,6 +178,8 @@ def run(dest, modes):
             if result.returncode and not lines:
                 print("diagnostic", logs[-6:], flush=True)
             dest.write_text(json.dumps(rows, indent=2) + "\n", encoding="utf8")
+    if any(row["status"] or "released" not in row["out"] for row in rows):
+        raise RuntimeError("One or more Windows dialogue lifetimes failed")
 
 
 if __name__ == "__main__":
