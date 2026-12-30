@@ -1,0 +1,1475 @@
+{
+  "protocol_sha256": "fd5a3e4be0d20b166ffc465e8982af42c7144f4ff93be98c0ea9993339bbefab",
+  "windows": {
+    "source": {
+      "frames": 208,
+      "requests": 835,
+      "labels": 121,
+      "max_count": 38,
+      "bytes": 97206403,
+      "digest": "2db94808361f6cd239b8b203cfb0f7f37e56d479bd5aba9fe6208c99a1280ad6"
+    },
+    "distinct_png_crc_size": 208,
+    "eligible": {
+      "visible": 740,
+      "any": 768,
+      "mapped": 828
+    },
+    "decision": {
+      "competing": 190,
+      "offered": 206,
+      "weak": 432,
+      "missing": 7
+    },
+    "ms_median_p95": {
+      "glyph_cached_cpu": [
+        88.945,
+        326.6749
+      ],
+      "glyph_plus_ocr_cached_cpu": [
+        220.723,
+        2667.3181
+      ],
+      "new_wall": [
+        101.433,
+        316.4054
+      ],
+      "new_cpu": [
+        100.8547,
+        291.5128
+      ],
+      "reused_wall": [
+        10.5228,
+        23.7537
+      ],
+      "reused_cpu": [
+        10.5212,
+        23.3952
+      ]
+    },
+    "requests": 835,
+    "counts": {
+      "base": {
+        "first": 404,
+        "hits": 215,
+        "wrong": 48,
+        "skip": 572,
+        "utility": -361
+      },
+      "explicit": {
+        "first": 450,
+        "hits": 336,
+        "wrong": 44,
+        "skip": 455,
+        "utility": -192
+      },
+      "learned": {
+        "first": 452,
+        "hits": 197,
+        "wrong": 9,
+        "skip": 629,
+        "utility": 89
+      },
+      "direct": {
+        "first": 424,
+        "hits": 262,
+        "wrong": 19,
+        "skip": 554,
+        "utility": 34
+      }
+    },
+    "paired_frame_95_learned_minus_in_order_hits_wrong_utility": {
+      "base": {
+        "diff": [
+          -18,
+          -39,
+          450
+        ],
+        "low": [
+          -48.0,
+          -53.0,
+          291.975
+        ],
+        "high": [
+          12.0,
+          -26.0,
+          629.0
+        ]
+      },
+      "explicit": {
+        "diff": [
+          -139,
+          -35,
+          281
+        ],
+        "low": [
+          -165.0,
+          -49.0,
+          127.97500000000001
+        ],
+        "high": [
+          -114.0,
+          -22.97499999999991,
+          448.0
+        ]
+      },
+      "direct": {
+        "diff": [
+          -65,
+          -10,
+          55
+        ],
+        "low": [
+          -82.0,
+          -17.0,
+          -19.0
+        ],
+        "high": [
+          -49.0,
+          -4.0,
+          147.0
+        ]
+      }
+    },
+    "by_concept": {
+      "alarm": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 1,
+        "utility": 0
+      },
+      "apps": {
+        "first": 1,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 9,
+        "utility": 0
+      },
+      "back": {
+        "first": 39,
+        "hits": 2,
+        "wrong": 0,
+        "skip": 43,
+        "utility": 2
+      },
+      "bold": {
+        "first": 2,
+        "hits": 2,
+        "wrong": 0,
+        "skip": 0,
+        "utility": 2
+      },
+      "bullets": {
+        "first": 2,
+        "hits": 2,
+        "wrong": 0,
+        "skip": 0,
+        "utility": 2
+      },
+      "calculator": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 1,
+        "utility": 0
+      },
+      "calendar": {
+        "first": 3,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 4,
+        "utility": 0
+      },
+      "camera": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 1,
+        "utility": 0
+      },
+      "cancel": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 3,
+        "utility": 0
+      },
+      "captions": {
+        "first": 2,
+        "hits": 2,
+        "wrong": 0,
+        "skip": 4,
+        "utility": 2
+      },
+      "chat": {
+        "first": 2,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 3,
+        "utility": 0
+      },
+      "chrome": {
+        "first": 10,
+        "hits": 4,
+        "wrong": 1,
+        "skip": 10,
+        "utility": -8
+      },
+      "clear formatting": {
+        "first": 2,
+        "hits": 2,
+        "wrong": 0,
+        "skip": 0,
+        "utility": 2
+      },
+      "close": {
+        "first": 17,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 33,
+        "utility": 0
+      },
+      "collapse": {
+        "first": 2,
+        "hits": 1,
+        "wrong": 0,
+        "skip": 1,
+        "utility": 1
+      },
+      "copilot": {
+        "first": 3,
+        "hits": 2,
+        "wrong": 0,
+        "skip": 1,
+        "utility": 2
+      },
+      "copy": {
+        "first": 9,
+        "hits": 7,
+        "wrong": 0,
+        "skip": 2,
+        "utility": 7
+      },
+      "decrease indent": {
+        "first": 2,
+        "hits": 2,
+        "wrong": 0,
+        "skip": 0,
+        "utility": 2
+      },
+      "delete": {
+        "first": 7,
+        "hits": 2,
+        "wrong": 0,
+        "skip": 8,
+        "utility": 2
+      },
+      "dislike": {
+        "first": 2,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 6,
+        "utility": 0
+      },
+      "down": {
+        "first": 3,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 6,
+        "utility": 0
+      },
+      "download": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 2,
+        "utility": 0
+      },
+      "edge": {
+        "first": 29,
+        "hits": 6,
+        "wrong": 0,
+        "skip": 26,
+        "utility": 6
+      },
+      "edit": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 1,
+        "utility": 0
+      },
+      "eraser": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 1,
+        "utility": 0
+      },
+      "expand": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 8,
+        "utility": 0
+      },
+      "export": {
+        "first": 3,
+        "hits": 1,
+        "wrong": 0,
+        "skip": 2,
+        "utility": 1
+      },
+      "extensions": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 1,
+        "utility": 0
+      },
+      "filter": {
+        "first": 6,
+        "hits": 6,
+        "wrong": 0,
+        "skip": 0,
+        "utility": 6
+      },
+      "folder": {
+        "first": 27,
+        "hits": 13,
+        "wrong": 2,
+        "skip": 16,
+        "utility": -11
+      },
+      "forward": {
+        "first": 23,
+        "hits": 13,
+        "wrong": 0,
+        "skip": 28,
+        "utility": 13
+      },
+      "fullscreen": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 5,
+        "utility": 0
+      },
+      "games": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 4,
+        "utility": 0
+      },
+      "help": {
+        "first": 4,
+        "hits": 2,
+        "wrong": 1,
+        "skip": 6,
+        "utility": -10
+      },
+      "highlight": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 2,
+        "utility": 0
+      },
+      "history": {
+        "first": 6,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 7,
+        "utility": 0
+      },
+      "home": {
+        "first": 8,
+        "hits": 6,
+        "wrong": 0,
+        "skip": 4,
+        "utility": 6
+      },
+      "image": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 3,
+        "utility": 0
+      },
+      "increase indent": {
+        "first": 2,
+        "hits": 2,
+        "wrong": 0,
+        "skip": 0,
+        "utility": 2
+      },
+      "info": {
+        "first": 15,
+        "hits": 15,
+        "wrong": 0,
+        "skip": 0,
+        "utility": 15
+      },
+      "italic": {
+        "first": 1,
+        "hits": 1,
+        "wrong": 0,
+        "skip": 0,
+        "utility": 1
+      },
+      "like": {
+        "first": 8,
+        "hits": 2,
+        "wrong": 0,
+        "skip": 8,
+        "utility": 2
+      },
+      "link": {
+        "first": 1,
+        "hits": 1,
+        "wrong": 0,
+        "skip": 0,
+        "utility": 1
+      },
+      "location": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 3,
+        "utility": 0
+      },
+      "mail": {
+        "first": 3,
+        "hits": 1,
+        "wrong": 0,
+        "skip": 3,
+        "utility": 1
+      },
+      "map": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 1,
+        "utility": 0
+      },
+      "maximize": {
+        "first": 4,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 4,
+        "utility": 0
+      },
+      "menu": {
+        "first": 7,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 7,
+        "utility": 0
+      },
+      "microphone": {
+        "first": 1,
+        "hits": 1,
+        "wrong": 0,
+        "skip": 2,
+        "utility": 1
+      },
+      "minimize": {
+        "first": 10,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 13,
+        "utility": 0
+      },
+      "mobile": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 1,
+        "utility": 0
+      },
+      "more": {
+        "first": 7,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 42,
+        "utility": 0
+      },
+      "music": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 3,
+        "utility": 0
+      },
+      "mute": {
+        "first": 3,
+        "hits": 2,
+        "wrong": 0,
+        "skip": 8,
+        "utility": 2
+      },
+      "network": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 2,
+        "utility": 0
+      },
+      "new": {
+        "first": 5,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 28,
+        "utility": 0
+      },
+      "new folder": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 7,
+        "utility": 0
+      },
+      "notification": {
+        "first": 10,
+        "hits": 9,
+        "wrong": 0,
+        "skip": 4,
+        "utility": 9
+      },
+      "numbering": {
+        "first": 1,
+        "hits": 1,
+        "wrong": 0,
+        "skip": 0,
+        "utility": 1
+      },
+      "open": {
+        "first": 1,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 6,
+        "utility": 0
+      },
+      "outlook": {
+        "first": 6,
+        "hits": 6,
+        "wrong": 0,
+        "skip": 0,
+        "utility": 6
+      },
+      "paste": {
+        "first": 7,
+        "hits": 7,
+        "wrong": 0,
+        "skip": 0,
+        "utility": 7
+      },
+      "pause": {
+        "first": 1,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 10,
+        "utility": 0
+      },
+      "people": {
+        "first": 2,
+        "hits": 2,
+        "wrong": 0,
+        "skip": 1,
+        "utility": 2
+      },
+      "pin": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 3,
+        "utility": 0
+      },
+      "play": {
+        "first": 1,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 10,
+        "utility": 0
+      },
+      "print": {
+        "first": 1,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 1,
+        "utility": 0
+      },
+      "profile": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 8,
+        "utility": 0
+      },
+      "redo": {
+        "first": 3,
+        "hits": 3,
+        "wrong": 0,
+        "skip": 0,
+        "utility": 3
+      },
+      "reload": {
+        "first": 17,
+        "hits": 17,
+        "wrong": 0,
+        "skip": 3,
+        "utility": 17
+      },
+      "rename": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 1,
+        "utility": 0
+      },
+      "reply": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 2,
+        "utility": 0
+      },
+      "restore": {
+        "first": 10,
+        "hits": 8,
+        "wrong": 0,
+        "skip": 2,
+        "utility": 8
+      },
+      "save": {
+        "first": 6,
+        "hits": 2,
+        "wrong": 0,
+        "skip": 4,
+        "utility": 2
+      },
+      "search": {
+        "first": 16,
+        "hits": 1,
+        "wrong": 0,
+        "skip": 24,
+        "utility": 1
+      },
+      "select": {
+        "first": 5,
+        "hits": 5,
+        "wrong": 0,
+        "skip": 0,
+        "utility": 5
+      },
+      "settings": {
+        "first": 11,
+        "hits": 4,
+        "wrong": 1,
+        "skip": 15,
+        "utility": -8
+      },
+      "share": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 4,
+        "utility": 0
+      },
+      "shop": {
+        "first": 24,
+        "hits": 23,
+        "wrong": 4,
+        "skip": 2,
+        "utility": -25
+      },
+      "sort": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 1,
+        "utility": 0
+      },
+      "start": {
+        "first": 2,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 28,
+        "utility": 0
+      },
+      "stop": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 2,
+        "utility": 0
+      },
+      "strikethrough": {
+        "first": 2,
+        "hits": 2,
+        "wrong": 0,
+        "skip": 0,
+        "utility": 2
+      },
+      "styles": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 1,
+        "utility": 0
+      },
+      "subscript": {
+        "first": 1,
+        "hits": 1,
+        "wrong": 0,
+        "skip": 0,
+        "utility": 1
+      },
+      "superscript": {
+        "first": 1,
+        "hits": 1,
+        "wrong": 0,
+        "skip": 0,
+        "utility": 1
+      },
+      "task view": {
+        "first": 1,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 30,
+        "utility": 0
+      },
+      "text color": {
+        "first": 2,
+        "hits": 2,
+        "wrong": 0,
+        "skip": 0,
+        "utility": 2
+      },
+      "underline": {
+        "first": 2,
+        "hits": 2,
+        "wrong": 0,
+        "skip": 0,
+        "utility": 2
+      },
+      "undo": {
+        "first": 3,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 3,
+        "utility": 0
+      },
+      "unmapped": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 7,
+        "utility": 0
+      },
+      "up": {
+        "first": 18,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 33,
+        "utility": 0
+      },
+      "video": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 7,
+        "utility": 0
+      },
+      "volume": {
+        "first": 5,
+        "hits": 1,
+        "wrong": 0,
+        "skip": 6,
+        "utility": 1
+      },
+      "warning": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 1,
+        "utility": 0
+      },
+      "word": {
+        "first": 3,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 3,
+        "utility": 0
+      },
+      "zoom in": {
+        "first": 7,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 12,
+        "utility": 0
+      },
+      "zoom out": {
+        "first": 2,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 11,
+        "utility": 0
+      }
+    }
+  },
+  "panels": {
+    "source": "tabler",
+    "frames": 36,
+    "requests": 2304,
+    "counts": {
+      "direct": {
+        "first": 937,
+        "hits": 572,
+        "wrong": 23,
+        "skip": 1709,
+        "utility": 296
+      },
+      "learned": {
+        "first": 956,
+        "hits": 642,
+        "wrong": 21,
+        "skip": 1641,
+        "utility": 390
+      }
+    },
+    "paired_frame_95_learned_minus_in_order_hits_wrong_utility": {
+      "direct": {
+        "diff": [
+          70,
+          -2,
+          94
+        ],
+        "low": [
+          50.0,
+          -8.0,
+          22.97500000000001
+        ],
+        "high": [
+          89.0,
+          3.0,
+          168.0
+        ]
+      }
+    },
+    "by_concept": {
+      "alarm": {
+        "first": 14,
+        "hits": 11,
+        "wrong": 0,
+        "skip": 17,
+        "utility": 11
+      },
+      "align center": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 28,
+        "utility": 0
+      },
+      "align left": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 32,
+        "utility": 0
+      },
+      "align right": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 30,
+        "utility": 0
+      },
+      "archive": {
+        "first": 16,
+        "hits": 16,
+        "wrong": 0,
+        "skip": 14,
+        "utility": 16
+      },
+      "attach": {
+        "first": 17,
+        "hits": 2,
+        "wrong": 0,
+        "skip": 25,
+        "utility": 2
+      },
+      "back": {
+        "first": 16,
+        "hits": 10,
+        "wrong": 0,
+        "skip": 16,
+        "utility": 10
+      },
+      "battery": {
+        "first": 22,
+        "hits": 22,
+        "wrong": 0,
+        "skip": 11,
+        "utility": 22
+      },
+      "bluetooth": {
+        "first": 18,
+        "hits": 18,
+        "wrong": 0,
+        "skip": 11,
+        "utility": 18
+      },
+      "bold": {
+        "first": 15,
+        "hits": 7,
+        "wrong": 0,
+        "skip": 24,
+        "utility": 7
+      },
+      "book": {
+        "first": 19,
+        "hits": 13,
+        "wrong": 0,
+        "skip": 15,
+        "utility": 13
+      },
+      "bullets": {
+        "first": 3,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 29,
+        "utility": 0
+      },
+      "calculator": {
+        "first": 3,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 26,
+        "utility": 0
+      },
+      "calendar": {
+        "first": 21,
+        "hits": 1,
+        "wrong": 0,
+        "skip": 29,
+        "utility": 1
+      },
+      "camera": {
+        "first": 13,
+        "hits": 13,
+        "wrong": 0,
+        "skip": 15,
+        "utility": 13
+      },
+      "chart": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 28,
+        "utility": 0
+      },
+      "chat": {
+        "first": 5,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 26,
+        "utility": 0
+      },
+      "close": {
+        "first": 20,
+        "hits": 14,
+        "wrong": 0,
+        "skip": 15,
+        "utility": 14
+      },
+      "cloud": {
+        "first": 18,
+        "hits": 18,
+        "wrong": 0,
+        "skip": 8,
+        "utility": 18
+      },
+      "code": {
+        "first": 22,
+        "hits": 21,
+        "wrong": 0,
+        "skip": 10,
+        "utility": 21
+      },
+      "copy": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 31,
+        "utility": 0
+      },
+      "crop": {
+        "first": 13,
+        "hits": 13,
+        "wrong": 0,
+        "skip": 13,
+        "utility": 13
+      },
+      "cut": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 32,
+        "utility": 0
+      },
+      "delete": {
+        "first": 17,
+        "hits": 15,
+        "wrong": 0,
+        "skip": 14,
+        "utility": 15
+      },
+      "down": {
+        "first": 20,
+        "hits": 13,
+        "wrong": 0,
+        "skip": 15,
+        "utility": 13
+      },
+      "download": {
+        "first": 15,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 33,
+        "utility": 0
+      },
+      "edit": {
+        "first": 10,
+        "hits": 10,
+        "wrong": 0,
+        "skip": 14,
+        "utility": 10
+      },
+      "eye": {
+        "first": 9,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 28,
+        "utility": 0
+      },
+      "favorites": {
+        "first": 23,
+        "hits": 23,
+        "wrong": 0,
+        "skip": 7,
+        "utility": 23
+      },
+      "filter": {
+        "first": 18,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 28,
+        "utility": 0
+      },
+      "folder": {
+        "first": 5,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 28,
+        "utility": 0
+      },
+      "forward": {
+        "first": 24,
+        "hits": 12,
+        "wrong": 0,
+        "skip": 21,
+        "utility": 12
+      },
+      "globe": {
+        "first": 17,
+        "hits": 17,
+        "wrong": 0,
+        "skip": 12,
+        "utility": 17
+      },
+      "headphones": {
+        "first": 21,
+        "hits": 21,
+        "wrong": 0,
+        "skip": 7,
+        "utility": 21
+      },
+      "heart": {
+        "first": 18,
+        "hits": 18,
+        "wrong": 0,
+        "skip": 7,
+        "utility": 18
+      },
+      "help": {
+        "first": 15,
+        "hits": 15,
+        "wrong": 0,
+        "skip": 14,
+        "utility": 15
+      },
+      "history": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 28,
+        "utility": 0
+      },
+      "home": {
+        "first": 18,
+        "hits": 18,
+        "wrong": 0,
+        "skip": 10,
+        "utility": 18
+      },
+      "image": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 29,
+        "utility": 0
+      },
+      "info": {
+        "first": 16,
+        "hits": 5,
+        "wrong": 0,
+        "skip": 25,
+        "utility": 5
+      },
+      "italic": {
+        "first": 19,
+        "hits": 17,
+        "wrong": 0,
+        "skip": 18,
+        "utility": 17
+      },
+      "justify": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 28,
+        "utility": 0
+      },
+      "keyboard": {
+        "first": 14,
+        "hits": 14,
+        "wrong": 0,
+        "skip": 14,
+        "utility": 14
+      },
+      "link": {
+        "first": 1,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 31,
+        "utility": 0
+      },
+      "lock": {
+        "first": 18,
+        "hits": 18,
+        "wrong": 0,
+        "skip": 9,
+        "utility": 18
+      },
+      "mail": {
+        "first": 21,
+        "hits": 21,
+        "wrong": 0,
+        "skip": 7,
+        "utility": 21
+      },
+      "map": {
+        "first": 19,
+        "hits": 19,
+        "wrong": 0,
+        "skip": 7,
+        "utility": 19
+      },
+      "menu": {
+        "first": 17,
+        "hits": 10,
+        "wrong": 4,
+        "skip": 22,
+        "utility": -38
+      },
+      "microphone": {
+        "first": 16,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 30,
+        "utility": 0
+      },
+      "minimize": {
+        "first": 3,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 30,
+        "utility": 0
+      },
+      "more": {
+        "first": 15,
+        "hits": 3,
+        "wrong": 0,
+        "skip": 24,
+        "utility": 3
+      },
+      "new": {
+        "first": 18,
+        "hits": 14,
+        "wrong": 0,
+        "skip": 16,
+        "utility": 14
+      },
+      "notification": {
+        "first": 19,
+        "hits": 19,
+        "wrong": 0,
+        "skip": 9,
+        "utility": 19
+      },
+      "numbering": {
+        "first": 2,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 26,
+        "utility": 0
+      },
+      "paste": {
+        "first": 19,
+        "hits": 19,
+        "wrong": 0,
+        "skip": 12,
+        "utility": 19
+      },
+      "pause": {
+        "first": 19,
+        "hits": 19,
+        "wrong": 0,
+        "skip": 10,
+        "utility": 19
+      },
+      "people": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 27,
+        "utility": 0
+      },
+      "pin": {
+        "first": 14,
+        "hits": 14,
+        "wrong": 0,
+        "skip": 13,
+        "utility": 14
+      },
+      "play": {
+        "first": 11,
+        "hits": 1,
+        "wrong": 0,
+        "skip": 25,
+        "utility": 1
+      },
+      "power": {
+        "first": 19,
+        "hits": 19,
+        "wrong": 0,
+        "skip": 7,
+        "utility": 19
+      },
+      "print": {
+        "first": 17,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 28,
+        "utility": 0
+      },
+      "profile": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 28,
+        "utility": 0
+      },
+      "record": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 5,
+        "skip": 24,
+        "utility": -60
+      },
+      "redo": {
+        "first": 1,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 28,
+        "utility": 0
+      },
+      "save": {
+        "first": 11,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 28,
+        "utility": 0
+      },
+      "search": {
+        "first": 14,
+        "hits": 6,
+        "wrong": 0,
+        "skip": 24,
+        "utility": 6
+      },
+      "send": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 30,
+        "utility": 0
+      },
+      "settings": {
+        "first": 1,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 27,
+        "utility": 0
+      },
+      "share": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 12,
+        "skip": 19,
+        "utility": -144
+      },
+      "shield": {
+        "first": 21,
+        "hits": 21,
+        "wrong": 0,
+        "skip": 10,
+        "utility": 21
+      },
+      "stop": {
+        "first": 15,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 27,
+        "utility": 0
+      },
+      "strikethrough": {
+        "first": 18,
+        "hits": 18,
+        "wrong": 0,
+        "skip": 6,
+        "utility": 18
+      },
+      "table": {
+        "first": 16,
+        "hits": 2,
+        "wrong": 0,
+        "skip": 30,
+        "utility": 2
+      },
+      "tag": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 28,
+        "utility": 0
+      },
+      "underline": {
+        "first": 21,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 31,
+        "utility": 0
+      },
+      "undo": {
+        "first": 0,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 30,
+        "utility": 0
+      },
+      "up": {
+        "first": 21,
+        "hits": 9,
+        "wrong": 0,
+        "skip": 20,
+        "utility": 9
+      },
+      "upload": {
+        "first": 2,
+        "hits": 0,
+        "wrong": 0,
+        "skip": 31,
+        "utility": 0
+      },
+      "zoom in": {
+        "first": 21,
+        "hits": 21,
+        "wrong": 0,
+        "skip": 11,
+        "utility": 21
+      },
+      "zoom out": {
+        "first": 12,
+        "hits": 12,
+        "wrong": 0,
+        "skip": 11,
+        "utility": 12
+      }
+    },
+    "subgroups": {
+      "0": {
+        "direct": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 8,
+          "skip": 712,
+          "utility": -96
+        },
+        "learned": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 8,
+          "skip": 712,
+          "utility": -96
+        }
+      },
+      "1": {
+        "direct": {
+          "first": 937,
+          "hits": 572,
+          "wrong": 15,
+          "skip": 853,
+          "utility": 392
+        },
+        "learned": {
+          "first": 956,
+          "hits": 642,
+          "wrong": 13,
+          "skip": 785,
+          "utility": 486
+        }
+      },
+      "2": {
+        "direct": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 144,
+          "utility": 0
+        },
+        "learned": {
+          "first": 0,
+          "hits": 0,
+          "wrong": 0,
+          "skip": 144,
+          "utility": 0
+        }
+      }
+    }
+  }
+}
