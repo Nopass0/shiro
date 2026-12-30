@@ -87,6 +87,10 @@ class Local:
 
         self.short_turns = Speaker.open(models, self.actions.router.semantic)
         self.short_thread = None
+        from .phrase_input import Composer
+
+        self.composer = Composer.open(models, self.actions.router.semantic)
+        self.message_turn = None
         self.boards = Boards(models)
         self.search = Search(models, base)
         self.arc = ArcTask(models)
@@ -128,6 +132,8 @@ class Local:
         self.search.expire()
         self.collect_dialogue()
         now = time.monotonic()
+        if getattr(self, "message_turn", None) is not None and now - self.message_turn[0] > 120:
+            self.message_turn = None
         if self.doc_reader is not None and now - self.doc_used > 40:
             self.doc_reader = None
         if self.generator is not None and now - self.touched > 90:
@@ -470,7 +476,7 @@ class Local:
                 and not obj.get("demo") and not obj.get("screen")
                 and "prior_clause" not in obj and self.watch is None and not self.watching)
 
-    def ask(self, obj, cancel):
+    def ask(self, obj, cancel, prior_phrase=None):
         q = obj["text"]
         if not isinstance(q, str) or not 1 <= len(q) <= 4096:
             raise ValueError("request length")
@@ -548,6 +554,17 @@ class Local:
                 if self.generator:
                     self.generator.clear()
                 return fact.result()
+        composer = getattr(self, "composer", None)
+        if (composer is not None and not obj.get("screen") and not obj.get("demo")
+                and self.actions.task is None and self.watch is None and not self.watching
+                and not sensitive(q) and not cancel()):
+            phrase = composer.compose(q, prior_phrase)
+            if phrase is not None:
+                self.actions.cancel()
+                if phrase.plan is not None and not cancel():
+                    self.message_turn = (time.monotonic(), phrase.plan)
+                return answer(phrase.text, "wording", source="wording", is_draft=not phrase.problem,
+                              revised=phrase.changed)
         sounds = self.observation(clean(q))
         if sounds is not None:
             self.actions.cancel()
@@ -575,8 +592,13 @@ class Local:
     def command(self, obj, cancel=lambda: False):
         start = time.perf_counter()
         op = obj["cmd"]
-        recent = None
+        recent = prior_phrase = None
         if op not in {"ambient", "feedback", "notes", "initiative"}:
+            message = getattr(self, "message_turn", None)
+            self.message_turn = None
+            if (op == "ask" and message and 0 <= time.monotonic() - message[0] <= 120
+                    and not obj.get("screen") and not obj.get("demo") and "prior_clause" not in obj):
+                prior_phrase = message[1]
             previous = getattr(self, "short_thread", None)
             self.short_thread = None
             if (op == "ask" and previous and 0 <= time.monotonic() - previous[0] <= 120
@@ -694,7 +716,7 @@ class Local:
                 )
                 if reply is not None:
                     self.send("initiative", **reply)
-            r = self.ask(obj, cancel)
+            r = self.ask(obj, cancel, prior_phrase) if prior_phrase is not None else self.ask(obj, cancel)
             if r["route"] == "chat" and r.get("source") != "episode":
                 r["archive_allowed"] = self.private_archive(obj)
                 r["private_mode"] = (obj.get("personal") is True
@@ -878,6 +900,7 @@ class Local:
             "episode": "Память разговора",
             "card": "Справка Широ",
             "guide": "Справка по компьютеру",
+            "wording": "Черновик" if r.get("is_draft") else "Уточнение",
             "faq": "Быстрый ответ",
             "lesson": "Обученный навык",
             "joint": "Планировщик",

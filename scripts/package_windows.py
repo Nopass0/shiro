@@ -130,6 +130,8 @@ OPTIONAL_MODELS = (
     "drag_seams.onnx",
     "arc.npz",
     "arc_route.npz",
+    "phrasing.npz",
+    "phrase_context.npz",
     "panel.onnx",
     "desk.npz",
     "work_meaning.npz",

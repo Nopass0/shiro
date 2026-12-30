@@ -337,6 +337,21 @@ impl App {
                                                     && self.state.result["text"] == line.body
                                                 {
                                                     crate::archive::show_evidence(ui, &self.state.result);
+                                                    if self.state.result["route"] == "wording"
+                                                        && self.state.result["is_draft"] == true
+                                                    {
+                                                        ui.add_space(4.);
+                                                        ui.horizontal_wrapped(|ui| {
+                                                            if ui.small_button("Скопировать текст")
+                                                                .on_hover_text("Поместить черновик в буфер обмена")
+                                                                .clicked()
+                                                            {
+                                                                ui.ctx().copy_text(line.body.clone());
+                                                            }
+                                                            ui.label(text("Только в чате", 11.5, MINT));
+                                                        });
+                                                        ui.label(text("Уточни время или попроси «Сделай короче».", 12., MUTE));
+                                                    }
                                                 }
                                                 ui.horizontal_wrapped(|ui| {
                                                     if ui.small_button("Слушать").clicked() {
