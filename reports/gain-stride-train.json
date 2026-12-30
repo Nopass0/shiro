@@ -1,0 +1,102 @@
+{
+  "parameters": 261,
+  "bytes": 1048,
+  "sha256": "992557a0dc5b2cb04868d7b5beb84e7492f94e80c32a82642bb43e642f739be2",
+  "torch": "2.8.0+cpu",
+  "seed": 427,
+  "optimizer": "ShiraStep",
+  "updates": 200,
+  "loss_before_update": [
+    [
+      0,
+      1.947388
+    ],
+    [
+      24,
+      0.296076
+    ],
+    [
+      49,
+      0.23647
+    ],
+    [
+      99,
+      0.186105
+    ],
+    [
+      199,
+      0.166856
+    ]
+  ],
+  "source": {
+    "first": 1765429,
+    "routes": 640,
+    "validation_first": 1765973
+  },
+  "rows": 1419,
+  "splits": {
+    "train": {
+      "routes_with_observations": 516,
+      "fixed_three": {
+        "requests": 1203,
+        "mae_ticks": 3.2325,
+        "p90_ticks": 4.8887,
+        "within_one_tick": 5,
+        "projected_clearance_at_least_068": 601
+      },
+      "fixed_five": {
+        "requests": 1203,
+        "mae_ticks": 1.3199,
+        "p90_ticks": 2.8887,
+        "within_one_tick": 579,
+        "projected_clearance_at_least_068": 1087
+      },
+      "train_median": {
+        "requests": 1203,
+        "mae_ticks": 0.9285,
+        "p90_ticks": 2.0072,
+        "within_one_tick": 721,
+        "projected_clearance_at_least_068": 1176
+      },
+      "learned": {
+        "requests": 1203,
+        "mae_ticks": 0.4709,
+        "p90_ticks": 0.9276,
+        "within_one_tick": 1100,
+        "projected_clearance_at_least_068": 1197
+      }
+    },
+    "validation": {
+      "routes_with_observations": 94,
+      "fixed_three": {
+        "requests": 216,
+        "mae_ticks": 3.246,
+        "p90_ticks": 5.0878,
+        "within_one_tick": 0,
+        "projected_clearance_at_least_068": 108
+      },
+      "fixed_five": {
+        "requests": 216,
+        "mae_ticks": 1.3114,
+        "p90_ticks": 3.0878,
+        "within_one_tick": 105,
+        "projected_clearance_at_least_068": 193
+      },
+      "train_median": {
+        "requests": 216,
+        "mae_ticks": 0.9307,
+        "p90_ticks": 2.0353,
+        "within_one_tick": 132,
+        "projected_clearance_at_least_068": 211
+      },
+      "learned": {
+        "requests": 216,
+        "mae_ticks": 0.4335,
+        "p90_ticks": 0.8843,
+        "within_one_tick": 199,
+        "projected_clearance_at_least_068": 215
+      }
+    }
+  },
+  "data_sha256": "315cbd55f4ee4b211f8469022ed00ae776f5f0ac1b2f7ebd00dc8df9c0c8526a"
+}

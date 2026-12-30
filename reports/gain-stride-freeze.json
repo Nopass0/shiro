@@ -1,0 +1,42 @@
+{
+  "files": {
+    "src/voxel/optical.rs": "3d1c94ad35b872b2e91babd8f88539b5d8c1348cd99fda919cc236de6909af73",
+    "bench/gain_report.py": "ab35c074f2e26deb35e6607c86cbaed22c6e2b1cbfadef3590d6f74e4a42c9b4",
+    "src/voxel/scene.rs": "ac694b48a1f8d9f5da2db835b733aa30fc1378276679c13731bee52ece7fce03",
+    "src/voxel/render.rs": "5c08599be70133ca30337d09f7247d50bf916b52cebaf9cb14f7d9881a01758e",
+    "src/voxel/motion.rs": "5e96e3ace00d700affbc2c2a6544aa3bf2559ff6168856dd4f75258961b52b23",
+    "src/voxel/slalom.rs": "c5ef31d4345c0b6f5847e4e8096d322d617623929e00fd7ed4f2be09c0ec7bd2",
+    "src/voxel/slalom/track.rs": "61946b3507d5287dfb1d86746a957110fbb66c5f833b2f6361ac4a1d95b61179",
+    "src/voxel/slalom/brain.rs": "cac73420d20d9946a722400969d0272c61df03a046238fb545e6cefd3e43c978",
+    "src/voxel/slalom/lag.rs": "7fc923645b478c359e1e450bef3ba6486ff260093819b1e599419c4b362b6eef",
+    "src/voxel/slalom/cadence.rs": "f34c3609c1afa87067aa36530c66341d3f8207086f32301974965b50f39a28b2",
+    "src/voxel/slalom/retina.rs": "589b6e810030744abf6e24699a8825d93cfcfc747c59445c24053c1d43117ee3",
+    "models/motion-slalom.bin": "cda124eff08e0064d65eaf8dd36114faa3d2277ba07d3c9b2b3794bca3510787",
+    "models/slalom_cadence.bin": "682f28a70b55dc5b9816c2f15f1e87d2db27b1df241640f7ffe3a2701d7bb25e",
+    "bench/gain_stride.rs": "38328b3292b04c883bfca8caa8524c3ed0001e046de5a04578e2a7d698e3e6f7",
+    "bench/gain_stride_brain.rs": "9624553bbd49f7e22918dbd9b3fed14500ef8440500ab99f2264d9f13d3717e9",
+    "bench/gain_stride_train.rs": "2fec7c937bef76d334195d8447f23a286cd8e3ce3c8b6c78aa1e5563d1521dd5",
+    "bench/gain_stride_fit.py": "e5a1b4e4889f849f7ac5353bc32c17419240bc6d9b3c4619fdd75828bb7c675b",
+    "bench/gain_stride_report.py": "0259393f41c597cde1a8e8a922b25a96f9c6411eb8eabebd4a9ca9bea3b653f3",
+    "shira/optim.py": "8911b9edd5f586aad6017bbbc7a600fd376e86fc17eb57f48c4f7a16a8095393",
+    "models/gain_stride.bin": "992557a0dc5b2cb04868d7b5beb84e7492f94e80c32a82642bb43e642f739be2"
+  },
+  "train": [
+    1765429,
+    640
+  ],
+  "dev": [
+    1371909,
+    8
+  ],
+  "test": [
+    1682009,
+    48
+  ],
+  "modes": [
+    "Normal",
+    "Slow",
+    "Fixed(6)",
+    "Learned"
+  ]
+}
