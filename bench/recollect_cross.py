@@ -49,7 +49,7 @@ def run(opt):
     report = {
         "models": {
             m: hashlib.sha256((models / m).read_bytes()).hexdigest()
-            for m in [MODEL, PAIR]
+            for m in [MODEL, PAIR, "recollect_edit.onnx"]
             if (models / m).exists()
         }
     }

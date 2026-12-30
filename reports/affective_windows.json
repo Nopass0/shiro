@@ -1,0 +1,290 @@
+{
+  "platform": "Windows-2025Server-10.0.26100-SP0",
+  "threads": 1,
+  "artificial_prompts": true,
+  "turns": [
+    {
+      "key": "time",
+      "event": {
+        "text": "Нет, в восемь.",
+        "interrupted": true
+      },
+      "reply": "Исправила. В восемь.",
+      "state": {
+        "style": "calm",
+        "mood": "бережно",
+        "persona": "auto",
+        "valence": -0.0075,
+        "energy": 0.3282,
+        "focus": 0.8422,
+        "novelty": 0.0,
+        "rate": 0.9522,
+        "length": "short",
+        "cue": "none",
+        "can_undo": false,
+        "expression": {
+          "tone": -0.5954,
+          "strength": 0.2749,
+          "gesture_ms": 147,
+          "check_ms": 53,
+          "instruction": "Отвечай предельно кратко и спокойно.",
+          "delivery": "calm",
+          "intent": "сдержанно"
+        }
+      },
+      "a": {
+        "first_ms": 67.66,
+        "synthesis_ms": 145.65,
+        "packets": 3,
+        "duration_ms": 1770.67,
+        "safe_buffer_ms": 67.66,
+        "sha256": "637cf2af9c8d1f77f7289ee61a7307222e727a0760f1c2055a4b113f1e78cd4d"
+      },
+      "b": {
+        "first_ms": 64.79,
+        "synthesis_ms": 142.83,
+        "packets": 3,
+        "duration_ms": 1770.67,
+        "safe_buffer_ms": 64.79,
+        "sha256": "97c74036da1be00e70d8b129a4b2264d402074df2aaa86420a4731c820603d45"
+      }
+    },
+    {
+      "key": "email",
+      "event": {
+        "text": "Давай аккуратно разберёмся с письмами.",
+        "activity": "task"
+      },
+      "reply": "Сейчас перешлю новое письмо.",
+      "state": {
+        "style": "calm",
+        "mood": "сосредоточенно",
+        "persona": "auto",
+        "valence": -0.0021,
+        "energy": 0.4736,
+        "focus": 0.8769,
+        "novelty": 0.0,
+        "rate": 0.9857,
+        "length": "short",
+        "cue": "none",
+        "can_undo": false,
+        "expression": {
+          "tone": -0.14,
+          "strength": 0.298,
+          "gesture_ms": 128,
+          "check_ms": 43,
+          "instruction": "Говори спокойно и мягко.",
+          "delivery": "calm",
+          "intent": "собранно"
+        }
+      },
+      "b": {
+        "first_ms": 65.88,
+        "synthesis_ms": 171.69,
+        "packets": 4,
+        "duration_ms": 2218.67,
+        "safe_buffer_ms": 65.88,
+        "sha256": "a818b323ad61fe89ec2c6cd4726d4bc01767db08cc72c9229d9f4ba4538d417d"
+      },
+      "a": {
+        "first_ms": 62.07,
+        "synthesis_ms": 167.79,
+        "packets": 4,
+        "duration_ms": 2197.33,
+        "safe_buffer_ms": 62.07,
+        "sha256": "f20b62c344a944f39cc6a5382209155785ef1cb3059f8cc44c8b9a8d7b3cf65f"
+      }
+    },
+    {
+      "key": "test",
+      "event": {
+        "text": "Ура, получилось! Спасибо!",
+        "outcome": true,
+        "activity": "game"
+      },
+      "reply": "Это настоящее испытание.",
+      "state": {
+        "style": "bright",
+        "mood": "радостно",
+        "persona": "auto",
+        "valence": 0.8035,
+        "energy": 0.8954,
+        "focus": 0.6483,
+        "novelty": 0.0,
+        "rate": 1.05,
+        "length": "short",
+        "cue": "none",
+        "can_undo": false,
+        "expression": {
+          "tone": 0.8934,
+          "strength": 0.9077,
+          "gesture_ms": 85,
+          "check_ms": 24,
+          "instruction": "Передай радость от успеха коротко и искренне.",
+          "delivery": "bright",
+          "intent": "ликуя"
+        }
+      },
+      "a": {
+        "first_ms": 59.17,
+        "synthesis_ms": 156.51,
+        "packets": 3,
+        "duration_ms": 1973.33,
+        "safe_buffer_ms": 59.17,
+        "sha256": "60362016d396cbd3095112ae1babbc0f0485b468b232ca86bccf7e5c1f69ac7b"
+      },
+      "b": {
+        "first_ms": 59.64,
+        "synthesis_ms": 156.32,
+        "packets": 3,
+        "duration_ms": 1973.33,
+        "safe_buffer_ms": 59.64,
+        "sha256": "60362016d396cbd3095112ae1babbc0f0485b468b232ca86bccf7e5c1f69ac7b"
+      }
+    },
+    {
+      "key": "recover",
+      "event": {
+        "text": "Да что такое, опять всё сломалось!",
+        "outcome": false,
+        "activity": "task"
+      },
+      "reply": "Вот досада. Я попробую ещё раз.",
+      "state": {
+        "style": "calm",
+        "mood": "бережно",
+        "persona": "auto",
+        "valence": -0.2563,
+        "energy": 0.492,
+        "focus": 0.9312,
+        "novelty": 0.0,
+        "rate": 0.9671,
+        "length": "short",
+        "cue": "none",
+        "can_undo": false,
+        "expression": {
+          "tone": -0.6302,
+          "strength": 0.6163,
+          "gesture_ms": 178,
+          "check_ms": 90,
+          "instruction": "Говори сдержанно и точно, без шуток.",
+          "delivery": "calm",
+          "intent": "осторожно"
+        }
+      },
+      "b": {
+        "first_ms": 71.71,
+        "synthesis_ms": 191.28,
+        "packets": 4,
+        "duration_ms": 2528.0,
+        "safe_buffer_ms": 71.71,
+        "sha256": "bf4ac4357b28eb5ab5a7946546f38eb8c46696873e932bb9198c0d9f45a1f293"
+      },
+      "a": {
+        "first_ms": 72.27,
+        "synthesis_ms": 188.07,
+        "packets": 4,
+        "duration_ms": 2528.0,
+        "safe_buffer_ms": 72.27,
+        "sha256": "bf4ac4357b28eb5ab5a7946546f38eb8c46696873e932bb9198c0d9f45a1f293"
+      }
+    },
+    {
+      "key": "comfort",
+      "event": {
+        "text": "У меня сегодня тяжёлый день, я устал.",
+        "activity": "chat"
+      },
+      "reply": "Я здесь. Давай немного передохнём.",
+      "state": {
+        "style": "calm",
+        "mood": "бережно",
+        "persona": "auto",
+        "valence": -0.2879,
+        "energy": 0.3569,
+        "focus": 0.7186,
+        "novelty": 0.0,
+        "rate": 0.95,
+        "length": "short",
+        "cue": "none",
+        "can_undo": false,
+        "expression": {
+          "tone": -0.553,
+          "strength": 0.5441,
+          "gesture_ms": 161,
+          "check_ms": 69,
+          "instruction": "Выразись бережно, без шуток и оценок.",
+          "delivery": "calm",
+          "intent": "бережно"
+        }
+      },
+      "a": {
+        "first_ms": 35.58,
+        "synthesis_ms": 227.65,
+        "packets": 6,
+        "duration_ms": 2933.33,
+        "safe_buffer_ms": 35.58,
+        "sha256": "c38a3ed4b9fea4d8c2c0342da2e50d7515193aaa656c79a4a45dabccab534935"
+      },
+      "b": {
+        "first_ms": 35.44,
+        "synthesis_ms": 227.52,
+        "packets": 6,
+        "duration_ms": 2933.33,
+        "safe_buffer_ms": 35.44,
+        "sha256": "c38a3ed4b9fea4d8c2c0342da2e50d7515193aaa656c79a4a45dabccab534935"
+      }
+    },
+    {
+      "key": "finish",
+      "event": {
+        "text": "Всё заработало! Ты молодец!",
+        "outcome": true,
+        "activity": "game"
+      },
+      "reply": "Получилось! Вот теперь можно выдохнуть.",
+      "state": {
+        "style": "bright",
+        "mood": "радостно",
+        "persona": "auto",
+        "valence": 0.7933,
+        "energy": 0.8895,
+        "focus": 0.6418,
+        "novelty": 0.0,
+        "rate": 1.05,
+        "length": "short",
+        "cue": "none",
+        "can_undo": false,
+        "expression": {
+          "tone": 0.8888,
+          "strength": 0.9076,
+          "gesture_ms": 86,
+          "check_ms": 25,
+          "instruction": "Передай радость от успеха коротко и искренне.",
+          "delivery": "bright",
+          "intent": "ликуя"
+        }
+      },
+      "b": {
+        "first_ms": 75.5,
+        "synthesis_ms": 218.14,
+        "packets": 4,
+        "duration_ms": 2752.0,
+        "safe_buffer_ms": 75.5,
+        "sha256": "3165cda81ab02f69164b725611c112405d12fcae96efabc5ee100ff3ec3d3c3c"
+      },
+      "a": {
+        "first_ms": 75.82,
+        "synthesis_ms": 214.73,
+        "packets": 4,
+        "duration_ms": 2752.0,
+        "safe_buffer_ms": 75.82,
+        "sha256": "3165cda81ab02f69164b725611c112405d12fcae96efabc5ee100ff3ec3d3c3c"
+      }
+    }
+  ],
+  "identity": "44069a7bec1383d13f0e3549b41d104f5b9a0f48f3d1a4f0a5e70b922e5196a5",
+  "commit": "3098cff",
+  "url": "https://github.com/Nopass0/shiro/actions/runs/52701979493/job/163103352265",
+  "cpu": "AMD EPYC 9V74"
+}

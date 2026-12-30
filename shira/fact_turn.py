@@ -60,14 +60,14 @@ RELATIVE = re.compile(
     r"\b(?:сегодня|завтра|послезавтра|вчера|на днях|сейчас|в этот|в эту|следующ\w*)\b"
 )
 TEMPORAL = re.compile(
-    r"\d|\b(?:завтра|утр\w*|вечер\w*|час\w*|полд\w*|полноч\w*|утра|дн\w+|"
+    r"\d|\b(?:завтра|утр\w*|вечер\w*|час(?:а|ов|у|ок)?|полд\w*|полноч\w*|утра|дн\w+|"
     r"ноч\w*|понедельник\w*|вторник\w*|сред[уаы]|четверг\w*|пятниц\w*|суббот\w*|воскресен\w*|"
     r"два|две|три|пять|шесть|семь|восемь|девять|десять|одиннадцать|двенадцать|"
     r"четыре|одно\w*|январ\w*|феврал\w*|март\w*|апрел\w*|ма[йяею]|июн\w*|июл\w*|август\w*|"
     r"сентябр\w*|октябр\w*|ноябр\w*|декабр\w*|недел\w*|половин\w*|обеда)\b"
 )
 EVENT = re.compile(
-    r"\b(?:встреч\w*|собес\w*|совещан\w*|звон\w*|созвон\w*|проект\w*|"
+    r"\b(?:встреч\w*|собес\w*|совещан\w*|звон\w*|созвон\w*|проект(?:[ауеы]|ом|ов|ам|ах|ами)?|"
     r"экзамен\w*|лекц\w*|занят\w*|урок\w*|трениров\w*|вебинар\w*|разговор\w*|"
     r"консульт\w*|сбор\w*|прием\w*|презентаци\w*|показа?\b|репетиц\w*|"
     r"рейс\w*|вылет\w*|поезд\w*|выступлен\w*|обед\w*|концерт\w*|пикник\w*|"
@@ -160,7 +160,7 @@ def check(line, raw, cut=2.5):
         ):
             return None
         if raw.kind == "owner" and not re.search(
-            r"\b(?:отвеча\w*|вед[еу]\w*|ведет|занима\w*|куратор\w*|проект\w*|руковод\w*|ответствен\w*)\b",
+            r"\b(?:отвеча\w*|вед[еу]\w*|ведет|занима\w*|куратор\w*|проект(?:[ауеы]|ом|ов|ам|ах|ами)?|руковод\w*|ответствен\w*)\b",
             q,
         ):
             return None
@@ -195,7 +195,7 @@ def check(line, raw, cut=2.5):
             return None
         if raw.kind == "owner":
             if not re.search(
-                r"\b(?:куратор\w*|главн\w*|ведет|ведут|менеджер\w*|проект\w*|руковод\w*|назнач\w*|отвеча\w*|ответствен\w*|занима\w*|возглавля\w*)\b",
+                r"\b(?:куратор\w*|главн\w*|ведет|ведут|менеджер\w*|проект(?:[ауеы]|ом|ов|ам|ах|ами)?|руковод\w*|назнач\w*|отвеча\w*|ответствен\w*|занима\w*|возглавля\w*)\b",
                 q,
             ):
                 return None
@@ -297,7 +297,7 @@ def slot(line, raw):
         }:
             label = "встреча"
         prefix = q.split(subject)[0] if subject and subject in q else q
-        if re.search(r"\bпроект\w* $", prefix):
+        if re.search(r"\bпроект(?:[ауеы]|ом|ов|ам|ах|ами)? $", prefix):
             area = "проект"
         elif re.search(r"\b(?:с|со) $", prefix):
             area = "человек"
@@ -389,14 +389,18 @@ def resolve(archive, net, query, reading, generation, cancel=lambda: False):
         ):
             return Recall("Не уверена в этой записи. Уточни, пожалуйста.", "miss")
         if source is not row:
-            from .fact_context import short_time, spoken_time
+            from .fact_revision import concerns, short_value
 
-            adjusted = short_time(row["body"])
-            if not adjusted or stored.kind != "time" or stored.mode != "tell":
+            adjusted = short_value(row["body"], stored.kind, voice=True)
+            if (
+                not adjusted
+                or stored.mode != "tell"
+                or not concerns(row["body"], source["body"], stored.kind)
+            ):
                 return Recall(
-                    "Мне нужно проверить исправление. Напомни время ещё раз.", "miss"
+                    "Мне нужно проверить исправление. Напомни, о чём речь.", "miss"
                 )
-            stored = replace(stored, value=spoken_time(adjusted))
+            stored = replace(stored, value=adjusted)
         if stored.mode == "erase":
             return Recall(
                 "В последней записи есть отмена. Новых сведений пока нет.",
@@ -405,6 +409,22 @@ def resolve(archive, net, query, reading, generation, cancel=lambda: False):
                 row,
             )
         q = clean(query)
+        if (
+            stored.kind in {"name", "pet", "owner"}
+            and stored.value
+            and set(clean(stored.value).split()) <= set(q.split())
+        ):
+            return Recall("Не уверена, что это имя относится к вопросу.", "miss")
+        # The tagger sometimes drops a modifier from BOTH spans. Check the
+        # original text for a conflicting topic even on an exact slot hit.
+        for qualifier in ("по", "от", "для"):
+            suffix = re.search(r"\b" + qualifier + r" ([а-я]{3,})\b", q)
+            if (
+                suffix
+                and stored.kind in {"name", "owner", "storage", "pet"}
+                and not re.search(r"\b" + suffix[1] + r"\b", clean(source["body"]))
+            ):
+                return Recall("Не нашла совпадения с этим уточнением.", "miss")
         if stored.kind == "home" and re.search(
             r"\b(?:стран\w*|район\w*|улиц\w*|адрес\w*|дом как\w*|квартир\w*|материк\w*|номер\w*|этаж\w*)\b",
             q,
@@ -515,15 +535,23 @@ class Facts:
 
             self.pairs = (
                 ctx.Pairs(self.base, self.models, shared=self.reader)
-                if (self.models / ctx.MODEL).is_file()
+                if ctx.available(self.models)
                 else None
             )
         return not cancel()
 
     def handle(self, archive, query, cancel, *, prior=UNLOADED, voice=False):
         ref = self.take() if prior is UNLOADED else prior
-        if cancel() or not allowed(query):
+        if cancel():
             return None
+        from . import fact_revision as rev
+
+        if allowed(query):
+            fragment = query
+        else:
+            fragment = rev.interpretation(query)
+            if not fragment or fragment == query:
+                return None
         if re.match(
             r"^(?:широ )?(?:скажи|напомни|дай знать|сообщи) (?:мне )?(?:когда|если) ",
             clean(query),
@@ -539,13 +567,19 @@ class Facts:
             return None
         from . import fact_context as ctx
 
-        if voice:
+        partial = not allowed(data)
+        if voice and not partial:
             data = ctx.voice_question(data)
         if ref and not cancel():
-            previous, token, original, deadline = ref
+            previous, token, original, deadline, subject_type = ref
             if generation == previous and time.monotonic() < deadline:
-                value = ctx.short_time(data)
-                if value and (voice or not ctx.HOUR_ONLY.fullmatch(value.casefold())):
+                value = rev.short_value(data, subject_type, voice)
+                if value:
+                    last = archive.latest(token, generation)
+                    if not last or not rev.concerns(
+                        data, last.get("original", last)["body"], subject_type
+                    ):
+                        return Recall("Уточни, о чём именно говоришь.", "miss")
                     index = archive.revise(
                         data, token, generation, cancel, original=original, lexical=True
                     )
@@ -557,20 +591,35 @@ class Facts:
                             token,
                             original,
                             time.monotonic() + 45.0,
+                            subject_type,
                         )
                         return Recall(
-                            "Исправила. " + speech(ctx.spoken_time(value)),
+                            "Исправила. " + speech(value),
                             "changed",
                             index,
                         )
                     return Recall(
-                        "Не получилось уточнить время. Назови встречу ещё раз.", "miss"
+                        "Не получилось внести поправку. Повтори, пожалуйста, целиком.",
+                        "miss",
                     )
         if ctx.short_time(data):
             return Recall("Для какой встречи уточнить время?", "miss")
-        raw = self.reader.read(data)
-        turn = check(data, raw)
-        kind = ctx.question(data) if self.pairs is not None else ""
+        if rev.brief_kind(data):
+            return Recall("Что именно ты хочешь исправить?", "miss")
+        fragment = fragment if partial else data
+        if rev.RETAIN.search(clean(fragment)):
+            return None
+        raw = self.reader.read(fragment)
+        turn = None if partial else check(data, raw)
+        kind = ctx.question(data) if self.pairs is not None and not partial else ""
+        if (
+            kind
+            and not turn
+            and "?" not in data
+            and not QUESTION.search(clean(data))
+            and (rev.correction(fragment, raw) or ctx.declarative(fragment, raw))
+        ):
+            kind = ""
         if kind and self.pairs is UNLOADED:
             if not self.prepare(cancel, pair=True):
                 return None
@@ -588,10 +637,7 @@ class Facts:
                 return None
             if base and base.event == "revoked":
                 return base
-            if base and base.item and base.item.get("original"):
-                hit = base
-            else:
-                hit = self.pairs.recall(archive, data, kind, generation, cancel, base)
+            hit = self.pairs.recall(archive, data, kind, generation, cancel, base)
             if cancel() or archive.version() != generation:
                 return None
             if hit:
@@ -599,7 +645,7 @@ class Facts:
                     hit is base
                     and hit.event == "read"
                     and turn
-                    and turn.kind == "time"
+                    and turn.kind in rev.CORRECTABLE
                     and hit.item
                 ):
                     original = hit.item.get("original", hit.item)
@@ -608,6 +654,7 @@ class Facts:
                         fingerprint(slot(data, turn)),
                         original["id"],
                         time.monotonic() + 45.0,
+                        turn.kind,
                     )
                 return hit
             # Fall through for an ordinary question if the reader could not
@@ -617,14 +664,27 @@ class Facts:
         elif (
             not turn
             and self.pairs is not None
-            and (self.pairs is not UNLOADED or (self.models / ctx.MODEL).is_file())
-            and ctx.eligible(data, raw)
+            and (self.pairs is not UNLOADED or ctx.available(self.models))
+            and (
+                ctx.eligible(fragment, raw)
+                or rev.correction(fragment, raw)
+                or rev.relocation(data)
+            )
         ):
             # Reserve an utterance for recall only when its relation looks
             # personal. A miss must never count as an accepted update.
             token = ctx.key_for_pending(data)
             index = archive.revise(data, token, generation, cancel, lexical=True)
             if index and not cancel():
+                subject_type = rev.focus_kind(fragment, raw)
+                if subject_type:
+                    self.focus = (
+                        generation + 1,
+                        token,
+                        index,
+                        time.monotonic() + 45.0,
+                        subject_type,
+                    )
                 return Recall(
                     "Сохранила фразу. Если понадобится, сверю с ней ответ.",
                     "noted",
@@ -632,7 +692,13 @@ class Facts:
                 )
         if cancel():
             return None
-        if not turn and raw and raw.mode in ("tell", "erase") and "?" not in data:
+        if (
+            not partial
+            and not turn
+            and raw
+            and raw.mode in ("tell", "erase")
+            and "?" not in data
+        ):
             q = clean(data)
             if (
                 not turn
@@ -656,7 +722,7 @@ class Facts:
         result = resolve(archive, self.reader, data, turn, generation, cancel)
         if (
             result
-            and turn.kind == "time"
+            and turn.kind in rev.CORRECTABLE
             and result.event in {"changed", "new"}
             and result.key
         ):
@@ -665,5 +731,6 @@ class Facts:
                 fingerprint(slot(data, turn)),
                 result.key,
                 time.monotonic() + 45.0,
+                turn.kind,
             )
         return result

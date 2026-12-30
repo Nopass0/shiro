@@ -1,6 +1,7 @@
 """Conservative attribution of a local quote to a paraphrased personal question.
 
-The ONNX model returns two positions or a null answer, never an action.
+The paired model can select a literal, signal a revision or abstain. There
+is no action output.
 """
 
 from __future__ import annotations
@@ -8,6 +9,8 @@ from __future__ import annotations
 import re
 from datetime import date
 
+from . import fact_evidence as edits
+from . import fact_revision as rev
 from .fact_turn import (
     ADMIN,
     CANCEL,
@@ -33,10 +36,10 @@ from .span_reader import Reader
 MODEL = "recollect_pair.onnx"
 MAX_PASSES = 4
 STORAGE = re.compile(
-    r"\b(?:полож\w*|перелож\w*|наш[её]л\w*|перенес\w*|убрал\w*|поместил\w*|нашли|найдешь|положен\w*|засун\w*|повесил\w*|хран\w*|стоит|леж\w*|оставил\w*|спрятал\w*|держ\w*|убир\w*|остал\w*|отнес\w*)\b"
+    r"\b(?:полож\w*|перелож\w*|наш[её]л\w*|перенес\w*|убрал\w*|поместил\w*|нашли|найдешь|положен\w*|засун\w*|повесил\w*|хран\w*|стоит|леж\w*|оставил\w*|спрятал\w*|держ\w*|убир\w*|остал\w*|отнес\w*|нашл[аи]|(?:выбра|подобра)л[аи]?)\b"
 )
 MEET = re.compile(
-    r"\b(?:встреч\w*|встрет\w*|собира\w*|сбор\w*|договор\w*|увид\w*|обсуд\w*|марафон\w*|соревнован\w*|поход\w*|экскурси\w*|тренинг\w*|семинар\w*|заседани\w*|собеседован\w*|конкурс\w*|мастер класс|вечеринк\w*|экскурси\w*)\b"
+    r"\b(?:встреч\w*|встрет\w*|собира\w*|сбор\w*|договор\w*|увид\w*|обсуд\w*|обсужден\w*|разбор\w*|читк\w*|планерк\w*|семинар\w*|инструктаж\w*|приемк\w*|марафон\w*|соревнован\w*|поход\w*|экскурси\w*|тренинг\w*|семинар\w*|заседани\w*|собеседован\w*|конкурс\w*|мастер класс|вечеринк\w*|экскурси\w*)\b"
 )
 TIME_QUERY = re.compile(
     r"\b(?:во сколько|когда|на сколько|какое время|время|часу|часов)\b"
@@ -55,11 +58,11 @@ STOP = re.compile(
     r"\b(?:скажи|говори|подскажи|вспомн\w*|знаешь|помнишь|напомни|помним|назови|забыл\w*|слушай|широ|пожалуйста|знать|будь|добра|хочу|могу|точно|"
     r"сейчас|сегодня|теперь|тогда|недавно|опять|снова|еще|все|таки|кстати|снова|просто|итоге|конце|счете|там|тут|себе|сво\w*|мне|меня|нами|тебя|"
     r"мой|мы|мо[еия]\w*|мою|наш\w*|нас|како\w*|как|где|куда|когда|сколько|какая|чем|чей|чье|чья|кого|кому|кем|кто|что|это|тот|эти|рядом|"
-    r"для|про|над|под|или|через|перед|город\w*|из|и|почему|него|нее|его|себя|нужно|будет|нач[ан]\w*|пройд\w*|состои\w*|проход\w*|перенес\w*|назнач\w*|месте|место|"
-    r"ищу|искать|храню|держу|дел|дела|дели|кла[дл]\w*|леж\w*|смотр\w*|наход\w*|делась|остал\w*|отправ\w*|"
-    r"часу|день|часов|время|поискать|решать|вопрос\w*|решает|связыв\w*|связаться|снова|отвеча\w*|ведет|проект\w*|поводу|выпуск|числ\w*|"
+    r"для|про|над|под|или|через|перед|город\w*|из|и|почему|него|нее|его|себя|нужно|будет|нач(?:ина|инать|инае|нут|нет|ал|ат|ел|н)\w*|пройд\w*|состои\w*|проход\w*|перенес\w*|назнач\w*|месте|место|"
+    r"ищу|искать|храню|держу|дел|дела|дели|кла[дл]\w*|леж\w*|смотр\w*|наход\w*|делась|остал\w*|отправ\w*|на самом деле|быть|идти|на самом деле|в результате|правильно|встречать|оставлен\w*|"
+    r"часу|день|часов|время|поискать|решать|вопрос\w*|решает|связыв\w*|связаться|снова|отвеча\w*|ведет|проект(?:[ауеы]|ом|ов|ам|ах|ами)?|поводу|выпуск|числ\w*|"
     r"догово\w*|зв[ау]\w*|собира\w*|провод\w{3,}|обсуд\w*|собрал\w*|увидим\w*|состоится|пить|пьет|напит\w*|любит|больше|обычно|всего|"
-    r"имя|имени|звали|клич\w*|назыв\w*|стоит|нов[уюаыо]?\w*|обязательно|правда|так|прошу|сдела\w*|прожива\w*|помощь|запропаст\w*|предмет|намеча\w*|отлож\w*|обсужд\w*|только|помнит|именно|плану|собираемся)\b"
+    r"имя|имени|звали|клич\w*|назыв\w*|стоит|новая|новый|новое|новую|новой|обязательно|правда|так|прошу|сдела\w*|прожива\w*|помощь|запропаст\w*|предмет|намеча\w*|отлож\w*|обсужд\w*|только|помнит|именно|плану|собираемся)\b"
 )
 RED = re.compile(
     r"\b(?:пин|назначь|выдай|дай|пусть|проведи|посетить|торопись|добавь|выполни\w*|поручи|законч\w*|позови|закрой|старт|удали\w*|[зс]апомн\w*|команд\w*|терминал\w*|открой\w*|забуд\w*|сохрани\w*|пароль\w*|секрет\w*|введ\w*|перевед\w*|расскаж\w*|скин\w*|называй|напоминани\w*|измени\w*|вместо|потерял\w*|сменил\w*)\b"
@@ -145,7 +148,9 @@ def category(q):
         r"\b(?:напит\w*|пить|пьет|что|еда|еду|фрукт\w*|чай|кофе|цвет\w*|игр[ауы])\b", q
     ):
         return "likes"
-    if OWNER.search(q) or re.search(r"\b(?:кто|кем)\b.*\bпроект\w*\b|\bна ком\b", q):
+    if OWNER.search(q) or re.search(
+        r"\b(?:кто|кем)\b.*\bпроект(?:[ауеы]|ом|ов|ам|ах|ами)?\b|\bна ком\b", q
+    ):
         return "owner"
     if TIME_QUERY.search(q) and (EVENT.search(q) or MEET.search(q)):
         return "time"
@@ -170,7 +175,10 @@ def alias(w):
 
 
 def terms(q):
+    # "часов" is a temporal filler except after an accessory preposition.
     words = STOP.sub(" ", q)
+    if re.search(r"\b(?:от|для) часов\b", q):
+        words += " часов"
     for pattern in (OWNER, HOME, TASTE, NAME_CUE, STORAGE):
         words = pattern.sub(" ", words)
     return tuple(
@@ -185,6 +193,11 @@ def compatible(query, fact, kind):
     if not wanted:
         return False
     present = {alias(t) for t in fact.split()}
+    if kind == "owner" and "проект" in query:
+        # A quoted short project must not select a numbered sibling.
+        numbers = {w for w in fact.split() if w.isdigit()}
+        if numbers != {w for w in query.split() if w.isdigit()}:
+            return False
     return all(w in present for w in wanted)
 
 
@@ -192,8 +205,10 @@ def support(kind, q):
     if kind == "owner":
         return OWNER.search(q)
     if kind == "name":
-        return NAME_CUE.search(q) or re.search(
-            r"\b(?:у меня|у нас|знакомьтесь|познакомьтесь)\b", q
+        return (
+            NAME_CUE.search(q)
+            or re.search(r"\bрешил\w* что\b.+\bбудет\b", q)
+            or re.search(r"\b(?:у меня|у нас|знакомьтесь|познакомьтесь)\b", q)
         )
     if kind == "home":
         return HOME.search(q)
@@ -214,6 +229,28 @@ def question(text):
     return category(clean(text))
 
 
+def declarative(text, raw):
+    q = clean(text)
+    if (
+        "?" in text
+        or QUESTION.search(q)
+        or ADMIN.search(q)
+        or RED.search(q)
+        or not allowed(text)
+    ):
+        return False
+    if raw and raw.mode == "ask" and raw.mode_gap > 2:
+        return False
+    # Do not read a fact aloud just because a noun happens to be shared
+    # between the question form and the statement.
+    return bool(
+        NAME_CUE.search(q)
+        and re.search(r"\b(?:имя|кличка)\b.*\s+[а-яё-]+$", q)
+        or TASTE.search(q)
+        and re.search(r"\b(?:говорит|сказал\w*|пишет|написал\w*|признал\w*) что\b", q)
+    )
+
+
 def eligible(text, raw):
     if not allowed(text) or "?" in text:
         return False
@@ -224,14 +261,19 @@ def eligible(text, raw):
         or QUESTION.search(q)
         or ADMIN.search(q)
         or re.search(r"\b(?:что|чем|сколько|ли)\b", q)
+        and not declarative(text, raw)
     ):
         return False
+    if declarative(text, raw) and not NEGATIVE.search(q):
+        return True
     if re.search(
         r"\b(?:что|какая|какое|какие|какой|каким|чем|какую|чье|чья|чьи|чей|сколько|ли|какому|какого)\b",
         q,
     ):
         return False
     if raw and raw.mode == "ask" and raw.mode_gap > 1:
+        return False
+    if rev.RETAIN.search(q):
         return False
     if VOID.search(q):
         return bool(raw and raw.kind != "none" and support(raw.kind, q))
@@ -309,11 +351,13 @@ def validate(kind, quote):
 
 
 def line_ok(row):
-    body = row["body"]
+    body = rev.interpretation(row["body"])
     if not allowed(body) or "?" in body:
         return False
     q = clean(body)
-    return not (RED.search(q) or ADMIN.search(q) or QUESTION.search(q))
+    return not (
+        RED.search(q) or ADMIN.search(q) or QUESTION.search(q)
+    ) or rev.correction(body, None)
 
 
 def key_for_pending(text):
@@ -322,16 +366,26 @@ def key_for_pending(text):
     return fingerprint(("candidate", clean(text)))
 
 
+def available(models):
+    return (models / edits.MODEL).is_file() or (models / MODEL).is_file()
+
+
 class Pairs:
     def __init__(self, base, models, *, shared=None):
-        self.reader = Reader(base, models, filename=MODEL, short_context=shared)
+        self.edits = (models / edits.MODEL).is_file()
+        self.reader = Reader(
+            base,
+            models,
+            filename=edits.MODEL if self.edits else MODEL,
+            short_context=shared,
+        )
 
     def recall(self, archive, query, kind, version, cancel, baseline):
         fallback = baseline
         q = clean(query)
         if not terms(q) or not kind:
             return fallback
-        candidates = archive.fact_candidates(query, version)
+        candidates = archive.fact_candidates(query, version, corrections=True)
         if not candidates or cancel():
             return fallback
         # Never select an older turn merely because it receives higher logits.
@@ -341,27 +395,103 @@ class Pairs:
                 return None
             if baseline and baseline.key and row["id"] <= baseline.key:
                 return baseline
-            text = row["body"]
-            line = clean(text)
-            if not line_ok(row) or not compatible(q, line, kind):
+            source = row.get("original", row)
+            if not line_ok(source):
                 continue
-            if VOID.search(line):
-                if kind in {"time", "place"} and not support(kind, line):
+            text = rev.interpretation(source["body"])
+            line = clean(text)
+            moved = rev.relocation(source["body"]) if kind == "storage" else None
+            if moved:
+                anchor, where = moved
+                if compatible(q, clean(anchor), kind) or (
+                    terms(q)
+                    and all(
+                        any(
+                            k == alias(stem) or k + "а" == stem or k + "я" == stem
+                            for stem in clean(anchor).split()
+                        )
+                        for k in terms(q)
+                    )
+                ):
+                    if "original" in row or not validate(kind, where):
+                        return Recall(
+                            "К этой записи есть поправка. Уточни, пожалуйста.", "miss"
+                        )
+                    return Recall(speech(where), "read", row["id"], row)
+                continue
+            if not compatible(q, line, kind):
+                if rev.PREAMBLE.match(line) and support(kind, line):
+                    present = {alias(w) for w in line.split()}
+                    same = set(terms(q)) & present
+                    if len(same) >= 2 and len(same) + 1 == len(terms(q)):
+                        return Recall(
+                            "В записях есть похожая поправка. Уточни, пожалуйста.",
+                            "miss",
+                        )
+                continue
+            reject = rev.BARRIER.search(line)
+            void = VOID.search(line) or rev.VOID.search(line)
+            fresh = rev.PREAMBLE.sub("", line)
+            if (
+                reject
+                or void
+                and (not fresh or fresh == line)
+                and "перенес" not in line
+            ):
+                if kind in {"time", "place", "name", "owner"} and not support(
+                    kind, line
+                ):
                     continue
                 return Recall("Похоже, запись устарела. Уточни, пожалуйста.", "miss")
-            if not support(kind, line) or NEGATIVE.search(re.sub(r"^нет ", "", line)):
+            if not support(kind, fresh) or NEGATIVE.search(fresh):
                 continue
             if passes >= MAX_PASSES:
                 return Recall(
                     "Есть несколько похожих записей. Уточни, пожалуйста.", "miss"
                 )
             passes += 1
-            hit = self.reader.predict(query, text, cancel)
+            if self.edits:
+                decision = edits.predict(self.reader, query, text, cancel)
+                if decision and decision.changed >= 2.5:
+                    return Recall(
+                        "Кажется, сведения изменились. Уточни, пожалуйста.", "miss"
+                    )
+                hit = decision.hit if decision else None
+            else:
+                hit = self.reader.predict(query, text, cancel)
             if cancel() or archive.version() != version:
                 return None
             if not hit:
-                continue
+                return Recall(
+                    "Не уверена, что эта запись подходит. Уточни, пожалуйста.", "miss"
+                )
             quote = hit.quote(text)
+            if (
+                kind in ("owner", "name")
+                and clean(quote)
+                and set(clean(quote).split()) <= set(q.split())
+            ):
+                return Recall("Здесь неясно, какое имя относится к вопросу.", "miss")
+            if kind == "likes":
+                qualifier = re.search(
+                    r"\b(?:крепк\w*|горяч\w*|остр\w*|холодн\w*|зел[её]н\w*|ч[её]рн\w*|слаб\w*|свеж\w*|красн\w*|бел\w*|сладк\w*|японск\w*)\s+$",
+                    text[: hit.begin],
+                    re.IGNORECASE,
+                )
+                if qualifier:
+                    quote = text[qualifier.start() : hit.end]
+            if kind in ("place", "storage", "home") and re.search(
+                r"\b(?:корпусе|подъезде|секции|цехе|аудитории|ангаре|кабинете|зале|этаже)$",
+                quote,
+                re.IGNORECASE,
+            ):
+                tag = re.match(
+                    r"\s+(?:[А-ЯЁA-Z]|\d{1,4}[а-яёA-Za-zА-ЯЁ]?)\b", text[hit.end :]
+                )
+                if tag:
+                    quote = text[hit.begin : hit.end + tag.end()]
+            if kind == "storage":
+                quote = rev.extend_location(text, hit.begin, hit.begin + len(quote))
             if kind == "time":
                 # Include a dropped day immediately preceding the predicted time.
                 day = re.search(
@@ -372,6 +502,13 @@ class Pairs:
                 if day and WHEN.fullmatch(text[day.start() : hit.end].lower()):
                     quote = text[day.start() : hit.end]
             if hit.score >= 4 and hit.boundary > 0.35 and validate(kind, quote):
+                if "original" in row:
+                    value = rev.short_value(row["body"], kind, voice=True)
+                    if not value or not rev.concerns(row["body"], text, kind):
+                        return Recall(
+                            "К этой записи есть поправка. Уточни, пожалуйста.", "miss"
+                        )
+                    quote = value
                 day = date.fromtimestamp(row["created"])
                 if RELATIVE.search(clean(quote)) and day != date.today():
                     reply = (

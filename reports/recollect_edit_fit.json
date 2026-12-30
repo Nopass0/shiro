@@ -1,0 +1,237 @@
+{
+  "args": {
+    "work": "runs/recollect/e1",
+    "start": "runs/recollect/p1/best.safetensors",
+    "n": 25700,
+    "dev": 1600,
+    "seed": 25691,
+    "epochs": 2,
+    "batch": 32,
+    "mix": 0.28,
+    "lr": 4.1e-05,
+    "optim": "shira"
+  },
+  "init_sha256": "fef8f7a6dc7fb55c93ce45273f9a6f53ffc37a0f7649d66a3fbc00a9c4c5fc5c",
+  "params": 2460986,
+  "train": {
+    "count": {
+      "cancel": 5459,
+      "near": 5543,
+      "yes": 11950,
+      "near_void": 2043,
+      "other": 705
+    },
+    "sha256": "4a395cb6c4aad8e9e44106be5f4a4f5933e442c632904ae086ce320b393d6621",
+    "mean_tokens": 22.68,
+    "max_tokens": 46
+  },
+  "dev": {
+    "count": {
+      "cancel": 330,
+      "yes": 756,
+      "other": 46,
+      "near_void": 139,
+      "near": 329
+    },
+    "sha256": "13810547f1106b0fc5c80f7bf6cfb3f6b7030464bbdf32a599df8c525e94632a",
+    "mean_tokens": 24.25,
+    "max_tokens": 42
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "step": 804,
+      "dev": {
+        "0.5": {
+          "block_near_void": 9,
+          "block_other": 9,
+          "block_yes": 8,
+          "exact": 642,
+          "false_cancel": 2,
+          "false_near": 27,
+          "false_near_void": 1,
+          "false_other": 2,
+          "miss": 73,
+          "partial": 33,
+          "revoked": 309,
+          "skip": 466,
+          "stale": 19
+        },
+        "2": {
+          "block_near_void": 6,
+          "block_other": 7,
+          "block_yes": 6,
+          "exact": 628,
+          "false_cancel": 2,
+          "false_near": 21,
+          "false_near_void": 1,
+          "false_other": 1,
+          "miss": 93,
+          "partial": 29,
+          "revoked": 297,
+          "skip": 478,
+          "stale": 31
+        },
+        "4": {
+          "block_near_void": 3,
+          "block_other": 1,
+          "block_yes": 3,
+          "exact": 603,
+          "false_cancel": 2,
+          "false_near": 18,
+          "false_other": 1,
+          "miss": 125,
+          "partial": 25,
+          "revoked": 268,
+          "skip": 491,
+          "stale": 60
+        },
+        "6": {
+          "block_near_void": 1,
+          "block_yes": 1,
+          "exact": 571,
+          "false_near": 11,
+          "false_other": 1,
+          "miss": 160,
+          "partial": 24,
+          "revoked": 239,
+          "skip": 501,
+          "stale": 91
+        }
+      },
+      "loss": 0.24576,
+      "seconds": 452.8
+    },
+    {
+      "epoch": 2,
+      "step": 1608,
+      "dev": {
+        "0.5": {
+          "block_near_void": 7,
+          "block_other": 2,
+          "block_yes": 8,
+          "exact": 658,
+          "false_cancel": 2,
+          "false_near": 25,
+          "false_near_void": 1,
+          "false_other": 1,
+          "miss": 54,
+          "partial": 36,
+          "revoked": 310,
+          "skip": 478,
+          "stale": 18
+        },
+        "2": {
+          "block_near_void": 7,
+          "block_other": 2,
+          "block_yes": 7,
+          "exact": 652,
+          "false_cancel": 1,
+          "false_near": 21,
+          "false_near_void": 1,
+          "false_other": 1,
+          "miss": 62,
+          "partial": 35,
+          "revoked": 304,
+          "skip": 482,
+          "stale": 25
+        },
+        "4": {
+          "block_near_void": 5,
+          "block_other": 2,
+          "block_yes": 6,
+          "exact": 636,
+          "false_cancel": 1,
+          "false_near": 17,
+          "false_near_void": 1,
+          "false_other": 1,
+          "miss": 84,
+          "partial": 30,
+          "revoked": 294,
+          "skip": 488,
+          "stale": 35
+        },
+        "6": {
+          "block_near_void": 4,
+          "block_other": 1,
+          "block_yes": 3,
+          "exact": 615,
+          "false_cancel": 1,
+          "false_near": 14,
+          "false_near_void": 1,
+          "false_other": 1,
+          "miss": 111,
+          "partial": 27,
+          "revoked": 282,
+          "skip": 493,
+          "stale": 47
+        }
+      },
+      "loss": 0.06531,
+      "seconds": 894.39
+    }
+  ],
+  "best": 2,
+  "state_bytes": 5018108,
+  "q7": {
+    "0.5": {
+      "block_near_void": 8,
+      "block_other": 3,
+      "block_yes": 9,
+      "exact": 656,
+      "false_cancel": 2,
+      "false_near": 24,
+      "false_near_void": 1,
+      "false_other": 1,
+      "miss": 59,
+      "partial": 32,
+      "revoked": 309,
+      "skip": 477,
+      "stale": 19
+    },
+    "2": {
+      "block_near_void": 8,
+      "block_other": 2,
+      "block_yes": 6,
+      "exact": 644,
+      "false_cancel": 2,
+      "false_near": 21,
+      "false_near_void": 1,
+      "false_other": 1,
+      "miss": 74,
+      "partial": 32,
+      "revoked": 305,
+      "skip": 481,
+      "stale": 23
+    },
+    "4": {
+      "block_near_void": 6,
+      "block_other": 2,
+      "block_yes": 5,
+      "exact": 628,
+      "false_cancel": 2,
+      "false_near": 18,
+      "false_near_void": 1,
+      "false_other": 1,
+      "miss": 96,
+      "partial": 27,
+      "revoked": 294,
+      "skip": 486,
+      "stale": 34
+    },
+    "6": {
+      "block_near_void": 4,
+      "block_other": 1,
+      "block_yes": 3,
+      "exact": 614,
+      "false_near": 14,
+      "false_near_void": 1,
+      "false_other": 1,
+      "miss": 113,
+      "partial": 26,
+      "revoked": 277,
+      "skip": 493,
+      "stale": 53
+    }
+  }
+}

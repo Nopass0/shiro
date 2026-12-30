@@ -662,7 +662,7 @@ class Episodes:
         return None
 
     @_fallback(None)
-    def fact_candidates(self, query, version):
+    def fact_candidates(self, query, version, *, corrections=False):
         """Read a fixed number of recent occurrences per query word.
 
         Never ask a general vector search or the text generator for a
@@ -694,15 +694,41 @@ class Episodes:
             if not ids:
                 return []
             marks = ",".join("?" * len(ids))
+            if corrections:
+                # A short amendment often has zero words in common with
+                # the next question. Look up its original via the postings.
+                # Never return an amended value without its complete source.
+                ids.update(
+                    row[0]
+                    for row in self.db.execute(
+                        f"SELECT amendments.id FROM amendments JOIN facts USING(id) "
+                        f"WHERE amendments.original IN ({marks}) AND facts.active=1 "
+                        "ORDER BY amendments.id DESC LIMIT 24",
+                        tuple(ids),
+                    )
+                )
+                marks = ",".join("?" * len(ids))
+            require = "" if corrections else " AND amendments.id IS NULL"
             keys = {
-                r[0]: bytes(r[1])
+                r[0]: (bytes(r[1]), r[2])
                 for r in self.db.execute(
-                    f"SELECT facts.id,facts.slot FROM facts LEFT JOIN amendments USING(id) "
-                    f"WHERE facts.id IN ({marks}) AND active=1 AND amendments.id IS NULL ORDER BY facts.id DESC LIMIT 24",
+                    f"SELECT facts.id,facts.slot,amendments.original FROM facts LEFT JOIN amendments USING(id) "
+                    f"WHERE facts.id IN ({marks}) AND active=1{require} ORDER BY facts.id DESC LIMIT 24",
                     tuple(ids),
                 )
             }
-            return [row | {"slot": keys[row["id"]]} for row in self._rows(list(keys))]
+            parents = [p for _, p in keys.values() if p is not None]
+            originals = {o["id"]: o for o in self._rows(parents)}
+            results = []
+            for row in self._rows(list(keys)):
+                key, source = keys[row["id"]]
+                if source is not None:
+                    if source not in originals:
+                        continue
+                    row["original"] = originals[source]
+                row["slot"] = key
+                results.append(row)
+            return results
 
     def record(self, text, *, role="user", route="chat", at=None):
         if role != "user" or route != "chat":

@@ -112,7 +112,7 @@ OPTIONAL_MODELS = (
     "reader_names.npz",
     "reader_memos.onnx",
     "recollect.onnx",
-    "recollect_pair.onnx",
+    "recollect_edit.onnx",
     "reader_review.onnx",
     "reader_memo_quality.npz",
     "drag.onnx",
